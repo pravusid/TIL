@@ -102,6 +102,53 @@ _authToken=MYTOKEN
 - [Don't run the pre/post scripts](https://github.com/pnpm/pnpm/issues/2891)
 - <https://pnpm.io/cli/run#enable-pre-post-scripts>
 
+### 버전 자동 전환·업데이트
+
+pnpm은 Corepack 없이 프로젝트의 `packageManager`에 지정된 버전으로 자동 전환하며, 전역 pnpm은 덮어쓰지 않는다. 설정과 동작은 **최초 실행되는 pnpm 버전**에 따라 달라진다.
+
+자동 전환과 `self-update` 실행 검증은 npm 레지스트리 연결 실패·시간 초과로 완료하지 못했다.
+
+#### 자동 전환과 버전 관리자
+
+- pnpm은 프로젝트·워크스페이스 루트의 `package.json`을 읽고, 지정 버전의 캐시가 없으면 다운로드·검증·설치한 뒤 해당 실행 파일에 명령을 위임한다.
+- `"packageManager": "pnpm@10.15.0"`인 프로젝트에서 `pnpm --version`은 선택된 `10.15.0`을 출력한다. [`pnpm with current --version`](https://pnpm.io/cli/with)은 최초 실행된 pnpm 버전을 확인한다.
+- **Corepack**은 shim 단계에서 먼저 버전을 선택한다. pnpm은 Corepack 경유를 감지하면 자체 전환을 생략한다.
+- **mise**는 pnpm 실행 전 버전과 경로를 선택한다. mise에 버전 선택을 일임하려면 pnpm 11 이상에서 `pmOnFail: ignore`로 자체 전환을 끈다.
+
+#### 버전별 설정
+
+| 최초 실행되는 pnpm | 자동 전환 설정 |
+| --- | --- |
+| 9.7 이상, 10 미만 | `manage-package-manager-versions=true`로 활성화하는 옵트인 방식 |
+| 10 | `managePackageManagerVersions` 기본값이 `true` |
+| 11 이상 | 버전 관리·엄격성 설정을 `pmOnFail`로 통합, 기본값 `download` |
+
+```yaml
+# pnpm-workspace.yaml — pnpm 11 이상
+pmOnFail: download
+```
+
+[`pmOnFail`](https://pnpm.io/settings/cli#pmonfail)은 다운로드 실패가 아니라 **선언 버전과 실행 버전의 불일치**를 처리한다. `download`는 자동 준비·전환, `error`는 실패, `warn`은 경고 후 현재 버전 사용, `ignore`는 검사·전환 생략이다.
+
+#### 지속적 업데이트와 일회성 실행
+
+```sh
+pnpm self-update           # 최신 안정판으로 변경
+pnpm self-update 10        # 10.x 최신 버전으로 변경
+pnpm self-update 10.15.0   # 정확한 버전으로 변경, 다운그레이드도 가능
+pnpm with 10.15.0 --version # 버전 지정을 바꾸지 않고 한 번 실행
+```
+
+- 기본 설정에서 프로젝트 루트에 pnpm `packageManager` 지정이 있으면 [`self-update`](https://pnpm.io/cli/self-update)는 **`package.json`의 지정 버전만 변경**한다. 다음 pnpm 명령이 새 버전을 준비·실행한다.
+- pnpm 버전 지정이 없거나 `pmOnFail: ignore`로 지정을 무시하면 `self-update`가 **전역 설치를 갱신**한다. 적용 범위를 구분하려면 전역 업데이트는 프로젝트 밖에서 실행한다.
+- Corepack 경유 시 pnpm은 `self-update`를 거부한다.
+
+#### 캐시·검증·오프라인
+
+- [pnpm 12.3.4](https://github.com/pnpm/pnpm/releases/tag/v12.3.4)의 기본 자동 전환 엔진 저장 위치는 `$PNPM_HOME/package-manager-store/v11/`이다. `v11`은 저장소 형식이며, 프로젝트 의존성 저장소 및 메타데이터용 `cacheDir`과 구분한다.
+- pnpm은 다운로드 타볼의 `integrity`와 새 엔진 설치 시 서명을 검증한다. `packageManager`의 `+sha224.…` 접미사는 버전 해석 시 제거하므로, 접미사 검증과 자체 무결성 검증은 다르다.
+- 오프라인 실행에는 엔진과 해석용 메타데이터 등 필요한 캐시가 모두 있어야 한다. 기본 `download` 정책에서 캐시가 부족하면 실패하며, 전역 버전으로 조용히 대체하지 않는다.
+
 ## yarn
 
 ### yarn 설치
