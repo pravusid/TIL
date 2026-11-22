@@ -29,3 +29,7 @@
 - 키워드 스터핑
 - 페이지 클로킹
 - 링크 파밍
+
+## 구글 검색 생성형 AI 최적화
+
+<https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ko>
