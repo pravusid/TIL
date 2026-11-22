@@ -174,6 +174,12 @@ option_settings:
 
 `save configuration` 값은 S3에 저장된다: `s3://elasticbeanstalk-{region}-{account}/resources/templates/{application}/`
 
+## 클러스터 모드
+
+- [AWS Elastic Beanstalk, 클러스터 모드 도입](https://aws.amazon.com/ko/blogs/korea/aws-elastic-beanstalk-introduces-cluster-mode/) (2026-09-18): 여러 애플리케이션을 관리형 EKS 인프라에서 함께 운영하는 클러스터 모드가 출시됐다.
+- 소스 코드, Dockerfile, 컨테이너 이미지로 배포할 수 있다. 소스 코드는 Cloud Native Buildpacks로 자동 컨테이너화하며, 배포·확장·패치·모니터링은 Beanstalk가 관리한다.
+- 여러 애플리케이션이 인프라를 공유할 때 적합하다. 단일 애플리케이션에는 기존 Standard 모드가 유리할 수 있다. 클러스터 모드 자체의 추가 요금은 없지만 EKS 컨트롤 플레인과 EKS Auto Mode 등 기반 리소스 요금은 발생한다.
+
 ## 참고
 
 ### timeout
