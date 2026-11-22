@@ -16,6 +16,7 @@
 - [Domain Graph Service를 활용한 광고 서비스의 GraphQL API 구현 사례](https://tv.naver.com/v/23652389)
 - [GraphQL 잘 쓰고 계신가요? (Production-ready GraphQL)](https://youtu.be/9G2vT4C4sAY)
 - <https://tomekdev.com/posts/benchmarking-graphql-solutions-in-the-js-ts-landscape>
+- [Why, after 6 years, I’m over GraphQL](https://bessey.dev/blog/2024/05/24/why-im-over-graphql/)
 
 ## Ecosystem
 
@@ -118,6 +119,13 @@ app.get('/', function (req, res) {
 
 app.listen();
 ```
+
+### GraphQL Clients
+
+- <https://github.com/0no-co/gql.tada>
+- <https://github.com/urql-graphql/urql>
+- <https://github.com/graphql-editor/graphql-zeus>
+- <https://github.com/facebook/relay>
 
 ### GraphQL Tools
 
