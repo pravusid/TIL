@@ -4,6 +4,7 @@
 .wiki/index.md
 
 .private/
+.scripts/
 
 node_modules/
 Rust/**/target/
@@ -11,3 +12,7 @@ Rust/**/target/
 
 .claude/settings.local.json
 .pi/settings.json
+
+/AGENTS.md
+/CLAUDE.md
+.mcp.json
