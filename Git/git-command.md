@@ -85,14 +85,47 @@ git commit --amend
 git rebase --continue
 ```
 
-방법3. `git history fixup` (Git 2.55+)
+방법3. `git history` (Git 2.54+ / 실험적 기능)
+
+특정 과거 커밋을 수정한 뒤 해당 커밋의 모든 후속 커밋을 자동으로 재적용한다. 기본적으로 대상 커밋의 후손인 **모든 로컬 브랜치**를 함께 갱신하며, 현재 `HEAD`만 갱신하려면 `--update-refs=head`를 사용한다. 기록을 다시 쓰므로 후속 커밋의 해시가 변경될 수 있다.
+
+- Git 2.54+: `reword`, `split`
+- Git 2.55+: `fixup`
+- 충돌이 발생할 수 있는 작업은 수행하지 않아 중간 상태를 남기지 않음
+- merge commit이 포함된 히스토리는 아직 지원하지 않음 (`git rebase --rebase-merges` 사용)
+
+#### `fixup`
+
+Staged 변경사항을 지정한 커밋에 반영한다. `git commit --fixup` 후 `git rebase --autosquash`를 실행하는 것과 비슷하지만, 해당 커밋을 포함하는 다른 로컬 브랜치도 함께 재작성한다.
 
 ```sh
 git add <filename>
 git history fixup <commit>
+
+# 현재 HEAD만 갱신
+git history fixup <commit> --update-refs=head
 ```
 
-Staged 변경사항을 지정한 과거 커밋에 반영하고, 이후 커밋을 재적용한다. 대상 커밋 이후의 커밋 해시는 변경될 수 있으며, 실험적 기능이다.
+#### `reword`
+
+과거 커밋의 메시지를 편집하고, 그 위의 커밋을 자동으로 재적용한다. 인덱스와 워킹 디렉터리는 변경하지 않는다.
+
+```sh
+git history reword <commit>
+```
+
+#### `split`
+
+하나의 커밋을 hunk 단위로 대화형 선택하여 두 개의 커밋으로 나눈다. 선택한 변경사항은 새로 만들어지는 부모 커밋으로 이동하고, 선택하지 않은 변경사항은 기존 커밋에 남는다. 이후 커밋은 자동으로 재적용된다.
+
+```sh
+git history split <commit>
+
+# 특정 경로의 변경만 분리 대상에 포함
+git history split <commit> -- <pathspec>...
+```
+
+`reword`, `split`은 인덱스와 워킹 디렉터리를 건드리지 않고 커밋 그래프만 다시 작성한다. 실행 전 ref 갱신 결과만 확인하려면 각 명령에 `--dry-run`을 추가한다.
 
 ## Tag
 
