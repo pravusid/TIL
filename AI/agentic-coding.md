@@ -9,7 +9,7 @@
 
 > 제작사별 모델마다 프롬프팅 방식에 차이가 있고, 신규모델이 나올 때마다 달라지므로 Learn & Unlearn 중요
 
-- [커스텀 룰](#agentsmd) 사용
+- [[#AGENTS.md|커스텀 룰]] 사용
   - 커스텀 룰은 지속적으로 개선
   - 하위 디렉토리에서 추가 규칙이 필요하다면 디렉토리별 커스텀 룰 사용
   - 그러나 코딩 에이전트들은 커스텀 룰을 제대로 따르지 않는 경우도 많기 때문에 중요한 지시사항이라면 프롬프트에 포함
@@ -34,105 +34,151 @@
 - 모델별로 차이는 있으나 context window 사용량이 40~50% 초과할 때부터 품질 저하 발생할 수 있음 (opus-4.5, gpt-5.2 이후 모델은 품질 저하 개선됨)
 - AI에게는 오히려 코드 중간중간의 주석이 도움이 될 때가 있음 (why, what, how 모두)
 
-### Prompt Engineering
+## Prompt/Context Engineering
 
-#### claude
-
-최근의 모델은 복잡한 프롬프팅이 필요하지 않음. 필수 지침만 최소로 관리.
-
-- 명시적이고 명확하게 지시: 모델이 추론할 것이라고 가정하지 말고, 원하는 바를 직접적이고 명확하게 진술
-  - 서문을 건너뛰고 바로 요청
-  - 작업할 내용뿐만 아니라 결과물에 포함되기를 원하는 것을 명시
-  - 품질 및 깊이 기대치에 대해 구체적으로 명시
-- 맥락과 동기 부여 제공: 왜 이 작업이 중요한지 설명하면 모델이 목표를 더 잘 이해하고 더 목적에 맞는 응답을 제공하는 데 도움이 됨
-- 구체적으로 작성
-  - 명확한 제약 조건 (단어 수, 형식, 일정)
-  - 관련 컨텍스트 (대상은 누구인지, 목표는 무엇인지)
-  - 원하는 결과물 구조 (표, 목록, 문단)
-  - 모든 요구 사항 또는 제한 사항 (식단 요구 사항, 예산 제한, 기술적 제약)
-- 예시는 항상 필요한 것은 아니지만, 개념을 설명하거나 특정 형식을 시연할 때 효과적, 다음은 예시를 사용해야 할 때의 조건임
-  - 원하는 형식을 설명하는 것보다 보여주는 것이 더 쉬울 때
-  - 특정한 어조나 스타일이 필요할 때
-  - 작업에 미묘한 패턴이나 관례가 포함될 때
-  - 간단한 지침으로 일관된 결과가 나오지 않았을 때
-- 불확실성을 표현할 권한을 부여
-  - 추측 대신 불확실성을 표현할 수 있는 명시적인 권한을 AI에게 부여하세요. 이는 환각(hallucination)을 줄이고 신뢰도를 높입니다.
-  - 예시: "이 재무 데이터를 분석하고 추세를 파악해 줘. 결론을 도출하기에 데이터가 불충분하다면, 추측하는 대신 그렇게 말해 줘."
-
-이전 모델에서 인기 있었던 일부 기법은 최신 모델에서 덜 필요함
-
-- 최신 모델은 XML 태그 없이도 구조를 잘 이해함
-  - 여러 콘텐츠가 혼합된 복잡한 프롬프트, 콘텐츠 경계 확신이 필요한 경우 에는 사용
-  - 명확한 제목, 공백, 명시적 언어 (아래의 정보를 사용하여 ...)로 대체
-- 역할 프롬프팅
-  - 최신 모델은 과도한 역할 프롬프팅이 불필요 (출력에 일관된 톤 유지, 복잡한 도메인 전문지식의 틀 유지 가 필요한 경우 사용)
-  - 역할을 할당하는 대신 원하는 관점이 무엇인지 명시적으로 밝히는 것으로 대체
-
-[추가내용](./agentic-coding/claude-best-practices-for-prompt-engineering.md)
+### claude
 
 refs
 
+- [[AI/agentic-coding/claude-best-practices-for-prompt-engineering|claude-best-practices-for-prompt-engineering]]
+- [[AI/agentic-coding/claude-model-and-effort-level-in-claude-code|Claude Code에서 Model과 Effort 구분하기]]
 - <https://docs.anthropic.com/ko/docs/build-with-claude/prompt-engineering/overview>
 - <https://claude.com/resources/tutorials/get-the-most-from-claude-opus-4-6>
+- [Claude Code 구축에서 얻은 교훈: 프롬프트 캐싱이 전부임 (x.com/trq212)](https://news.hada.io/topic?id=26835)
 - <https://claude.com/blog/best-practices-for-using-claude-opus-4-7-with-claude-code>
 - <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices>
+- [[AI/agentic-coding/the-new-rules-of-context-engineering-for-claude-5-generation-models|the-new-rules-of-context-engineering-for-claude-5-generation-models]]
+- [[AI/agentic-coding/claude-code-prompt-caching|Claude Code 프롬프트 캐싱]]
+- [[AI/agentic-coding/claude-api-prompt-caching|Claude API 프롬프트 캐싱]]
+- [[AI/agentic-coding/claude-change-effort-mid-conversation|Claude 대화 중 Effort 변경과 프롬프트 캐싱]]
+- [[AI/agentic-coding/maximizing-the-value-of-your-claude-code-sessions|Claude Code 세션의 토큰 효율 극대화]]
 
-#### codex
-
-- (codex-max) rollout(긴 에이전트 실행) 중에 "upfront plan, preambles, status updates"(계획 설명, 진행상황 보고) 를 말하게 하는 프롬프트는 제거
+### codex
 
 refs
 
 - <https://developers.openai.com/api/docs/guides/latest-model>
 - <https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide>
-- [[gpt-5.5-프롬프트-가이드]]
+- [[AI/agentic-coding/gpt-5.5-프롬프트-가이드|gpt-5.5-프롬프트-가이드]]
+- [[AI/agentic-coding/openai-api-prompt-caching|OpenAI API 프롬프트 캐싱]]
+- [[AI/agentic-coding/openai-change-reasoning-mid-conversation|OpenAI 대화 중 Reasoning Effort 변경과 프롬프트 캐싱]]
 
 ### AGENTS.md
 
 - <https://agents.md/>
-- [[claude-code-best-practices#CLAUDE.md]]
+- [Improve your AI code output with AGENTS.md](https://www.builder.io/blog/agents-md)
 - <https://www.claude.com/blog/using-claude-md-files>
 - <https://www.humanlayer.dev/blog/writing-a-good-claude-md>
 - <https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/>
 - [Stop Using /init for AGENTS.md](https://news.hada.io/topic?id=26972)
+- [[AI/agentic-coding/your-agentsmd-is-a-neural-net|AGENTS.md는 신경망처럼 훈련해야 한다]]
 
 > 커스텀 룰, 프로젝트 메모리
 
-목적
+목적:
 
 - 지속적인 컨텍스트 제공: 코드베이스 구조, 코딩 표준, 선호 워크플로우를 모델에게 알려줌
-- 반복 작업 감소: 모든 대화의 시작마다 프로젝트 기본 정보를 설명하지 않아도 됨
+- 반복 작업 감소, 컨텍스트 절약: 모든 대화의 시작마다 프로젝트 기본 정보를 설명하지 않아도 됨 또는 불필요한 탐색을 방지한다 (탐색을 위한 도구 출력도 모두 컨텍스트에 포함됨)
 
-best practices
+### 문서 관리
 
-- 최소한의 내용으로 유지 (100줄 정도)
-- 명확한 지침 (`DO`, `DON'T`), 그러나 지침은 최소화
-- 주제별 세부사항은 적당한 개수로 나열 (3~4개 이내)
-- 세부 지침이 필요한 상황이라면 별도의 파일로 분리하고, 파일위치와 설명 첨부
-- 주요 구성
-  - 프로젝트 요약, 아키텍처 패턴, 주요 라이브러리
-  - 프로젝트 구성 요소가 위치한 핵심 디렉토리 구조
-  - 표준 및 규칙 (linter 규칙, 코딩스타일 등은 제외)
-  - 개발 서버 실행, 테스트 실행 등 자주 사용하는 명령어
-  - 배포, 테스트 등 팀의 사용자 정의 도구 및 스크립트 사용 방법, MCP 등
-  - 표준 워크플로우: 코드 변경 전 따라야 할 계획 수립, 테스트, 커밋 형식 등의 단계
-  - 오답노트 (반복해서 잘못 작동하는 행동에 대한 지침)
+- [[AI/agentic-coding/openai-harness-engineering|하네스 엔지니어링: 에이전트 우선 개발 환경 설계]]
+- [세션 기록을 기억하는건 에이전트에 유용하지 않음 (12gramsofcarbon.com)](https://news.hada.io/topic?id=31112)
+- [[AI/agentic-coding/ai-agent-artifact-lifecycle|AI 에이전트 산출물의 문서 수명주기]]
+- [[AI/agentic-coding/deepseek-harness-document-management|DeepSeek Harness의 문서 관리 방식]]
 
-### 탐색
+### Articles
 
-- 질문을 작성하기 위해 모델과 질의응답
-- 내용이 어느정도 확보되면 질의응답을 다시 질문으로 요약
-- 추론모델에게 정리된 질문을 다시 입력
+- <https://github.com/davidkimai/Context-Engineering>
+- [The Prompt Engineering Playbook for Programmers](https://addyo.substack.com/p/the-prompt-engineering-playbook-for)
+- [바이브 코딩에는 컨텍스트 엔지니어링이 필요하다](https://blogbyash.com/translation/vibe-coding-needs-context-engineering/)
+- <https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html>
+- <https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html>
+- [컨텍스트 변질: 입력 토큰이 많아질수록 LLM 성능이 어떻게 변하는가 (research.trychroma.com)](https://news.hada.io/topic?id=22013)
+- [복잡한 코드베이스에서 AI를 제대로 작동하게 만드는 법; "research, plan, implement" workflow](https://news.hada.io/topic?id=23257)
+  - [No Vibes Allowed: Solving Hard Problems in Complex Codebases – Dex Horthy, HumanLayer](https://www.youtube.com/watch?v=rmvDxxNubIg)
+  - <https://github.com/ai-that-works/ai-that-works/tree/main/2025-08-05-advanced-context-engineering-for-coding-agents>
+- <https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents>
+- <https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering>
+- [[AI/agentic-coding/prewalk|Prewalk: 계획이 아니라 궤적을 넘기기]]
+- [[AI/agentic-coding/how-coding-agents-read-your-code|코딩 에이전트는 코드를 어떻게 읽는가]]
+- [[AI/agentic-coding/prompt-caching-in-agents|에이전트에서 프롬프트 캐싱이 작동하는 방식]]
+- [[AI/agentic-coding/claude-code-plan-mode|Claude Code의 plan 모드를 더 이상 사용하지 않는 방법]]
+- [[AI/agentic-coding/how-compaction-works-in-pi|Pi의 Compaction 작동 방식]]
+- [[AI/agentic-coding/claude-code-large-codebases|대규모 코드베이스에서 Claude Code를 운영하는 방법]]
+- [[AI/agentic-coding/how-to-work-and-compound-with-ai|AI와 일하고 성과를 축적하는 방법]]
+- [[AI/agentic-coding/why-senior-developers-fail-to-communicate-their-expertise|시니어 개발자가 전문성을 전달하지 못하는 이유]]
 
-### [Augmented Coding: Beyond the Vibes - kent beck](./agentic-coding/augmented-coding-beyond-the-vibes.md)
+## Spec-Driven Development
 
-AI가 잘못하고 있다는 세 가지 신호
+- <https://github.com/github/spec-kit>
+- <https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html>
+  - <https://news.hada.io/topic?id=23776>
+- [스펙 주도 개발(SDD): 워터폴의 귀환](https://news.hada.io/topic?id=24400)
+- <https://developers.googleblog.com/conductor-introducing-context-driven-development-for-gemini-cli/>
+- [AI 에이전트를 위한 좋은 스펙 작성법](https://news.hada.io/topic?id=25949)
+- [충분히 상세한 명세는 코드다 (haskellforall.com)](https://news.hada.io/topic?id=27662)
 
-> 1. 비슷한 행동을 반복한다 (무한루프 등)
-> 2. 내가 요청하지 않은 기능 구현. 그게 논리적인 다음 단계가 맞을지라도.
-> 3. 테스트를 삭제하거나 비활성화는 등, AI가 치팅하는 걸로 느껴지는 그 외 모든 신호.
+## Harnesses
 
-[[augmented-coding-beyond-the-vibes#TDD를 돕는 시스템 프롬프트|TDD를 돕는 시스템 프롬프트]]
+- [[Tools/agents/what-is-a-harness|Agent harness란 무엇인가]]
+- [[Tools/agents/durable-agentharness-design|Durable AgentHarness 설계]]
+- [[AI/agentic-coding/software-after-ai|AI 이후의 소프트웨어: 하네스 시대의 개막]]
+
+## Long running agents
+
+- <https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents>
+- <https://www.anthropic.com/engineering/building-c-compiler>
+- <https://developers.openai.com/blog/skills-shell-tips>
+- <https://developers.openai.com/blog/run-long-horizon-tasks-with-codex>
+- <https://www.anthropic.com/engineering/harness-design-long-running-apps>
+- <https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex>
+
+### Agentic Engineering
+
+- <https://zed.dev/agentic-engineering>
+- <https://simonwillison.net/2026/Feb/23/agentic-engineering-patterns/>
+- <https://github.com/openai/symphony>
+- [멀티 에이전트 오케스트레이션은 왜 잘 안 되는가?](https://shalomeir.substack.com/p/multi-agent-orchestration-problems)
+- [[AI/agentic-coding/how-openai-codex-team-builds-with-codex|OpenAI Codex 팀이 Codex로 제품을 만드는 방식]]
+- [[AI/agentic-coding/why-harness-engineering-is-so-hard|하니스 엔지니어링이 어려운 이유]]
+- [[AI/agentic-coding/software-engineering-at-the-tipping-point|전환점에 선 소프트웨어 엔지니어링]]
+- [[AI/agentic-coding/design-centered-ai-coding-development-process|설계를 중심으로 한 최근 AI 코딩 개발 프로세스]]
+- [[AI/agentic-coding/agentic-coding-bet-on-primitives|에이전틱 코딩 시대에는 primitive에 베팅하라]]
+- [[AI/agentic-coding/sub-agents-are-just-wrong|Sub-agent는 그냥 틀렸다]]
+- [[AI/agentic-coding/tobi-lutke-ai-agents-better-decisions-future-of-work|Tobi Lütke: AI 에이전트, 더 나은 의사결정, 그리고 일의 미래]]
+- [[AI/agentic-coding/complete-guide-to-pstack|pstack 완전 가이드와 코딩은 죽었다 — lauren(@poteto)]]
+- [[AI/agentic-coding/building-agents-when-to-fold-subagents-into-your-main-agent-loop|Subagent를 main agent loop로 통합해야 할 때]]
+
+### Loop Engineering
+
+- [에이전트 루프 설계하기 (simonwillison.net)](https://news.hada.io/topic?id=23470)
+- <https://ghuntley.com/ralph/>
+- [test-coverage-ralph.sh](https://gist.github.com/mattpocock/aaab9c629c733b75398aee9d839d6d5f)
+- [[AI/agentic-coding/the-coming-loop|다가오는 루프]]
+- [[AI/agentic-coding/the-art-of-loop-engineering|루프 엔지니어링의 미학]]
+- [[AI/agentic-coding/getting-started-with-loops|루프 시작하기]]
+- [[AI/agentic-coding/the-human-in-the-loop-is-tired|루프 안의 인간은 지쳤다]]
+- [[AI/agentic-coding/closing-the-verification-loop|Verification loop 닫기]]
+- [[AI/agentic-coding/building-verification-loops-in-claude-code-with-skills|Claude Code skill로 verification loop 만들기]]
+- [[AI/agentic-coding/ai-written-unit-tests-debate|AI가 작성하는 unit test 논쟁과 테스트케이스 작성 원칙]]
+
+### 이해(인지) 부채, Code Review
+
+- [이해 부채: LLM이 만든 코드가 남기는 시한폭탄 (codemanship.wordpress.com)](https://news.hada.io/topic?id=23384)
+- [AI 시대에 코드 리뷰, 어떻게 해야할까?](https://flowkater.io/posts/2026-03-08-ai-code-review/)
+- [코드 리뷰를 없애는 방법 (latent.space)](https://news.hada.io/topic?id=27546)
+- [모든 리뷰 단계는 속도를 10배 느리게 만든다 (apenwarr.ca)](https://news.hada.io/topic?id=27608)
+- [에이전틱 코드 리뷰 (substack.com/addyo)](https://news.hada.io/topic?id=30571)
+- <https://www.geoffreylitt.com/2026/07/02/understanding-is-the-new-bottleneck.html>
+- [[AI/agentic-coding/why-software-factories-fail|소프트웨어 팩토리가 실패하는 이유: 하니스만으로는 부족하다]]
+- [[AI/agentic-coding/code-review-suggestions|코드리뷰를 위한 제안들]]
+
+### Dark Factory
+
+- [소프트웨어 팩토리와 에이전트 시대의 도래 (factory.strongdm.ai)](https://news.hada.io/topic?id=26493)
+- [[AI/agentic-coding/autonomous-software-loop|사람은 첫 삽만 뜬다: 테스트까지 스스로 하는 소프트웨어 루프]]
+- [[AI/agentic-coding/solo-software-factory-without-reading-code|코드를 읽지 않고 혼자 25만 줄을 운영하는 소프트웨어 팩토리]]
 
 ## Series of articles
 
@@ -146,57 +192,6 @@ AI가 잘못하고 있다는 세 가지 신호
 - [AI 시대의 소스코드 품질](https://wiki.g15e.com/pages/Source%20code%20quality%20in%20the%20AI%20era)
 - [에이전트 기반 코딩](https://wiki.g15e.com/pages/Agentic%20coding)
 
-## Context Engineering
-
-- <https://github.com/davidkimai/Context-Engineering>
-- [바이브 코딩에는 컨텍스트 엔지니어링이 필요하다](https://blogbyash.com/translation/vibe-coding-needs-context-engineering/)
-- <https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html>
-- <https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html>
-- [컨텍스트 변질: 입력 토큰이 많아질수록 LLM 성능이 어떻게 변하는가 (research.trychroma.com)](https://news.hada.io/topic?id=22013)
-- [복잡한 코드베이스에서 AI를 제대로 작동하게 만드는 법; "research, plan, implement" workflow](https://news.hada.io/topic?id=23257)
-  - [No Vibes Allowed: Solving Hard Problems in Complex Codebases – Dex Horthy, HumanLayer](https://www.youtube.com/watch?v=rmvDxxNubIg)
-  - <https://github.com/ai-that-works/ai-that-works/tree/main/2025-08-05-advanced-context-engineering-for-coding-agents>
-- <https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents>
-- <https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering>
-
-## Spec-Driven-Development
-
-- <https://github.com/github/spec-kit>
-- <https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html>
-  - <https://news.hada.io/topic?id=23776>
-- [스펙 주도 개발(SDD): 워터폴의 귀환](https://news.hada.io/topic?id=24400)
-- <https://developers.googleblog.com/conductor-introducing-context-driven-development-for-gemini-cli/>
-- [충분히 상세한 명세는 코드다 (haskellforall.com)](https://news.hada.io/topic?id=27662)
-
-## Long running agents
-
-- <https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents>
-- <https://ghuntley.com/ralph/>
-- [test-coverage-ralph.sh](https://gist.github.com/mattpocock/aaab9c629c733b75398aee9d839d6d5f)
-- <https://www.anthropic.com/engineering/building-c-compiler>
-- <https://developers.openai.com/blog/skills-shell-tips>
-- <https://openai.com/ko-KR/index/harness-engineering/>
-- <https://developers.openai.com/blog/run-long-horizon-tasks-with-codex>
-- <https://www.anthropic.com/engineering/harness-design-long-running-apps>
-- <https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex>
-
-### Agentic Engineering
-
-- <https://zed.dev/agentic-engineering>
-- <https://simonwillison.net/2026/Feb/23/agentic-engineering-patterns/>
-- <https://github.com/openai/symphony>
-
-### Loop Engineering
-
-### 이해(인지) 부채, Code Review
-
-- [이해 부채: LLM이 만든 코드가 남기는 시한폭탄 (codemanship.wordpress.com)](https://news.hada.io/topic?id=23384)
-- [AI 시대에 코드 리뷰, 어떻게 해야할까?](https://flowkater.io/posts/2026-03-08-ai-code-review/)
-- [코드 리뷰를 없애는 방법 (latent.space)](https://news.hada.io/topic?id=27546)
-- [모든 리뷰 단계는 속도를 10배 느리게 만든다 (apenwarr.ca)](https://news.hada.io/topic?id=27608)
-- [에이전틱 코드 리뷰 (substack.com/addyo)](https://news.hada.io/topic?id=30571)
-- <https://www.geoffreylitt.com/2026/07/02/understanding-is-the-new-bottleneck.html>
-
 ## Refs
 
 - [무신사 X GitHub Copilot은 정말로 우리의 생산성을 높였을까?](https://medium.com/musinsa-tech/de149ad7b7f6)
@@ -204,17 +199,9 @@ AI가 잘못하고 있다는 세 가지 신호
 - [LLM이 실제로 프로그래머의 생산성을 얼마나 향상시키고 있을까?](https://news.hada.io/topic?id=19672)
 - [AI Blindspots – AI 코딩 중에 발견한 LLM의 맹점들](https://news.hada.io/topic?id=19859)
 - [에이전틱 코딩에서 개발자 역량의 역할](https://news.hada.io/topic?id=20006)
-- [Vibe Coding 매뉴얼: AI 지원 개발을 위한 템플릿](./agentic-coding/vibe-coding-manual.md)
-- [AI 시대의 시니어 개발자 역량 : 더 나은 결과를 위한 경험 활용](./agentic-coding/how-seasoned-developers-can-achieve-great-results-with-ai-coding-agents.md)
 - [Cloudflare가 Claude와 함께 OAuth를 빌드하고 모든 프롬프트를 공개함](https://news.hada.io/topic?id=21256)
-- [Vibe 코딩은 저품질 작업에 대한 변명이 될 수 없어요](./agentic-coding/vibe-coding-is-not-an-excuse-for-low-quality-work.md)
-- [에이전트 기반 AI는 왜 좋은 페어 프로그래머가 아닌가](./agentic-coding/why-agents-are-bad-pair-programmers.md)
-- [Cursor 사용 방법 (+ 최고의 팁)](./agentic-coding/cursor-tips.md)
-- [Claude Code: Best practices for agentic coding - anthropic](./agentic-coding/claude-code-best-practices.md)
 - [Here’s how I use LLMs to help me write code](https://simonwillison.net/2025/Mar/11/using-llms-for-code/)
 - [Accelerating Large-Scale Test Migration with LLMs](https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b)
-- [The Prompt Engineering Playbook for Programmers](https://addyo.substack.com/p/the-prompt-engineering-playbook-for)
-- [바이브 코딩 바이블: AI 에이전트 시대의 새로운 코딩 패러다임](./agentic-coding/vibe-coding-bible.md)
 - [AI 시대의 새로운 개발자 패턴들](https://news.hada.io/topic?id=21115)
 - [에이전트와 함께 프로그래밍하는 방법](https://news.hada.io/topic?id=21418)
   - > LLM 기반 코드 생성 도구에 대한 흔한 비판 중 하나는 코드 생성 자체는 전체 소프트웨어 비용에서 극히 일부에 불과하다는 것임 (...) 그러나 대규모 유지보수 경험만을 전체 산업의 본질로 확대 해석하면 안 됨
@@ -236,8 +223,6 @@ AI가 잘못하고 있다는 세 가지 신호
 - [AI에 대한 열풍 속에서 소프트웨어 엔지니어들은 어떻게 생각하고 있나요?](https://news.hada.io/topic?id=22489)
 - [GenAI를 통한 소프트웨어 엔지니어링](https://news.hada.io/topic?id=22583)
 - [프롬프팅 101](https://www.youtube.com/watch?v=ysPbXH0LpIE)
-- [Improve your AI code output with AGENTS.md](https://www.builder.io/blog/agents-md)
-- [에이전트 루프 설계하기 (simonwillison.net)](https://news.hada.io/topic?id=23470)
 - [코딩을 위한 효과적인 하위 에이전트를 활성화하는 방법](https://www.youtube.com/watch?v=jxDy33IqtjI)
 - [AI가 이 코드의 작동 방식을 깊이 이해하고 있다](https://news.hada.io/topic?id=24637)
 - [Claude Code의 모든 기능 활용법](https://news.hada.io/topic?id=24099)
@@ -252,20 +237,27 @@ AI가 잘못하고 있다는 세 가지 신호
 - [OMS에서 Claude AI를 활용하여 변화된 업무 방식](https://helloworld.kurly.com/blog/oms-claude-ai-workflow/)
 - [AI에 반대하는 분위기에 휩쓸리지 마세요](https://news.hada.io/topic?id=25750)
 - [Agent Psychosis: Are We Going Insane?](https://lucumr.pocoo.org/2026/1/18/agent-psychosis/)
-- [AI 에이전트를 위한 좋은 스펙 작성법](https://news.hada.io/topic?id=25949)
 - [Andrej Karpathy의 최근 몇 주간 Claude 코딩 경험에 대한 단상](https://news.hada.io/topic?id=26183)
 - <https://code.claude.com/docs/en/best-practices>
 - <https://boristane.com/blog/how-i-use-claude-code/>
 - <https://lucumr.pocoo.org/2026/2/13/the-final-bottleneck/>
-- [소프트웨어 팩토리와 에이전트 시대의 도래 (factory.strongdm.ai)](https://news.hada.io/topic?id=26493)
 - [2026년 AI와 UX에 대한 18가지 예측 (uxtigers.com)](https://news.hada.io/topic?id=26528)
 - [Compound Engineering : AI 네이티브 엔지니어링 철학 (every.to)](https://news.hada.io/topic?id=26560)
-- [Claude Code 구축에서 얻은 교훈: 프롬프트 캐싱이 전부임 (x.com/trq212)](https://news.hada.io/topic?id=26835)
 - [GPT-5.4 also has a 1M context window, but their evals show that needle-in-a-haystack (MRCR v2) scores 97% at 16-32K tokens, drops to 57% at 256-512K, and just 36% at 512K-1M.](https://x.com/cline/status/2029642984351010874)
 - [에이전틱 엔지니어링 시대의 생존 스킬 9가지](https://flowkater.io/posts/2026-03-01-agentic-engineering-9-skills/)
 - [코드 작성 속도가 문제라고 생각했다면, 더 큰 문제가 있는 것이다 (andrewmurphy.io)](https://news.hada.io/topic?id=27624)
 - [우리, 프로그래머들 — .md로 코딩하는 시대](https://velog.io/@teo/we-programmer)
 - [속도를 늦춰야 하는 이유 (mariozechner.at)](https://news.hada.io/topic?id=27861)
-- [멀티 에이전트 오케스트레이션은 왜 잘 안 되는가?](https://shalomeir.substack.com/p/multi-agent-orchestration-problems)
 - [A new era for software testing](https://antirez.com/news/168)
 - [AI시대 나의 전문성을 재설계하는 법](https://drive.google.com/file/d/19rY4idXdBoFyqqzu0ImZe45C31ETb7rC/view)
+
+## Archive
+
+- [[AI/agentic-coding/vibe-coding-manual|Vibe Coding 매뉴얼: AI 지원 개발을 위한 템플릿]]
+- [[AI/agentic-coding/cursor-tips|Cursor 사용 방법 (+ 최고의 팁)]]
+- [[AI/agentic-coding/how-seasoned-developers-can-achieve-great-results-with-ai-coding-agents|AI 시대의 시니어 개발자 역량 : 더 나은 결과를 위한 경험 활용]]
+- [[AI/agentic-coding/vibe-coding-is-not-an-excuse-for-low-quality-work|Vibe 코딩은 저품질 작업에 대한 변명이 될 수 없어요]]
+- [[AI/agentic-coding/claude-code-best-practices|Claude Code: Best practices for agentic coding - anthropic]]
+- [[AI/agentic-coding/vibe-coding-bible|바이브 코딩 바이블: AI 에이전트 시대의 새로운 코딩 패러다임]]
+- [[AI/agentic-coding/why-agents-are-bad-pair-programmers|에이전트 기반 AI는 왜 좋은 페어 프로그래머가 아닌가]]
+- [[AI/agentic-coding/augmented-coding-beyond-the-vibes|Augmented Coding: Beyond the Vibes - kent beck]]
