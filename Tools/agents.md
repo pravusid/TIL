@@ -16,24 +16,25 @@
 ### OS native
 
 - <https://github.com/anthropic-experimental/sandbox-runtime>
-- <https://github.com/afshinm/zerobox> Lightweight, cross-platform process sandboxing powered by OpenAI Codex's runtime.
 
 ### docker
 
 - <https://docs.docker.com/ai/sandboxes/>
 - <https://github.com/dagger/container-use> (agent 실행환경 격리, 병렬작업)
-- <https://github.com/strongdm/leash> Leash wraps AI coding agents in containers and monitors their activity.
 
 ### 기타
 
+- <https://github.com/firecracker-microvm/firecracker> Secure and fast microVMs for serverless computing
 - <https://github.com/superradcompany/microsandbox> easy and fast microVMs for running untrusted workloads
 - <https://github.com/vercel-labs/just-bash> A sandboxed bash interpreter for AI agents
+- <https://github.com/trailofbits/coop> Isolated VM environment for running Claude Code and Codex
 
 ## Proxy
 
 - <https://github.com/router-for-me/CLIProxyAPI>
 - <https://github.com/automazeio/vibeproxy>
 - <https://github.com/kaitranntt/ccs>
+- <https://github.com/manaflow-ai/subrouter> routes Codex/Claude Code traffic across multiple ChatGPT Pro/Claude Max subscriptions
 
 ## [[vs-code]] Github Copilot Chat
 
@@ -64,12 +65,15 @@
 - <https://github.com/anthropics/claude-code?tab=readme-ov-file#data-collection-usage-and-retention>
 
 consumer products
+
 > We will not use your Inputs or Outputs to train our generative models (i.e. Claude), unless you’ve explicitly reported the materials to us (for example via our feedback mechanisms as noted below) or you’ve explicitly opted in to training (for example by joining our trusted tester program).
 
 commercial products
+
 > By default, we will not use your inputs or outputs from our commercial products to train our models.
 
 claude code
+
 > We may use feedback to improve our products and services, but we will not train generative models using your feedback from Claude Code. Given their potentially sensitive nature, we store user feedback transcripts for only 30 days.
 
 ### Claude Prompts
@@ -141,17 +145,10 @@ Kiro는 핵심 프로젝트 컨텍스트를 설정하는 세 가지 필수 파�
 - 설계(Design): 기술 아키텍처 및 구현 접근 방식
 - 작업(Tasks): 개별적이고 추적 가능한 구현 단계
 
-## crush
+## security
 
-<https://github.com/charmbracelet/crush>
-
-> AI coding agent for your favourite terminal
-
-## forge
-
-<https://github.com/antinomyhq/forge>
-
-> AI enabled pair programmer for Claude, GPT, O Series, Grok, Deepseek, Gemini and 300+ models
+- <https://github.com/openai/codex-security>
+- <https://github.com/vercel-labs/deepsec/>
 
 ## multiplexer + agents
 
