@@ -4,7 +4,6 @@
 - <https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview>
 - <https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/best-practices>
 - <https://github.com/anthropics/claude-plugins-official>
-- <https://github.com/openai/skills>
 - <https://skills.sh/>
 
 ## vs slash commands
@@ -20,7 +19,3 @@
 - <https://websitemain.claude.com/blog/complete-guide-to-building-skills-for-claude>
 - <https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals>
 - [Lessons from Building Claude Code: How We Use Skills](https://x.com/trq212/status/2033949937936085378)
-
-## refs
-
-- <https://github.com/planetscale/database-skills>

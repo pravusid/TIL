@@ -8,6 +8,8 @@
 - <https://github.com/nousresearch/hermes-agent> The agent that grows with you
 - <https://github.com/vercel-labs/open-agents> An open source template for building cloud agents
 - <https://github.com/vercel-labs/personal-agent-template> Open-source template for a durable personal AI agent
+- <https://github.com/cloudflare/cloudflare-os> An AI productivity environment with agents, sandboxed apps, and capability-based security
+- <https://github.com/PrimeIntellect-ai/prime-agent> A self-improving RLM harness for long-running coding and research work
 
 ## frameworks/libraries
 

@@ -19,6 +19,18 @@
 
 ## tools
 
+### KOSIS 국가통계포털
+
+| 항목 | 값 |
+| --- | --- |
+| 원격 MCP 서버 URL | `https://kosismcp2026.vercel.app/api/mcp` |
+| 프로토콜 | MCP (Model Context Protocol) |
+| 접속 방식 | HTTPS 원격 endpoint |
+| 인증 | 없음 |
+| 상태 | 시범서비스 |
+
+- 출처: [KOSIS 공지](https://kosis.kr/serviceInfo/noticeDetail.do?boardIdx=2553) 및 첨부 설정 가이드 PDF
+
 - <https://github.com/upstash/context7> Up-to-date code documentation for LLMs and AI code editors
 - <https://github.com/oraios/serena> powerful coding agent toolkit capable of turning an LLM into a fully-featured agent that works directly on your codebase
 - <https://github.com/timescale/pg-aiguide>
