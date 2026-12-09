@@ -19,6 +19,7 @@
 - [LiveCodeBench](https://livecodebench.github.io/leaderboard.html) 시점 이후 공개된 경쟁 프로그래밍 문제로 code generation을 평가하는 benchmark. 리더보드 데이터가 2025-08 이후 갱신되지 않아 최신 모델 비교에는 쓸 수 없다
 - [APEX-SWE](https://www.mercor.com/apex/apex-swe-leaderboard/) software engineering 과제의 Pass@1을 harness·effort별로 평가하는 Mercor benchmark. effort별 항목 순위와 모델 단위 순위를 구분한다
 - [MacroscopeBench](https://macroscope.com/benchmark) 실제 bug를 도입한 commit을 리뷰해 known-bug recall과 전체 발견의 precision을 측정하는 코드 리뷰 benchmark. Score는 두 지표의 조화평균이며, 모델별 3회 실행 평균과 리뷰 과제당 inference 비용·중앙 실행시간을 공개한다. judge 비용은 제외한다
+- [Frontier Review](https://capy.ai/research/frontier-review) 오픈소스 저장소 9개의 대규모 PR 60건을 동일한 읽기 전용 Capy harness에서 리뷰하는 코드 리뷰 benchmark. 작성자가 수정한 버그와 verifier가 소스 코드에서 확인한 추가 버그를 집계해 모델·effort별 PR당 평균 버그 수·precision·토큰 비용을 공개한다
 - [SWE-Atlas-QnA-AA](https://artificialanalysis.ai/agents/coding-agents) 저장소에 관한 기술 Q&A 124개를 평가하는 AA Coding Agent Index v2.0 구성 평가. 구현 성공률과 구분한다
 
 ## ML engineering·과학 연구
@@ -41,6 +42,8 @@
 - [FrontierHarness Eval v1.0](https://frontierharness.org/) 동일한 model·runtime과 fresh checkpoint에서 9개 harness·12개 configuration을 360개 software engineering trial로 비교하는 benchmark
 - [[AI/agentic-coding/benchmarking-coding-agents-databricks-multi-million-line-codebase|Databricks 멀티 밀리언 라인 코드베이스 coding agent benchmark]] 실제 내부 PR과 holdout test로 model–harness 조합의 성공률과 task당 비용을 평가한 사례
 - [Composio Kimi K3 harness 비교](https://x.com/composio/status/2083161873357111297) Kimi K3를 고정하고 여섯 harness를 26개 agentic task의 성공률, 비용, 실행 시간으로 비교한 실험
+- [Kevin Kern의 Agentic Coding Meta](https://kevinkern.dev/meta) 한 재무 앱의 기능 구현 결과를 바탕으로 orchestrator·worker·reviewer의 모델 조합을 품질 점수·비용·실행 시간으로 비교하는 tier list
+  - [Marlies Workflows — Purchase Planning](https://kevinkern.dev/benchmarks/marlies-workflows/long-running/) 예산·구매 요청·승인·지출·보고 기능을 구현하는 장기 과제에서 단일 agent와 병렬 팀을 비교한다. 실행별 UI/UX·코드 품질·backend 검사·입력 복구·비용·시간을 공개한다
 
 ## 실무·경제 활동 에이전트
 
@@ -75,6 +78,7 @@
 
 ## 지식·추론
 
+- [SimpleBench](https://simple-bench.com/) 전문 지식이 필요 없는 200개 이상의 텍스트 객관식 문항으로 시공간 추론·사회적 지능·언어적 함정에 대한 견고성을 평가하는 benchmark. 객관식 리더보드는 5회 평균 점수(AVG@5)를 공개한다
 - [Humanity’s Last Exam](https://agi.safe.ai/) 100개 이상의 분야에서 전문가가 만든 2,500개 multimodal question으로 고난도 학술 지식·추론·confidence calibration을 평가하는 benchmark
 - [AA-Omniscience](https://artificialanalysis.ai/evaluations/omniscience) 여러 분야의 사실 지식 정확도와, 모르는 질문에 답을 시도하는 hallucination rate를 따로 측정하는 benchmark
 - [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/methodology/intelligence-benchmarking) v5.0.1은 지식 노동·agent·coding·과학 추론·장문 평가 9개를 결합하고 effort별 작업당 비용·출력 토큰을 함께 공개하는 종합 지수
