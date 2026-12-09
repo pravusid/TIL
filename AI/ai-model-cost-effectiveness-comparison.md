@@ -1,5 +1,156 @@
 # ai-agent-cost-effectiveness-comparison
 
+## 구독 요금제의 API 대비 사용량 배수와 Bug Hunt Bench 비용
+
+> [!note] 비교 기준
+> - 출처: [Paweł Huryn — 구독 요금제 사용량 측정](https://x.com/PawelHuryn/status/2123650574373605874) (2026-11-20 게시, Bug Hunt Bench 2026-11-19 업데이트 기준)
+> - 사용량 배수는 한 달 동안 요금제 한도로 사용할 수 있는 양을 공개 API 가격으로 환산한 뒤 요금제 가격으로 나눈 값이다. 46.4x는 월 $100으로 API $4,640어치를 사용한다는 뜻이다.
+> - 2026-11-19~20에 각 요금제의 사용량 meter로 측정했다. ChatGPT Pro와 Muse Code는 10월 1일 측정값이다.
+> - 주 단위 한도를 모두 사용할 수 있다고 가정하고, Claude Max에 포함된 월 $100 API credit은 계산에서 제외했다.
+
+### 결론
+
+- **구독 배수는 Claude Max가 가장 높다.** Opus 5.5 기준 46.4x로 ChatGPT Pro의 약 4.5배다.
+- **배수가 높아도 실행당 비용 효율이 가장 높지는 않다.** 구독 가격으로 환산해도 GPT-6.2 Sol max는 Opus 5.5 max보다 더 많은 버그를 약 절반 비용으로 고쳤다.
+- **Review subagent 후보로 GPT-6.2 Sol이 유리하다.** 저자는 이 결과를 Sol을 review subagent로 사용할 강한 근거로 제시했다.
+- **Gemini 4 Neon은 성능·비용이 모두 좋지만 사용 경로가 제한된다.** 구독 계정으로 다른 하네스에서 사용하는 것은 Google 약관 위반이며, 현재는 API key로만 허용된다.
+
+### 요금제별 사용량 배수
+
+| 요금제              |     가격 | 측정 모델·도구              |   배수 | 측정 범위    | 월 API 환산액 | 비고                                                        |
+| ------------------- | -------: | --------------------------- | -----: | ------------ | ------------: | ----------------------------------------------------------- |
+| Claude Max          |  $100/월 | Opus 5.5 · Claude Code      |  46.4x | 45.2–47.6x   |       ≈$4,640 |                                                             |
+| Claude Max          |  $100/월 | Fable 5.2 · Claude Code     |  27.3x | 25.6–29.0x   |       ≈$1,360 | Fable을 주의 절반만 쓸 수 있다면 Fable 단독 13.6x           |
+| Google AI Ultra     | $99.99/월 | Gemini 4 Neon · Antigravity CLI | 25.8x | 25.3–26.3x |       ≈$2,580 | CLI token 집계가 10–38% 낮게 나와 실제는 28–41x로 추정      |
+| X Premium           |   $30/월 | Grok 4.7 · Grok Build       |  20.3x | 20.1–20.5x   |         ≈$610 | low effort 기준이며 xhigh agent 작업은 약 20–26x            |
+| ChatGPT Pro         |  $100/월 | GPT-6.1 Sol · Codex CLI     | 10.25x | 9.95–10.55x  |       ≈$1,025 | 10월 1일 측정값                                             |
+| Muse Code High Usage |  $15/월 | Muse Spark 1.3 · Muse Code  |   9.3x | 8.9–9.7x     |         ≈$140 | 10월 1일 측정값                                             |
+
+### Bug Hunt Bench의 구독 가격 기준 비용
+
+Bug Hunt Bench는 6개 모델의 모든 effort를 28회 실행으로 비교한다. 점수는 심어 둔 버그 105개 중 고친 개수이며, 숨겨 둔 정답 key로 blind 검증한다. 심지 않은 실제 결함은 별도로 세고 점수에 더하지 않는다. 실행당 비용은 API list price 기준 비용을 요금제별 배수로 나눈 값으로, 한 번 실행이 월 요금 중 얼마를 소모하는지 나타낸다.
+
+| 모델·effort           | 점수 /105 | 소요 시간 | 구독 기준 실행 비용 |
+| --------------------- | --------: | --------: | ------------------: |
+| Gemini 4 Neon xhigh   |      63.0 |  75.9분   |               $1.80 |
+| GPT-6.2 Astra max     |      62.7 | 121.8분   |               $2.77 |
+| Fable 5.2 max         |      58.0 | 142.8분   |               $5.12 |
+| Gemini 4 Neon high    |      57.0 |  45.4분   |               $1.13 |
+| GPT-6.2 Sol max       |      54.7 |  68.2분   |               $0.68 |
+| GPT-6.2 Sol xhigh     |      49.0 |  41.4분   |               $0.38 |
+| Fable 5.2 xhigh       |      49.0 |  57.0분   |               $2.23 |
+| Opus 5.5 max          |      41.7 |  66.9분   |               $1.26 |
+| Opus 5.5 xhigh        |      36.0 |  42.5분   |               $0.75 |
+| Grok 4.7 xhigh        |      29.0 |  44.7분   |               $1.13 |
+
+- GPT-6.2 Sol xhigh와 Fable 5.2 xhigh는 49점으로 같지만 실행 비용은 Fable이 약 5.9배 높다.
+- Claude Max의 46x를 적용해도 Opus 5.5 max는 Sol max보다 실행당 약 2배 비싸고 13점 낮다.
+- OpenAI 모델 비용에는 GPT-6.1 Sol로 측정한 10월 배수 10.25x를 적용했다. GPT-6.2 계열의 실제 배수와 다를 수 있다.
+- Grok 4.7 비용은 CLI가 billing이 아닌 context 점유량을 보고하므로 재구성한 하한값이다.
+
+![Bug Hunt Bench 리더보드 — 모델·effort별 점수, 소요 시간, 구독 기준 실행 비용](imgs/ai-model-cost-effectiveness-bughunt-leaderboard.webp)
+
+![Bug Hunt Bench 점수와 구독 기준 실행 비용의 관계](imgs/ai-model-cost-effectiveness-bughunt-score-vs-cost.webp)
+
+### 저자의 운영 구성
+
+- **Opus 5.5 (xhigh):** 신뢰가 필요한 판단, 전략, taste, 다른 agent 관리
+- **GPT-6.2 Sol:** 코딩과 리뷰 (원문 effort 표기는 `thigh`)
+- `/delegation`, `/codex-agents`, `/gemini-agents` 등의 skill을 [phuryn/product-engineering](https://github.com/phuryn/product-engineering)에 MIT license로 공개했다.
+
+### 측정 방법 보충
+
+저자가 댓글 질문에 답한 내용이다.
+
+- **측정 방식:** 기본 설정으로 주간 사용량의 몇 %를 소모하면서 1% 단위 변화를 모두 관찰했다. Claude Code에서는 `/autocompact 300000` 같은 설정으로 비용을 낮출 수 있다고 덧붙였다.
+- **Gemini 가격 기준:** 프로모션 가격이나 12월부터 적용되는 가격이 아니라, Google의 표준 유료 가격인 입력 $3 / 출력 $15 per MTok을 사용했다. 측정 시점(11월 18일)에는 프로모션이 없었다. 리더보드 이미지에는 측정일이 11월 19~20일로 적혀 있다.
+- **API 가격이 바뀔 때:** 배수는 API 가격에 따라 달라지지만 구독 기준 실행 비용은 달라지지 않는다. 실행 비용은 월 요금 중 한 번 실행이 차지하는 비율이기 때문이다. 예를 들어 Neon xhigh 한 번은 $99.99의 1.8%인 약 $1.80이다.
+- **요금제 선택:** Claude는 주 계정이 $200/월이지만 덜 쓰는 $100/월 계정으로 측정했다. X는 $100 요금제를 이 실험만을 위해 구매하지 않고 $30 Premium으로 측정했다. 저자는 배수가 다를 이유가 없다고 보지만 직접 검증하지는 않았다.
+
+### 주의할 점
+
+- 사용량 배수는 한 사람이 측정한 값이며 요금제 한도 정책이 바뀌면 달라진다.
+- TimTeaFan은 이 배수가 얻을 수 있는 token 양을 보여줄 뿐, 그 token으로 처리할 수 있는 작업량은 보여주지 않는다고 지적했다. API 가격이 실제 원가보다 높게 책정됐다면 가치가 부풀려 보일 수 있다는 점도 함께 지적했다.
+- Drako는 구독이 할인된 것이 아니라 API 가격이 46배 부풀려진 것일 수도 있다고 반문했고, 저자는 "API가 아마 과도하게 비싼 것"이라며 가능성을 인정했다.
+
+## Claude Team Premium 시트와 Max 요금제의 Opus 사용량
+
+> [!note] 비교 기준
+> - 출처: [Adam Holter — Claude Team seat와 Max 요금제 비교](https://x.com/AdamHoltererer/status/2115760592049086738) (2026-10-29 게시)
+> - 차트는 요금제별 한 달 Opus 5.5 사용량을 Opus 5.5 API list price로 환산한 값이다. 차트 주석은 "Real API Pricing"을 근거로 표기하고, reset 0회를 가정한다.
+> - 차트 주석의 신뢰도는 Pro high, Max medium, Team Premium low다. 원문은 측정 방법과 데이터 출처를 설명하지 않았다.
+
+### 결론
+
+- **Team Premium 시트($125/월)는 Max 5x($100/월)보다 Opus 사용량이 적다.** 원문 주장이며 Team Premium의 신뢰도는 low로 표기됐다.
+- **Max 20x는 Max 5x의 약 1.7배다.** 요금은 2배이므로 요금 1달러당 사용량은 Max 5x가 가장 높다.
+
+### 요금제별 Opus 5.5 사용량
+
+| 요금제       |    가격 | 월 API 환산 사용량 | 요금 1달러당 API 달러 | 신뢰도 |
+| ------------ | ------: | -----------------: | --------------------: | ------ |
+| Pro          |  $20/월 |              $1.3k |                    64 | high   |
+| Max 5x       | $100/월 |              $7.7k |                    77 | medium |
+| Team Premium | $125/월 |              $5.3k |                    42 | low    |
+| Max 20x      | $200/월 |             $13.2k |                    66 | medium |
+
+- 같은 Claude Max $100 요금제의 Opus 5.5 배수를 Adam Holter는 77x(10월 29일), Paweł Huryn은 46.4x(11월 19일)로 제시했다. 두 값은 측정 시점과 방법이 달라 직접 비교할 수 없다.
+
+### 댓글 반응
+
+- **출처 요구:** 여러 사용자가 데이터 출처를 물었지만 원문 스레드에서 답변은 확인되지 않았다. 저자는 반박 댓글에 "모순은 논증이 아니다"라고만 답했다.
+- **Team Premium이 더 많다는 반론:** andrea_baccega는 Max 5x와 Team Premium을 모두 쓰는데 Team 쪽 inference가 더 많다고 했다. abhagsain은 사용량 소모 속도로 측정했을 때 Team이 Max 5x보다 25% 많았다고 했다. robinebers는 Team이 6x 요금제에 해당한다고 주장했다.
+- **Weekly limit 차이:** ZainMerchant9와 aiden_overdorf는 자신의 Team 요금제에 weekly limit이 없고 5시간 limit만 있다고 했다. aiden_overdorf는 계정당 약 $28,000을 쓴다고 주장했다.
+- **차트와 일치한다는 의견:** LarsHoeijmans는 Team 5x 요금제로 정확히 $5.3K가 나온다고 했다. charbs_io는 Team Premium 시트가 개인 Max 20x보다 훨씬 적다고 했다.
+- **수치 반론:** savvyntsev는 Max 5x로 주당 약 $1.3k, 월 약 $5.5k를 사용한다며 한도는 같고 Team이 25% 더 비쌀 뿐이라고 했다. morriszdweck도 $100 요금제의 API 환산액은 7.7K가 아니라 약 5.6K라고 했다.
+- **Max 20x 배수:** 여러 사용자가 20x가 5x의 2배도 안 된다는 점을 지적했다. berkay_ber34632는 다른 출처는 약 2배로 보고한다고 했다.
+- **가격 차이의 이유:** Team 요금제의 가치는 관리 기능과 중앙 결제에 있다는 의견(ekremcetinkaya_)과, 학습 데이터 사용 제외와 데이터 보호 비용이 반영됐다는 의견(naturalSmartnes, vamshinenu)이 있었다.
+
+## Opus 5.5와 저가 coding subagent 조합의 성능·비용
+
+> [!note] 비교 기준
+> - 출처: [Aksh — 저가 coding subagent로 Opus 5.5 비용 줄이기 실험](https://x.com/akshdeeps_001/status/2117948672134828341) (2026-11-04 게시)
+> - 어려운 코딩 작업 12개에서 agent team 설계 7종을 41개 설정, 약 1,200회 실행으로 비교했다.
+> - 차트 점수는 pass@1 작업 해결률이다. 작업마다 3회 실행했고 95% 신뢰구간을 표시했다. 비용은 작업당 달러다.
+> - 저자 스스로 작업이 12개뿐이므로 결과를 걸러 들으라고 밝혔다.
+
+### 결론
+
+- **Opus 단독을 이긴 team 구성은 하나도 없다.** 대부분의 team은 Opus 단독보다 비용도 더 들었다.
+- **실패 원인은 약한 worker model, 깨진 handoff, 비싼 cache 재구축이다.**
+- **GPT-6.1 Terra·Sol 단독이 비용 효율이 가장 높다.** Opus 단독보다 3~6%p 낮지만 비용은 약 1/7이다.
+- **Sol을 reviewer로 추가하는 구성은 효과가 있었다.** 저렴한 모델의 점수가 작업당 $0.07 추가 비용으로 8~11%p 올랐다. Paweł Huryn이 Sol을 review subagent로 권장한 결론과 같은 방향이다.
+
+### 구성별 결과
+
+| 구성                                | 형태                                 | 해결률 | 작업당 비용 |
+| ----------------------------------- | ------------------------------------ | -----: | ----------: |
+| Opus 5.5 medium                     | Claude Code 단독                     |    81% |       $1.20 |
+| GPT-6.1 Terra medium                | pi 단독                              |    78% |       $0.17 |
+| GPT-6.1 Sol medium                  | pi 단독                              |    75% |       $0.17 |
+| Opus → Qwen3.8 27B (Qwen free)      | orchestrator · Claude Code + pi      |    69% |       $1.39 |
+| Opus → DeepSeek V4.1 Flash 1017     | orchestrator · Claude Code + OpenCode |   67% |       $1.29 |
+| Opus + DeepSeek 1017, prompt로 위임 | delegation: "tokens cost 20×"        |    67% |       $0.71 |
+| Sol 작성, Opus 리뷰                 | pi + Claude Code                     |    64% |       $0.51 |
+| Opus → Haiku 5.5                    | Claude Code subagent                 |    58% |       $1.75 |
+| DeepSeek V4.1 Flash 1017            | OpenCode 단독                        |    53% |       $0.14 |
+| GPT-6 Luna                          | pi 단독                              |    53% |       $0.05 |
+| Opus spec, Luna 코딩                | PAUSE · Claude Code + pi             |    53% |       $0.58 |
+| Luna 코딩, Opus에 질문              | advisor · Claude Code + pi           |    47% |       $2.14 |
+| Opus 계획·리뷰, Luna 코딩           | pipeline · Claude Code + pi          |    44% |       $0.85 |
+
+- Opus → Haiku 5.5처럼 같은 Claude Code 안의 subagent도 Opus 단독보다 23%p 낮고 비용은 46% 높았다.
+- 약한 모델이 코딩하고 Opus가 advisor를 맡는 구성은 비용이 가장 높았다($2.14).
+- Sol을 reviewer로 추가한 구성(8~11%p 향상)은 차트에 별도 행으로 나오지 않는다.
+
+### 댓글 반응
+
+- **결과에 동의하는 의견:** RodrigoLemela는 한 작업을 강한 모델과 약한 모델이 나누면 주로 handoff와 cache 재구축만 늘어난다고 했다. 두 번째 agent는 결과를 검증하거나 별도 작업을 맡을 때 효과가 있다고 덧붙였다. evvvvince도 handoff마다 Opus가 이미 비용을 내고 불러온 context가 버려진다고 지적했다. falconpies는 직접 측정하지는 않았지만 mixture of agents로 사용량이 줄어든 적이 없다고 했다.
+- **반론:** h1kz0r는 harness나 orchestrator 문제일 가능성이 높고, 자신은 대규모로 실행해 정반대 결과를 봤다고 했다. DeepSeek를 쓰면 큰 비용 절감과 더 나은 code 품질을 얻어야 한다고 주장했다. oricyberwolf는 두 모델 사이의 흐름을 제대로 설계해야 한다고 했다.
+- **대안 구성:** LmbtnE는 Claude Code 안에서 Opus 5.5가 Codex CLI를 직접 열고 Terra max를 worker로 쓰는 구성을 제안했다. 다만 본인도 Claude Code 한도에 가까울 때만 이렇게 쓴다고 했다.
+- **Cache:** near_et는 Anthropic의 cache가 오래 유지되지 않으므로 Opus를 orchestrator로 쓰지 말아야 한다고 했다.
+- **미답변 질문:** SamuraiPhonk는 reviewer가 diff를 검토했는지, worker 실행 후 test 실패를 잡았는지 물었지만 원문 스레드에서 답변은 확인되지 않았다.
+
 ## GPT-5.6 Luna와 DeepSeek V4 Flash 비교
 
 > [!note] 비교 기준
