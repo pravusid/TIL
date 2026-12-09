@@ -14,7 +14,7 @@ aliases:
 
 > [!abstract] TLDR
 >
-> - **출처:** [OpenAI 출시 발표](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [API 모델 문서](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6.2 system card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol), [Artificial Analysis Sol](https://artificialanalysis.ai/models/gpt-6-2-sol), [Zapier AutomationBench 1.0.6](https://zapier.com/benchmarks), [Vals AI](https://www.vals.ai/benchmarks/vals_index), [ARC Prize Sol](https://arcprize.org/results/openai-gpt-6-2-sol), [Hacker News 출시 토론](https://news.ycombinator.com/item?id=50535230), [Cognition FrontierCode](https://cognition.com/frontiercode), [AA 출시 분석](https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol/), [Plotly 평가](https://plotly.com/blog/gpt-6-2-sol-plotly-data-analytics-bench/), [X 사용자 후기](https://x.com/asindexai/status/2123052113370681693), [Bug Hunt 실행 기록](https://github.com/phuryn/bug-hunt-bench/blob/main/results/run-notes.md#gpt-62-sol-max-effort---mean-of-3)
+> - **출처:** [OpenAI 출시 발표](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [API 모델 문서](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6.2 system card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol), [Artificial Analysis Sol](https://artificialanalysis.ai/models/gpt-6-2-sol), [Zapier AutomationBench 1.0.6](https://zapier.com/benchmarks), [Vals AI](https://www.vals.ai/benchmarks/vals_index), [ARC Prize Sol](https://arcprize.org/results/openai-gpt-6-2-sol), [Hacker News 출시 토론](https://news.ycombinator.com/item?id=50535230), [Cognition FrontierCode](https://cognition.com/frontiercode), [AA 출시 분석](https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol/), [Plotly 평가](https://plotly.com/blog/gpt-6-2-sol-plotly-data-analytics-bench/), [X 사용자 후기](https://x.com/asindexai/status/2123052113370681693), [X 지시 준수 퇴행 주장](https://x.com/Howaboua/status/2124154099264348534), [Bug Hunt 실행 기록](https://github.com/phuryn/bug-hunt-bench/blob/main/results/run-notes.md#gpt-62-sol-max-effort---mean-of-3)
 > - **원문 기준:** 2026-11-17 출시, 2026-11-18 KST 초판 및 추가 확인(D+1, 달력일). AA Intelligence Index v5.0.1, Zapier AutomationBench 1.0.6, Vals Index v2.2, ARC-AGI-2·3.
 > - **주제:** GPT-6.2 Sol의 API·구독 운영, 공식·독립 평가, effort별 비용과 승격 기준
 > - **핵심 결론:** 범용 시작은 Sol `medium`, 검증 실패 시 `high`를 비교한다. Cognition에서 추가 코딩 품질이 필요하면 Sol `max`를 비교한다. 저장소 Q&A·장기 코딩은 CAI의 성능 하락을 고려해 직전 모델도 비교한다.
@@ -218,6 +218,43 @@ Reddit에서는 Codex 재시작 뒤 두 모델이 나타났다는 초기 사용 
 - **스프레드시트 지시 준수.** RanThis가 40행의 합성 매출 CSV로 `medium`과 `high`를 각각 3회 실행했다. Sol은 6회 모두 가격을 올바르게 해석하고도 같은 행을 임의로 제외해 9/10, Astra는 6회 모두 그 행을 집계해 10/10이었다. `high`의 실행당 API 정가 환산 중앙값은 Sol $0.0085, Astra $0.0337이었다. 한 입력에 대한 반복 사례이므로 같은 유형의 업무에서는 포함된 행과 소계를 직접 대조한다. [@ranthishq 게시물](https://x.com/ranthishq/status/2123051870579249456), [실행 기록](https://ranthis.com/guides/gpt-6-2-sol-vs-astra-test)
 - **저장소 전체 버그 탐색·수정.** X의 Bug Hunt Bench 게시물에서 연결된 실행 기록에 Sol도 확인했다. `xhigh`는 평균 49.0/105·$3.89, `max`는 54.7/105·$7.00으로 각각 3회 평균이다. 비용은 장문 요청 할증을 포함한 API 정가 환산치다. [@PawelHuryn 게시물](https://x.com/PawelHuryn/status/2123011354843902128), [Sol 실행 기록](https://github.com/phuryn/bug-hunt-bench/blob/main/results/run-notes.md#gpt-62-sol-max-effort---mean-of-3)
 - **초기 테스트 불만.** Matt Shumer는 두 모델이 자신의 테스트에서 쓰기 어려웠다고 평가했다. 해당 글은 입력·effort·채점 기준을 공개하지 않았다. [@mattshumer_ 게시물](https://x.com/mattshumer_/status/2122752192226406421)
+
+### X 1주차 반응: 지시 준수 퇴행 주장
+
+2026-11-25 KST(D+8) 공개 API로 Howaboua의 2026-11-21 게시물(답글 27개·좋아요 141·조회 약 1.5만)과 답글 thread 46개를 확인했다. 작성자의 self-thread는 본문 하나뿐이다. 3rd-party harness Pi에서 쓰는 한 사용자의 자기 측정이므로 모델 간 오류율로 환산하지 않는다. [@Howaboua 게시물](https://x.com/Howaboua/status/2124154099264348534)
+
+**원문 주장.** 작성자는 OpenAI 모델의 장점이 강한 지시 준수(instruct bias)였는데 6.2 두 모델이 이를 잃었다고 주장했다.
+
+- 요청을 잘못 해석하고, 요청에 없는 범위를 만들고, 작업 대신 계획을 길게 쓴다. "싸고 단순하게, 그냥 만들라"고 명시해도 과잉 설계된 결과나 앞으로 할 일의 설명이 돌아온다.
+- 오류가 누적된다. orchestrator가 의도를 잘못 읽으면 같은 모델의 subagent에 잘못된 brief를 넘겨 전체 작업이 무너진다. 답글에서는 계획이 subagent로 내려가면 쓰인 대로 실행되지 않는다고 덧붙였다.
+- 자기 세션의 후속 메시지 중 분노 표현 비율을 측정했다. 측정 도구는 작성자의 [pi-profile](https://github.com/IgorWarzocha/pi-profile)이며, 작성자도 세션 관리 방식 때문에 정확도를 확신하지 못한다고 밝혔다.
+
+| 모델 | GPT-6 | 6.1 | 6.2 |
+| --- | ---: | ---: | ---: |
+| Sol | 6.5% | 8.7% | 9.9% |
+| Astra | 10.4% | — | 16.9% |
+
+**OpenAI 측 응답.** Codex DX 담당 Eric Provencher(@pvncher)는 세션 feedback ID를 요청했고, 두 모델의 system prompt를 정확한 문구로 diff하라고 권했다. 이 모델은 system prompt로 조정하기가 더 어렵고 Codex 팀이 이를 많이 다듬었으므로 Codex를 직접 쓰거나, Codex system prompt의 구절을 Pi에 넣으라고 답했다. [@pvncher 답글](https://x.com/pvncher/status/2124487842852131199), [OpenAI latest-model 가이드](https://developers.openai.com/api/docs/guides/latest-model)
+
+작성자는 일반 지침을 GPT-5.6에서 0줄, GPT-6에서 약 2줄, 6.1에서 4줄, 6.2에서 5줄(74 tokens)로 늘렸고 같은 toolkit에서 이전 모델은 effort와 무관하게 문제가 없었다고 반박했다. 6.1 prompting 가이드의 "Initiative and follow-through" 절이 6.2 가이드에서 빠졌는데, 문제가 해결돼 없앤 것인지 6.1 지침에 누적해야 하는지 불분명하다며 모델 버전 간 차이를 정리한 가이드를 요청했다. [@Howaboua 답글](https://x.com/Howaboua/status/2124502619066384805)
+
+**동조 답글.**
+
+- 6.2는 짧은 단일 난제에만 좋고, 여러 흐름을 다루는 장기 에이전트 작업에서는 신뢰하기 어렵다. [@dcapitella](https://x.com/dcapitella/status/2124422946252784055)
+- custom instructions를 따르지 않는다. 작성자도 "`AGENTS.md`와 system instructions에 있는데 규칙을 어겼다"는 모델의 사과를 이렇게 많이 본 적이 없다고 답했다. [@SiveEmergentAI](https://x.com/SiveEmergentAI/status/2124460828237627876), [작성자 답글](https://x.com/Howaboua/status/2124485887702843846)
+- 상위 agent를 Opus로 바꿨는데, 명확한 acceptance criteria가 있어도 Sol·Astra가 작업을 완전히 끝내지 않았다는 지적을 Opus가 남겼다. [@JJdoesTech](https://x.com/JJdoesTech/status/2124166041609654551)
+- 보안·안전 쪽으로 과하게 조정돼 anti-cheat·DRM reverse engineering 같은 저수준 작업에 근거 없는 악의를 가정하고 거절한다. [@efff12323](https://x.com/efff12323/status/2124547069566128552)
+- GPT-5.6으로 돌아갔다는 답글에 작성자는 GPT-5.6 `max` orchestrator가 Astra보다 나았다고 답했다. 6.1로 되돌리거나 Claude 구독을 하나 더 쓰겠다는 답글도 있었다. [@KVentz](https://x.com/KVentz/status/2124248263788556674), [작성자 답글](https://x.com/Howaboua/status/2124249422745792968), [@pablonpedrotti](https://x.com/pablonpedrotti/status/2124194036386803921)
+- 작성자는 6.2 문제가 없어 보이는 Terra를 코드에 손대지 않는 orchestrator로만 쓰고 subagent가 작업하게 하는 구성을 검토했다. 다만 6.2 Sol·Astra가 subagent로서도 같은 문제를 보일지는 확신하지 못했다. [작성자 답글](https://x.com/Howaboua/status/2124207806249373926)
+
+**반론.**
+
+- 6.2가 6.0보다 훨씬 낫고, 지시 준수가 오히려 강해져 숙련된 조정에 유리하다. [@Gravipy](https://x.com/Gravipy/status/2124323401288630642)
+- GPT-6 Sol은 6.1보다 훨씬 나빴으므로 작성자의 지표가 틀렸다. [@Curious_Beats](https://x.com/Curious_Beats/status/2124414550170652775)
+- git 없는 monorepo에서도 6.2에 문제가 없다는 사용자, 단어·역할 표현의 salience가 지시 해석을 바꾼다는 사용자가 있었다. [@WhySoLivid](https://x.com/WhySoLivid/status/2124264188788805992)
+- 범위 확장은 GPT-5.3 무렵부터 있던 성향이다. 출시마다 불만이 커진다면 새 weight보다 harness와 context가 결과를 더 좌우한다는 의견도 나왔다. [@JimRatVideo](https://x.com/JimRatVideo/status/2124224688247427075), [@ollmecagent](https://x.com/ollmecagent/status/2124623333211922448)
+
+**운영 시사점.** OpenAI 측 답변대로 Codex 밖의 harness에서는 Codex system prompt 반영 여부를 먼저 확인한다. 같은 모델로 orchestrator와 subagent를 구성하면 상위 brief를 사람이나 별도 모델이 검증한다. 장기·다중 흐름 에이전트 작업은 [[AI/gpt/gpt-6-1-sol|GPT-6.1 Sol]] 경로와 같은 입력으로 비교한다는 기존 결론과 일치한다.
 
 ## 10. 목적별 effort 운영안
 

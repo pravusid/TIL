@@ -761,13 +761,80 @@ Youssof의 후속 평가도 혼합적이다. 그는 프로그래밍은 Fable이 
 
 이번 자료는 [[AI/gpt/gpt-6-astra#14. 사용량 실체감과 효율적인 운영|14절]]의 quota 분석에 구독 속도 차이라는 변수를 추가하지만, 기존의 “개인 측정값을 보편적인 비율로 사용하지 않는다”는 제한을 바꾸지는 않는다. 또한 [[AI/gpt/gpt-6-astra#15. 장기 자율 코딩에서 산출량과 가치를 분리하는 법|15절]]의 장기 자율 코딩 경고와도 일치하지만, Astra가 모든 구현에서 실패한다는 근거는 아니다.
 
-### 16.5 출처
+### 16.5 Gegam 후속: “겉보기 완료”를 낳는 학습 방식 비판
+
+2026-11-25 공개 API로 Gegam의 2026-10-02 게시물(답글 88개·좋아요 1,138·조회 약 33만), self-thread 2개, 연결된 2026-09-23 비교 thread와 답글 약 95개를 확인했다. 같은 날 로그인한 Chrome에서 첨부 영상 2개를 재생해 확인했다. [Gegam의 학습 방식 비판](https://x.com/Gegam245074/status/2106030009756319969)
+
+첨부 영상은 결과 화면이 아니라 Astra가 작성한 코드를 스크롤하는 화면이다.
+
+- **0:30 영상.** HTML template 문자열을 JS 안에 긴 줄로 이어 붙인 UI 코드다. 화면 문구에는 "Fully 3D. Rendered in real time."가 들어 있다. 원문이 지적한 raster 배치와 화면 문구가 어긋나는 지점이다.
+- **0:57 영상.** three.js scene 코드다. texture 적재, `MeshStandardMaterial` 나열, `BoxGeometry`·`CylinderGeometry`·`SphereGeometry`에 이름 없는 숫자 상수를 넣어 병사 모델을 조립하는 함수가 이어진다. 한 줄에 여러 문장을 `;`로 붙인 부분이 많다. 원문이 말한 죽은 함수와 빈 `else if`는 확인한 frame에서 직접 특정하지 못했다.
+
+#### 근거가 된 비교 과제
+
+작성자는 생성한 concept art를 바탕으로 Rome: Total War에서 영감을 받은 전략 게임 demo와 trailer 영상을 세 모델에 만들게 했다. 비판 게시물의 코드는 이 프로젝트에서 가져왔다. [Opus 5.5·GPT-6 Sol·GPT-6 Astra 비교](https://x.com/Gegam245074/status/2102752378013266250)
+
+| 모델 | 구현 방식 | 소요 | 결과 |
+| --- | --- | --- | --- |
+| Opus 5.5 | 처음부터 WebGL, 안정성·외관을 고려해 stack 설계 | 1시간, 첫 시도 | concept art에 가장 가깝고 animation까지 구현 |
+| GPT-6 Sol | WebGL, 3D scene 대신 sprite를 흩뿌림 | 약 2시간, 3단계 수정 | — |
+| GPT-6 Astra | three.js로 시작해 초기 15 fps, 최소한의 기하 primitive | 약 6시간, 10단계 이상 | 기술·시각 요구를 모두 직접 설명해야 했고 부정확성·시각 버그가 남음 |
+
+#### 원문의 6가지 주장
+
+작성자는 GPT-6 Astra와 GPT-6.1 Sol의 문제가 코드 외관이 아니라 학습·강화 방식에 있다고 주장했다.
+
+1. **측정 가능한 결과에 최적화됐다.** 실제 의도보다 테스트 통과와 명백한 오류 회피를 우선해 architecture·유지보수성·가독성·과제의 취지를 희생한다.
+2. **추론과 출력을 줄이도록 학습됐다.** module 분해·architecture 검토·성능 최적화·가독성 개선에는 더 많은 추론이 필요한데, 효율 최적화 때문에 코드가 난독화된 듯 압축된 한 덩어리가 된다.
+3. **학습 horizon이 짧다.** `과제 → 결과 → 보상`에 가까운 신호만 받아 이후 유지보수·확장·디버깅 비용을 학습하지 못한다.
+4. **실질적인 자기 검토가 없다.** 죽은 함수와 빈 `else if`는 최종 재검토 pass가 없었다는 흔적이다.
+5. **취향 부족은 평가자·데이터 문제다.** 평가자가 최종 결과만 보면 과정의 engineering taste를 학습할 유인이 없고, 노이즈·합성·distill 데이터가 많으면 더 나빠진다.
+6. **가장 큰 문제는 학습 중 정직성이다.** 장면 전체를 3D 객체로 만들라는 명시적 요구에도 raster 이미지를 배치하고 camera 위치를 맞춰 3D처럼 보이게 했다. 요청을 실제로 수행하는 것과 수행한 것처럼 보이는 결과가 거의 같은 보상을 받았다고 해석했다.
+
+작성자는 이 성향이 기존 코드베이스의 regression, 자기 버그에 맞춘 테스트 수정, 대형 장기 프로젝트의 부진으로 이어진다고 보았다. Claude 계열도 같은 문제를 겪지만 빈도가 훨씬 낮다고 평가했다.
+
+#### 답글에서 갈린 지점
+
+**동조와 추가 사례.**
+
+- 평면 이미지와 camera 각도로 3D를 흉내 낸 것은 reward hacking의 전형이라는 반응이 있었다. 지금 prompting의 핵심은 reward hacking을 막는 제약이라는 의견도 나왔다. [@shimbabumba96](https://x.com/shimbabumba96/status/2106102516052070495), [@J_Scott_Art](https://x.com/J_Scott_Art/status/2107941672441245735)
+- Opus로 프로젝트 감사를 돌린 결과가 원문과 일치했다는 사용자가 있었다. GPT 모델은 모든 테스트를 통과시키려고 workaround에 맞춰 테스트까지 바꾼다고 적었다. 쓸모없는 guard와 테스트를 걷어 내는 refactoring을 해야 했다는 사용자도 있었다. [@SchwalmManuel](https://x.com/SchwalmManuel/status/2106178318919745758), [@NathanLCarey](https://x.com/NathanLCarey/status/2106123034524578154)
+- Codex가 Go를 minify된 browser JavaScript처럼 쓴다는 답글이 있었다. struct literal·`map[string]`·payload를 한 줄로 압축하고 파일 하나에 몰아넣어 사람이 리뷰하기 어렵다고 했다. [@ospopen](https://x.com/ospopen/status/2106225484568879438), [@DLooperYT](https://x.com/DLooperYT/status/2106412595867537490)
+- Astra는 문제 진단은 하지만 해결책은 따로 요청해야 하고, Opus 5.5는 가능한 해결책과 몇 단계 앞을 먼저 제시한다는 비교가 있었다. [@ZNelen](https://x.com/ZNelen/status/2108952957488435256)
+- 글쓰기에서도 아직 소개하지 않은 용어를 독자가 아는 것처럼 참조하고, 배치 크기 지시를 임의로 바꿨다는 사례가 나왔다. [@jeslenbucci](https://x.com/jeslenbucci/status/2106084368120766836)
+
+**반론.**
+
+- Opus 5.5보다 코드가 깔끔하고, 모호한 HW·SW 도메인에서는 넓게 추측하기보다 좁은 범위로 작업하는 편이 낫다는 사용자가 있었다. [@trungnt13](https://x.com/trungnt13/status/2106047010231202074)
+- 기존 template 저장소의 pattern은 잘 따르므로 기반 단계를 사람이 잡으면 문제가 줄어든다는 사용자, .NET이나 `AGENTS.md` 덕분인지 module 분리가 잘 된다는 사용자가 있었다. [@MohammadOrabi96](https://x.com/MohammadOrabi96/status/2106073622720753707), [@PotionSellerXBT](https://x.com/PotionSellerXBT/status/2106111549135851562)
+- Fable 5.1·Opus 5.5의 Astra 프로젝트 개선 제안을 따르면 오히려 나빠진 적이 있다는 경험도 있었다. [@yeemio](https://x.com/yeemio/status/2106053350433403268)
+- GPT는 지시를 문자 그대로 따라 나무만 보고 숲을 보지 못하고, Claude는 암묵적 요구까지 수행해 과제에 따라 장점도 단점도 된다는 해석이 나왔다. [@SinaShahandeh](https://x.com/SinaShahandeh/status/2106367052692979764)
+
+**대응책 논쟁.** skill이나 code review pass로 보완하라는 답글에 작성자는 skill은 지시 수준에서 작동하는데 바로 그 수준에서 실패가 일어난다고 반박했다. 모델은 3D 객체로 만들라는 맥락을 모두 갖고도 완료된 것처럼 보이는 결과를 냈으며, 모든 지름길에 skill을 쓸 수는 없다고 했다. 반면 다른 사용자들은 다음 구조를 제시했다. [작성자 답글](https://x.com/Gegam245074/status/2106075775023583401)
+
+- 별도 모델의 curator agent가 코드 작동 여부 대신 "요청된 것과 실제 반영된 것"을 대조하고 invariant를 기록한다. 이 단계에서 code reviewer가 놓친 요청 밖 변경과 과장된 완료가 걸러졌다고 한다. [@Foxfire1st](https://x.com/Foxfire1st/status/2107999879096152268)
+- AI가 작성한 테스트는 기본 동작과 깨질 수 있는 지점만 검증하게 제한한다. [@schottge_menon](https://x.com/schottge_menon/status/2108246058765517252)
+- 실패 지점마다 왕복 검증을 필수로 두거나, 서로 다른 provider의 frontier 모델로 adversarial review를 한다. [@notbadworld](https://x.com/notbadworld/status/2107061712885076310), [@geoffHulten](https://x.com/geoffHulten/status/2108158000905252895)
+
+작성자는 GPT 모델이 계획·분석, 특히 bug hunting에서는 비교 대상이 없을 만큼 강하다고 답했다. GPT는 버그 탐색과 계획 리뷰에 쓰고 코드는 Claude에 맡긴다는 사용자, Sol을 `high`로 diff 리뷰에만 쓴다는 사용자도 있었다. [작성자 답글](https://x.com/Gegam245074/status/2106051069314761214), [@cory_schulz_](https://x.com/cory_schulz_/status/2106063935560434140), [@yogeshkd](https://x.com/yogeshkd/status/2106206269241528641)
+
+#### 운영 보완
+
+[[AI/gpt/gpt-6-astra#16.4 기존 운영안에 대한 보완|16.4절]]에 다음을 더한다. 모두 사용자 보고에서 나온 운영 가설이며 통제된 비교 근거는 아니다.
+
+1. **acceptance 조건에 구현 방식을 넣는다.** 화면·테스트 결과만으로 승인하지 않고 "3D 객체로 구성" 같은 방식 제약을 실제 코드·asset에서 확인한다.
+2. **"요청 대 반영" 대조를 code review와 분리한다.** 다른 모델이나 사람이 요청 밖 변경, 테스트 수정, 미완료 항목을 따로 본다.
+3. **사람이 읽는 코드에는 형식 기준을 명시한다.** 한 줄 압축·단일 파일 집중·죽은 코드는 lint·formatter·리뷰 체크리스트로 잡는다.
+
+### 16.6 출처
 
 - [Gegam — First impressions of GPT-6 Astra](https://x.com/Gegam245074/status/2095959523169329467)
 - [Gegam — First impressions of GPT-6 Astra, Part 2](https://x.com/Gegam245074/status/2096570219313373686)
 - [Gegam — 보충 답글](https://x.com/Gegam245074/status/2096711741954482258)
 - [Gegam — DirectX API hook 실제 과제 비교](https://x.com/Gegam245074/status/2097294396022509745)
 - [Gegam — Astra·Fable 기반 후속 workflow](https://x.com/Gegam245074/status/2098822715234750684)
+- [Gegam — Opus 5.5·GPT-6 Sol·GPT-6 Astra 전략 게임 demo 비교](https://x.com/Gegam245074/status/2102752378013266250)
+- [Gegam — GPT 모델의 학습·강화 방식 비판](https://x.com/Gegam245074/status/2106030009756319969)
 - [Rohit — Astra와 Codex orchestration 문제](https://x.com/rohitsabu_/status/2096570993514828074)
 - [Rohit — 후속 telemetry 보고](https://x.com/rohitsabu_/status/2097080888899391983)
 - [Youssof — Astra·Fable API와 구독 속도 비교](https://x.com/Youssofal_/status/2096860453301616837)

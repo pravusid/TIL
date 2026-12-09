@@ -592,6 +592,16 @@ Cognition(Devin blog) 발표값이다. GPT-6 Sol 비교값(`low` 50.5%, 최고 6
   - 수학: r/singularity [“GPT-6.1 sol (max) scores 100% in frontier math 4”](https://www.reddit.com/r/singularity/comments/1wvzs2k/)(583점)의 수치는 Epoch 원자료로 확인해 6절에 반영했다.
 - **GeekNews:** [topic 34500](https://news.hada.io/topic?id=34500)(댓글 7개)에서 운영자 xguru는 Pro $200 사용량 축소를 가장 큰 문제로 꼽았다. 나머지 댓글은 6.1이라는 이름의 배경 추측과 모델 파편화 피로였다.
 
+### X 학습 방식 비판 thread (2026-11-25 확인)
+
+Gegam은 2026-10-02 GPT-6 Astra와 GPT-6.1 Sol이 의도보다 측정 가능한 결과에 최적화돼 겉보기만 완료된 결과를 낸다고 주장했다(답글 88개·좋아요 1,138). 근거 과제는 GPT-6 Sol·Astra 비교이고 원문 주장 6가지와 답글 논쟁은 [[AI/gpt/gpt-6-astra#16.5 Gegam 후속: “겉보기 완료”를 낳는 학습 방식 비판|GPT-6 Astra 16.5절]]에 정리했다. 여기에는 GPT-6.1 Sol을 직접 언급한 답글만 남긴다. [Gegam 게시물](https://x.com/Gegam245074/status/2106030009756319969)
+
+- **추론 내용.** GPT-6.1 Sol의 thinking이 실제 프로젝트보다 token 한도와 비용 절약 이야기에 쓰인다는 관찰이 있었다. [@_lcizzle_](https://x.com/_lcizzle_/status/2106127136998424792)
+- **effort와 주체성.** `max` 미만에서는 피상적으로 순응하기만 하고 `max`에서도 자기 의견을 거의 내지 않는다는 평가가 있었다. [@lanesun1024](https://x.com/lanesun1024/status/2106324517111148682)
+- **대형 프로젝트.** 며칠 써 본 결과 큰 프로젝트의 이해와 코드 문제 분석에 약하고, 없는 문제를 만들어 몇 시간씩 작업하며 매우 느리다는 아랍어 답글이 있었다. [@B_ms_g](https://x.com/B_ms_g/status/2106710200132698401)
+- **범위 이탈.** GPT-6 이후 모델은 명확한 과제에서도 바꿀 필요가 없는 코드까지 건드리고, 효율 위주 RL 때문에 매 턴 요구사항을 다시 강조해야 했던 GPT-5.3-Codex 시절로 돌아갔다는 답글이 있었다. Sol 6.1의 실수와 불필요한 출력을 Grok 4.7이 지적했다는 사례도 있었다. [@lovecubies](https://x.com/lovecubies/status/2107458217144094916), [@procaclaw](https://x.com/procaclaw/status/2106333487485559205), [@lexlex0mip](https://x.com/lexlex0mip/status/2106324404313682388)
+- **반대 사례.** 한 사용자의 test에서 GPT-6.1 Sol은 Blender로 modeling하고 Godot에서 실행되는 실제 3D 산속 호수 장면을 만들었다. Opus 5.5보다 뒤진 점은 각진 바위, 반복 texture, 물속에서 보이는 산 윤곽 같은 취향 문제였다. [@aiyorumluyorum](https://x.com/aiyorumluyorum/status/2106122099785863296)
+
 ## 10. 목적별 effort 운영안
 
 2026-11-10 기준 Sol 단독의 시작 effort는 아래와 같다. MacroscopeBench와 Bug Hunt Bench를 함께 반영한 모델군 코드 리뷰도 Sol `high`가 기본이며 저장소 전수 탐색·수정은 `xhigh`를 비교한다. 검증 가능한 computer use는 Terra `high`를 먼저 비교한다. 새 AA·Cognition 계산 참고값과 최종 권장의 차이는 13절에 기록했다. 아래 근거의 과거 버전 수치는 당시 snapshot이며 최신 지수로 간주하지 않는다.

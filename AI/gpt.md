@@ -18,8 +18,8 @@ ChatGPT의 사용량·기능과 GPT 모델별 세부 내용은 `AI/gpt/`에서 �
 - [[AI/gpt/gpt-6-astra|GPT-6 Astra]] — effort별 성능·비용 효율, 실행 환경별 차이, 작업 라우팅, 구독 사용량 실체감, 장기 자율 코딩 운영, 사용자 후기
 
 - [[AI/gpt/gpt-6-1-terra|GPT-6.1 Terra]] — 시각 추론·computer use·글쓰기, effort별 비용·성능, Sol 대비 위치, 검증 가능한 작업의 비용 절감 운영안
-- [[AI/gpt/gpt-6-2-astra|GPT-6.2 Astra]] — 전문 산출물·과학·복합 추론, 토큰 단가 인하, AA·Cognition·Zapier·Vals·ARC 비교
-- [[AI/gpt/gpt-6-2-sol|GPT-6.2 Sol]] — 일반 코딩·업무 자동화, Cognition·AA의 전 effort 비교와 API·Work·Codex 전환 조건
+- [[AI/gpt/gpt-6-2-astra|GPT-6.2 Astra]] — 전문 산출물·과학·복합 추론, 토큰 단가 인하, AA·Cognition·Zapier·Vals·ARC 비교, 사용자 반응
+- [[AI/gpt/gpt-6-2-sol|GPT-6.2 Sol]] — 일반 코딩·업무 자동화, Cognition·AA의 전 effort 비교와 API·Work·Codex 전환 조건, 지시 준수 퇴행 논쟁
 
 ## Codex
 
