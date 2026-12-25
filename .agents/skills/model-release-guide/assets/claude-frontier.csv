@@ -1,0 +1,49 @@
+benchmark,model,effort,score,cost,unit,ci,incumbent,excluded,checked
+AA Intelligence Index v5.1.1,Opus 5.6,max,65.2297308162856,11.535681983331163,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Opus 5.6,xhigh,62.0567375476528,3.4765093825899216,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Opus 5.6,high,61.2017898455013,2.198452817470491,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Opus 5.6,medium,58.9123694324357,1.6224370061720166,index,,1,,2026-12-25
+AA Intelligence Index v5.1.1,Opus 5.6,low,58.7071304407288,1.4431539012653907,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Sonnet 5.6,max,59.3083817933741,7.961836977947741,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Sonnet 5.6,xhigh,57.3980468690018,2.8417085663521866,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Sonnet 5.6,high,54.2498241094267,1.4245657091622699,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Sonnet 5.6,medium,49.0657375386896,0.7409643101756117,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Sonnet 5.6,low,45.9235210984581,0.5561813470750244,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Fable 5.2,max,61.8857992847575,32.67072707296444,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Fable 5.2,xhigh,59.0355135616159,18.222788377117062,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Fable 5.2,high,58.0533971742478,11.003059116911079,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Fable 5.2,medium,53.638650087941,4.574961487742199,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,Fable 5.2,low,50.6421645700685,3.740068716829696,index,,,,2026-12-25
+AA Terminal-Bench 4.1,Opus 5.6,max,73.7373737373737,10.331197612730332,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Opus 5.6,xhigh,68.68686868686869,3.3226330312148065,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Opus 5.6,high,67.6767676767677,2.0659331979453106,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Opus 5.6,medium,66.1616161616162,1.549510912883856,pct,,1,,2026-12-25
+AA Terminal-Bench 4.1,Opus 5.6,low,64.6464646464647,1.4598551430132256,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Sonnet 5.6,max,62.626262626262594,7.219341599960745,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Sonnet 5.6,xhigh,61.616161616161605,2.805223678035486,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Sonnet 5.6,high,57.07070707070711,1.6316497781773445,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Sonnet 5.6,medium,52.020202020202,1.0021895556520672,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Sonnet 5.6,low,45.959595959596,0.7328323684992606,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Fable 5.2,max,62.121212121212096,31.905407967662843,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Fable 5.2,xhigh,62.121212121212096,20.8121385936618,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Fable 5.2,high,60.1010101010101,13.468788577499398,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Fable 5.2,medium,55.5555555555556,4.884515565941513,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,Fable 5.2,low,54.5454545454545,4.339918517524423,pct,,,,2026-12-25
+Bug Hunt Bench 3회·GPT-6.2 Sol judge,Opus 5.6,max,64.3,216.14,index,,,,2026-12-25
+Bug Hunt Bench 3회·GPT-6.2 Sol judge,Opus 5.6,xhigh,58,34.95,index,,,,2026-12-25
+Bug Hunt Bench 3회·GPT-6.2 Sol judge,Opus 5.6,high,52.7,22.25,index,,,,2026-12-25
+Bug Hunt Bench 3회·GPT-6.2 Sol judge,Opus 5.6,low,51.3,17.95,index,,,,2026-12-25
+Bug Hunt Bench 3회·GPT-6.2 Sol judge,Opus 5.6,medium,51,18.29,index,,,,2026-12-25
+Bug Hunt Bench 3회·GPT-6.2 Sol judge,Sonnet 5.6,max,49,37.41,index,,,,2026-12-25
+Bug Hunt Bench 3회·GPT-6.2 Sol judge,Sonnet 5.6,xhigh,44,16.75,index,,,,2026-12-25
+Bug Hunt Bench 3회·GPT-6.2 Sol judge,Sonnet 5.6,high,43.7,10.46,index,,,,2026-12-25
+Bug Hunt Bench 3회·GPT-6.2 Sol judge,Sonnet 5.6,low,38.3,5.32,index,,,,2026-12-25
+Bug Hunt Bench 3회·GPT-6.2 Sol judge,Sonnet 5.6,medium,37.3,7.08,index,,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),Fable 5.2,max,34.93,11.024,index,2.4,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),Opus 5.5,max,28.79,7.49,index,2.79,,이전 세대,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),Opus 5.6,high,26.5,2.657,index,2.26,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),Sonnet 5.6,max,24.12,2.856,index,2.34,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),Sonnet 5.5,max,19.04,4.337,index,3.98,,이전 세대,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),Opus 5.5,high,18.74,2.362,index,1.55,,이전 세대,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),Sonnet 5.5,high,13.11,0.945,index,2.78,,이전 세대,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),Haiku 5.5,high,1.1,0.115,index,1.21,,,2026-12-25

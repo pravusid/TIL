@@ -1,0 +1,262 @@
+benchmark,model,effort,score,cost,unit,ci,incumbent,excluded,checked
+AA Intelligence Index v5.1.1,GPT-6.3 Astra,persistent,60.7478498983591,30.52837459339674,index,,,effort 단계가 아님,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.3 Astra,max,61.4582919833131,8.705127900525158,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.3 Astra,xhigh,58.9294033955331,3.3755261975051627,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.3 Astra,high,57.6399601431962,2.3933678368937565,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.3 Astra,medium,53.6787721354343,1.2046366794000396,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.3 Astra,low,38.6282534911332,0.4077149403594932,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.2 Sol,max,53.8089402758824,1.142096342383229,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.2 Sol,xhigh,51.7941421673906,0.7326194437725491,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.2 Sol,high,51.0594778465979,0.6483269773873895,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.2 Sol,medium,47.8942122420326,0.47363610343910506,index,,1,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.2 Sol,low,35.9125644548588,0.22011754333939446,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.1 Terra,max,47.0572821758839,1.0770336416677129,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.1 Terra,xhigh,41.0686596540158,0.459187080196894,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.1 Terra,high,37.9312786790921,0.31206547309018495,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.1 Terra,medium,33.6983098706993,0.20366863960818793,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6.1 Terra,low,25.0242179884643,0.07827097824045087,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6 Luna,max,24.3862418614957,0.27399220513206035,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6 Luna,xhigh,20.5705904258077,0.16002329633276635,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6 Luna,high,18.7714935364878,0.10592468312255197,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6 Luna,medium,16.2768997184439,0.052368066757022366,index,,,,2026-12-25
+AA Intelligence Index v5.1.1,GPT-6 Luna,low,8.92492523894711,0.00483402428209745,index,,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.3 Astra,persistent,1735.18,16.324336780491425,elo,12.3599999999999,,effort 단계가 아님,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.3 Astra,max,1747.92,14.42602656842622,elo,12.440000000000055,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.3 Astra,xhigh,1687.16,5.876611699066258,elo,10.929999999999836,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.3 Astra,high,1644.97,3.9144751124496713,elo,11.299999999999955,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.3 Astra,medium,1485.86,1.5059285235890496,elo,10.629999999999882,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.3 Astra,low,1166.88,0.45410869897733225,elo,10.349999999999909,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.2 Sol,max,1606.6,1.5655435698964228,elo,10.350000000000136,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.2 Sol,xhigh,1571.29,1.0081918322376917,elo,9.940000000000055,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.2 Sol,high,1539.13,0.7930632606358786,elo,10.150000000000091,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.2 Sol,medium,1490.71,0.5247631033795994,elo,9.639999999999873,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.2 Sol,low,1229.22,0.18064614218051725,elo,10.700000000000045,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.1 Terra,max,1396.22,0.8077762402973092,elo,9.139999999999873,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.1 Terra,xhigh,1329.49,0.40585356484217183,elo,9.220000000000027,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.1 Terra,high,1264.73,0.2755634102049543,elo,9.170000000000073,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.1 Terra,medium,1192.76,0.18372845655950432,elo,9.509999999999991,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.1 Terra,low,1031.19,0.08483095654913812,elo,10.160000000000082,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6 Luna,max,1334.19,0.19450754375035254,elo,7.629999999999882,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6 Luna,xhigh,1232.99,0.08249954686550105,elo,7.759999999999991,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6 Luna,high,1182.28,0.06220832086165862,elo,8.11999999999989,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6 Luna,medium,1095.59,0.033123035438949636,elo,8.549999999999955,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6 Luna,low,743.96,0.0060857300903773325,elo,9.420000000000073,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.3 Astra,persistent,84.47740954203182,1.4088216270798455,pct,,,effort 단계가 아님,2026-12-25
+AutomationBench-AA 1.5,GPT-6.3 Astra,max,82.37855095327627,1.434933199202511,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.3 Astra,xhigh,80.04788413856225,1.0564246879717971,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.3 Astra,high,77.67742193516663,0.8389270793244089,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.3 Astra,medium,71.26716234306852,0.6393846466327531,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.3 Astra,low,60.96409049312458,0.5238718823634073,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.2 Sol,max,68.86842484129693,0.28603444243922105,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.2 Sol,xhigh,68.57839619599372,0.25338239168473964,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.2 Sol,high,67.40991296166249,0.22526994270537887,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.2 Sol,medium,64.72630344970682,0.19746323748491695,pct,,1,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.2 Sol,low,52.83201465221929,0.13793848578972087,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.1 Terra,max,63.96107987376322,0.20502190246298724,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.1 Terra,xhigh,62.46488307042849,0.15305970657046114,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.1 Terra,high,60.252646824294,0.13102456803756116,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.1 Terra,medium,56.81270625654283,0.11699954616684644,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6.1 Terra,low,52.904202323895824,0.09752673092750999,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6 Luna,max,45.89757747272172,0.03351500961851969,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6 Luna,xhigh,41.58191471763092,0.02279175228609009,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6 Luna,high,38.649607691649464,0.01949979936324639,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6 Luna,medium,35.41064166634123,0.016102007007836566,pct,,,,2026-12-25
+AutomationBench-AA 1.5,GPT-6 Luna,low,14.025529584340251,0.0067451435376137845,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.3 Astra,persistent,47.8,1.0797192292585744,pct,,,effort 단계가 아님,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.3 Astra,max,47.599999999999994,0.8024041646723009,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.3 Astra,xhigh,47.0,0.5038500507553908,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.3 Astra,high,45.800000000000004,0.3456088763599168,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.3 Astra,medium,45.2,0.20434045916609697,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.3 Astra,low,42.199999999999996,0.14481671811416977,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.2 Sol,max,44.800000000000004,0.15523570174035717,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.2 Sol,xhigh,45.2,0.11939013501127176,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.2 Sol,high,42.8,0.09008107719625834,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.2 Sol,medium,41.199999999999996,0.06317191902693597,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.2 Sol,low,40.0,0.03325246776751341,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.1 Terra,max,42.6,0.13908468045079622,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.1 Terra,xhigh,41.0,0.07655427560912112,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.1 Terra,high,42.0,0.05080161528902691,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.1 Terra,medium,41.8,0.03661869495873019,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6.1 Terra,low,37.0,0.022627502966293074,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6 Luna,max,39.4,0.02632554348021803,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6 Luna,xhigh,35.199999999999996,0.013426859570422429,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6 Luna,high,29.799999999999997,0.009854293839936575,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6 Luna,medium,26.6,0.006046853502388898,pct,,,,2026-12-25
+GDP.pdf v1.1 All-pass,GPT-6 Luna,low,11.200000000000001,0.002297690652546477,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.3 Astra,persistent,48.053585858585905,18.606207181567754,pct,,,effort 단계가 아님,2026-12-25
+FrontierCode-AA 2.0,GPT-6.3 Astra,max,48.3619949494949,7.781277710985581,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.3 Astra,xhigh,44.6460858585859,3.751286808474274,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.3 Astra,high,44.9530050505051,2.5567131673204715,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.3 Astra,medium,44.7755555555556,1.186036927923554,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.3 Astra,low,23.2504292929293,0.41399015781676884,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.2 Sol,max,44.3797727272727,1.2977524182719569,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.2 Sol,xhigh,42.752348484848504,0.8014741106984872,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.2 Sol,high,40.224898989898996,0.6579175925962701,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.2 Sol,medium,41.3984848484848,0.4577401116991812,pct,,1,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.2 Sol,low,31.3682323232323,0.22356119102844949,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.1 Terra,max,42.075101010101,1.2925148182201507,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.1 Terra,xhigh,36.8595202020202,0.5702096533167891,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.1 Terra,high,37.457904040404,0.39185184394450456,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.1 Terra,medium,34.5359343434343,0.2574807812691339,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6.1 Terra,low,24.4852272727273,0.1066556125306252,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6 Luna,max,25.1747727272727,0.2241298772006492,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6 Luna,xhigh,18.4238888888889,0.12933936648852348,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6 Luna,high,18.601515151515198,0.09166881393703792,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6 Luna,medium,12.769318181818202,0.056315921666744095,pct,,,,2026-12-25
+FrontierCode-AA 2.0,GPT-6 Luna,low,2.19545454545455,0.007330326490582796,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.3 Astra,persistent,63.636363636363605,26.255551860282207,pct,,,effort 단계가 아님,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.3 Astra,max,66.1616161616162,5.667070737453616,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.3 Astra,xhigh,66.6666666666667,3.0964428540272038,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.3 Astra,high,64.1414141414141,2.3898575844024124,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.3 Astra,medium,60.606060606060595,1.2566018580549532,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.3 Astra,low,48.4848484848485,0.5506071965262496,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.2 Sol,max,60.1010101010101,1.2935358360529963,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.2 Sol,xhigh,55.050505050505,0.9338873442079093,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.2 Sol,high,58.0808080808081,0.7705673118269248,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.2 Sol,medium,53.5353535353535,0.6774887038171429,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.2 Sol,low,37.878787878787904,0.35003877441014775,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.1 Terra,max,56.565656565656596,1.4853125323157164,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.1 Terra,xhigh,46.4646464646465,0.6570154849421312,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.1 Terra,high,42.9292929292929,0.43754204742758973,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.1 Terra,medium,31.818181818181802,0.2756570916801959,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6.1 Terra,low,15.151515151515198,0.10660097865080949,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6 Luna,max,12.6262626262626,0.30819431123820196,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6 Luna,xhigh,8.08080808080808,0.251192567566851,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6 Luna,high,5.05050505050505,0.1323817366824731,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6 Luna,medium,2.52525252525253,0.07815320127365503,pct,,,,2026-12-25
+AA Terminal-Bench 4.1,GPT-6 Luna,low,0,0.005448337009257048,pct,,,,2026-12-25
+AA-Briefcase v1.1 (Elo),GPT-6.1 Sol,high,1470,0.84,elo,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.1 Terra,max,90.0,0.3564,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.2 Astra,max,89.42,2.4157,index,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.2 Astra,high,89.26,0.9966,index,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.2 Astra,xhigh,89.05,1.3,index,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.2 Sol,xhigh,89.01,0.4586,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.2 Sol,medium,88.94,0.3254,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.2 Astra,medium,88.89,0.6662,index,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.2 Sol,high,88.86,0.4065,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.1 Sol,xhigh,88.78,0.4346,index,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.2 Sol,max,88.74,0.5493,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.2 Sol,low,88.44,0.2331,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.1 Sol,max,88.35,0.4583,index,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.1 Sol,high,88.23,0.3301,index,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.2 Astra,low,87.68,0.5213,index,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.1 Sol,medium,86.44,0.3986,index,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.1 Sol,low,86.22,0.306,index,,,이전 세대,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.1 Terra,xhigh,83.68,0.2405,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6 Luna,max,81.42,0.0975,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.1 Terra,medium,80.1,0.1388,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.1 Terra,high,79.19,0.1283,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6 Luna,xhigh,78.79,0.1597,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6.1 Terra,low,74.95,0.1139,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6 Luna,high,57.35,0.0519,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6 Luna,medium,45.72,0.0095,index,,,,2026-12-25
+VulcanBench Frontier v4 (Codex),GPT-6 Luna,low,40.83,0.0278,index,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.1 Sol,high,76.7,0.5587,pct,,,이전 세대,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.1 Sol,low,70.6,0.155,pct,,,이전 세대,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.1 Sol,max,78.5,1.0457,pct,,,이전 세대,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.1 Sol,medium,73.5,0.2769,pct,,,이전 세대,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.1 Sol,xhigh,77.2,0.7883,pct,,,이전 세대,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.1 Terra,high,82.3,0.566,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.1 Terra,low,76.1,0.18,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.1 Terra,medium,81.2,0.3469,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.2 Astra,high,83.2,2.1727,pct,,,이전 세대,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.2 Astra,low,77.9,0.3327,pct,,,이전 세대,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.2 Astra,medium,81.4,0.7881,pct,,,이전 세대,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.2 Sol,high,81.7,0.6886,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.2 Sol,low,73.0,0.0813,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.2 Sol,medium,80.0,0.3572,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.3 Astra,high,81.6,1.0724,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.3 Astra,low,74.0,0.2286,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6.3 Astra,medium,78.2,0.3944,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6 Luna,high,65.6,0.0467,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6 Luna,low,44.7,0.0187,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6 Luna,max,72.5,0.1302,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6 Luna,medium,62.4,0.0329,pct,,,,2026-12-25
+MacroscopeBench All bugs F1,GPT-6 Luna,xhigh,68.2,0.0629,pct,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.3 Astra,max,64.7,27.16,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.3 Astra,xhigh,63.3,23.27,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.2 Astra,max,62.7,28.35,index,,,이전 세대,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.2 Sol,max,54.7,7.0,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.2 Astra,medium,50.3,12.34,index,,,이전 세대,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.2 Sol,high,49.7,4.14,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.2 Sol,xhigh,49.0,3.89,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.2 Astra,low,46.3,7.28,index,,,이전 세대,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.2 Sol,medium,45.7,3.22,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.1 Sol,max,44.3,5.88,index,,,이전 세대,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.1 Sol,xhigh,42.7,4.35,index,,,이전 세대,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.1 Terra,max,40.7,3.88,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.2 Sol,low,36.0,1.96,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.1 Terra,xhigh,11.3,0.75,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.1 Terra,high,9.7,0.56,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.1 Terra,medium,7.3,0.31,index,,,,2026-12-25
+Bug Hunt Bench 3회·grok-4.7 judge,GPT-6.1 Terra,low,6.0,0.3,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.2 Astra,xhigh,39.7,1.3521,index,,,이전 세대,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.2 Astra,high,38.3,1.1242,index,,,이전 세대,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.3 Astra,xhigh,35.5,1.4904,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.1 Terra,xhigh,30.5,0.2563,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.3 Astra,high,29.8,0.9813,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.2 Astra,medium,29.5,0.59,index,,,이전 세대,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.1 Terra,high,27.799999999999997,0.1629,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.2 Sol,xhigh,27.0,0.418,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.2 Sol,high,25.7,0.3391,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.1 Terra,medium,24.0,0.1232,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.2 Sol,medium,23.2,0.2256,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.2 Astra,low,21.200000000000003,0.3554,index,,,이전 세대,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.3 Astra,medium,20.299999999999997,0.5114,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.1 Sol,high,17.5,0.3221,index,,,이전 세대,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.1 Terra,low,17.0,0.0706,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.3 Astra,low,15.5,0.3225,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.1 Sol,medium,14.8,0.22,index,,,이전 세대,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.2 Sol,low,14.0,0.1018,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6 Luna,high,10.3,0.0235,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6.1 Sol,low,10.2,0.1449,index,,,이전 세대,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6 Luna,medium,10.0,0.0183,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6 Luna,xhigh,9.5,0.0283,index,,,,2026-12-25
+Frontier Review bugs/PR × 10,GPT-6 Luna,low,4.3,0.0079,index,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.3 Astra,medium,2194.7,0.23143,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.3 Astra,max,2194.4,0.70486,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.2 Sol,low,1993.6,0.05301,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.2 Astra,max,1963.6,1.27251,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.2 Sol,medium,1961.1,0.0567,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.2 Astra,medium,1949.0,0.20732,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.2 Sol,high,1948.3,0.07283,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.2 Sol,xhigh,1935.4,0.09949,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.2 Sol,max,1930.3,0.27386,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6 Sol,max,1887.8,0.12373,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6 Sol,medium,1820.2,0.05655,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.1 Terra,max,1805.6,0.07147,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.1 Terra,high,1804.9,0.02747,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.1 Terra,low,1801.0,0.02695,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.1 Terra,medium,1796.6,0.02689,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.1 Terra,xhigh,1786.0,0.02786,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.1 Sol,low,1752.5,0.05198,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.1 Sol,max,1750.9,0.22624,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.1 Sol,xhigh,1728.3,0.17489,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.1 Sol,medium,1726.3,0.05314,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6 Astra,max,1724.3,1.06048,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6 Astra,medium,1706.4,0.2646,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6.1 Sol,high,1680.1,0.06668,elo,,,이전 세대,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6 Luna,high,1625.0,0.00295,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6 Luna,max,1624.4,0.00487,elo,,,,2026-12-25
+ToneBench 2026-12-22 (Elo),GPT-6 Luna,medium,1602.9,0.00269,elo,,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6.3 Astra,max,29.53,3.95,index,2.56,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6.3 Astra,medium,21.09,0.787,index,2.43,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6.2 Astra,max,14.72,3.601,index,1.77,,이전 세대,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6.1 Terra,max,13.58,0.967,index,1.09,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6.1 Sol,max,13.46,1.202,index,1.36,,이전 세대,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6.2 Sol,max,12.23,1.059,index,1.9,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6.1 Sol,medium,10.37,0.426,index,1.17,,이전 세대,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6.1 Terra,medium,6.67,0.181,index,0.54,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6 Luna,max,-0.77,0.099,index,0.4,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6 Luna,medium,-5.0,0.029,index,0.32,,,2026-12-25
+Agent Arena IPS 2026-12-23 (P50),GPT-6 Luna,low,-8.65,0.01,index,0.45,,,2026-12-25
+LifeVal (OpenAI),GPT-6.2 Sol,low,25.3,0.089,pct,,,,2026-12-25
+LifeVal (OpenAI),GPT-6.2 Sol,medium,70.3,0.38,pct,,,,2026-12-25
+LifeVal (OpenAI),GPT-6.2 Sol,high,80.80000000000001,0.65,pct,,,,2026-12-25
+LifeVal (OpenAI),GPT-6.2 Sol,xhigh,82.6,0.88,pct,,,,2026-12-25
+LifeVal (OpenAI),GPT-6.2 Sol,max,83.8,1.27,pct,,,,2026-12-25
+LifeVal (OpenAI),GPT-6.1 Sol,low,66.8,0.52,pct,,,이전 세대,2026-12-25
+LifeVal (OpenAI),GPT-6.1 Sol,medium,75.5,0.73,pct,,,이전 세대,2026-12-25
+LifeVal (OpenAI),GPT-6.1 Sol,high,77.10000000000001,0.88,pct,,,이전 세대,2026-12-25
+LifeVal (OpenAI),GPT-6.1 Sol,xhigh,77.8,0.96,pct,,,이전 세대,2026-12-25
+LifeVal (OpenAI),GPT-6.1 Sol,max,79.5,1.27,pct,,,이전 세대,2026-12-25
