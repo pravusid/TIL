@@ -14,61 +14,81 @@ aliases:
 
 > [!abstract] TLDR
 >
-> - **출처:** [[AI/claude/claude-fable-5.2|Fable 5.2 보고서]], [[AI/claude/claude-haiku-5.5|Claude Haiku 5.5 보고서]], [[AI/claude/claude-sonnet-5.5|Claude Sonnet 5.5 보고서]], [[AI/claude/claude-opus-5.5|Claude Opus 5.5 보고서]], [[AI/claude/claude-fable-5.1|Claude Fable 5.1 보고서]], AA Intelligence Index v4.3.2, AA Coding Agent Index v1.5, CursorBench 4.0, FrontierCode v1.1, Terminal-Bench 4.0, AA-Briefcase v1.1, Vals Index v2.1, VulcanBench Frontier v4, Zapier AutomationBench 1.0.6, Agent Arena, [Bug Hunt Bench](https://bughunt.productcompass.pm/data/benchmark.json), [MacroscopeBench](https://macroscope.com/benchmark)
-> - **개발자 가이드:** Addy Osmani, [Which Claude model should you build with?](https://claude.dev/blog/which-claude-model-should-you-build-with/) (2026-11-09 발행, 11월 18일 반영). 신규 작업은 Opus 5.5 `medium`에서 시작하고, 자동 검증이 가능하면 실패분만 높은 effort로 재시도한다. 작업별 시작점과 평가 방법은 1.4절을 따른다.
-> - **원문 기준:** 2026년 11월 10일(Fable·Mythos 5.2 초판 및 재계산). 현 모델군 Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5; Mythos 5.2는 검증 조직용 대응 제품, Fable 5.1은 이전 세대 기준점. Fable 가격은 11월 10일 확인; 기존 가격·평가 snapshot은 각 절 날짜를 따른다. 같은 날 Opus·Sonnet·Haiku 대기 자료를 재확인했으며 3.6절을 추가했다. 코드 리뷰는 같은 날 Bug Hunt Bench의 10월 27일 원자료를 재확인해 3.7절에 반영했다.
+> - **출처:** [[AI/claude/claude-opus-5.6|Opus 5.6 보고서]], [[AI/claude/claude-sonnet-5.6|Sonnet 5.6 보고서]], [[AI/claude/claude-fable-5.2|Fable 5.2 보고서]], [[AI/claude/claude-haiku-5.5|Claude Haiku 5.5 보고서]], [[AI/claude/claude-sonnet-5.5|Claude Sonnet 5.5 보고서]], [[AI/claude/claude-opus-5.5|Claude Opus 5.5 보고서]], [[AI/claude/claude-fable-5.1|Claude Fable 5.1 보고서]], AA Intelligence Index v5.1, AA Coding Agent Index v2.1, CursorBench 4.1, FrontierCode 2.0, Terminal-Bench 4.1, AA-Briefcase v1.1, AutomationBench 1.5.3, [CodeRabbit](https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review). 과거 표의 버전은 각 절에 적었다, [Bug Hunt Bench](https://bughunt.productcompass.pm/data/benchmark.json), [MacroscopeBench](https://macroscope.com/benchmark), [ToneBench](https://benchmark.towardsai.com)
+> - **개발자 가이드:** Addy Osmani, [Which Claude model should you build with?](https://claude.dev/blog/which-claude-model-should-you-build-with/) (2026-11-09 발행, 11월 18일 반영). 신규 작업은 Opus 5.5 `medium`에서 시작하고, 자동 검증이 가능하면 실패분만 높은 effort로 재시도한다. 작업별 시작점과 평가 방법은 1.4절을 따른다. 원문은 5.5 세대 기준이며, 5.6의 시작점은 12월 21일에 나온 [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)를 함께 따른다.
+> - **원문 기준:** 2026년 12월 22일 KST(Opus·Sonnet 5.6 초판 및 재계산), 12월 25일 조기 재확인(D+4, AA Index v5.1.1)과 Fable 5.2 늦은 갱신(D+46). 현 모델군은 Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5다. Mythos 5.2는 검증 조직용이고, Opus 5.5·Sonnet 5.5는 이전 세대이며 Sonnet 5.5만 문서 산출물에서 계속 권장한다. Opus·Sonnet 5.6 가격은 12월 22일, 나머지 가격·평가 snapshot은 각 절 날짜를 따른다.
 > - **주제:** 작업 유형별 Claude 모델·effort 선택
-> - **핵심 결론:** 11월 10일 기존 모델 대기 자료 재확인에서 글쓰기 Daily/Hard를 Opus `high`/`xhigh`로 바꾸고 `max` 자동 승격을 해제했다. 범용 Daily는 Opus 5.5 `medium`을 유지하고 Hard는 Fable 5.2 `high`로 바꾼다. 일반 코딩·복합 추론의 승격 대상도 Fable `high`로 갱신한다. 사실 질의 Daily는 Fable `low`, 문서 산출물 Hard는 Sonnet `xhigh`로 바꾼다. 터미널은 Opus·Sonnet, 자동화는 Sonnet `xhigh`/`max`, 대량 처리는 Haiku `low`를 유지한다. Fable `xhigh`·`max`의 적용은 작업·harness별 이득을 확인한 뒤 결정한다. 코드 리뷰는 Opus `medium`/`xhigh`/`max`를 유지하고, 저장소 전체 버그 탐색·수정은 Sonnet `high`와 비용·시간을 허용할 때 `max`를 별도 비교한다.
+> - **핵심 결론:** 범용 Daily는 Opus 5.6 `medium`, Hard는 Opus 5.6 `high`다. 범위가 분명하고 test로 확인되는 구현은 `low`로 내려도 된다. 코드 리뷰와 PDF 종합은 Sonnet 5.6 `medium`, 업무 자동화는 Sonnet 5.6 `high`에서 시작한다. Fable 5.2는 대부분의 비교 단위에서 Opus 5.6에 지배당해 범용 Hard에서 제외하고, 여러 agent 총괄·며칠간의 무인 작업과 Opus 5.6으로 실패한 장기 작업에 쓴다. 문서 산출물의 Hard는 5.6이 후퇴해 Sonnet 5.5 `xhigh`를 유지한다. 글쓰기는 Sonnet 5.6 `low`/Opus 5.6 `xhigh`로 바꾸고, 대량 처리는 Haiku 5.5 `low`를 유지한다.
 > - **적용 조건:** API 작업당 비용과 공개 벤치마크 기준이다. 규칙 참고값은 판단 보조이며, 실제 도입은 자체 업무 표본의 완전 해결률·성공 건당 비용·사람의 수정 부담으로 확인한다.
 
 ## 1. 현재 권장안
 
 ### 1.1 작업 유형별 선택
 
-2026년 11월 10일 계산은 **직전 권장 Daily**의 같은 비교 단위 점수를 품질 하한으로 쓴다. 새 권장을 계산한 뒤 하한을 다시 바꾸지 않았다. AA v5.0.1·FrontierCode 2.0은 구버전과 연결하지 않고 3.5절에 새 비교 단위를 만들었다. Haiku는 AA에 Default Fallback 표기가 없어 이번 신규 family 계산에서 제외했다. Mythos 독립 곡선은 없으므로 Fable과 중복 집계하지 않는다. 이전 표와 다른 값은 현재 날짜의 비교 단위를 우선한다.
+2026년 12월 22일 계산이다. 품질 하한은 **직전 권장 Daily**(대부분 Opus 5.5·Sonnet 5.5)의 같은 비교 단위 점수다. 새 권장을 계산한 뒤 하한을 다시 바꾸지 않았다. 규칙 참고값은 모델군 frontier의 `Daily / Hard / 최후 승격`이며 전체 표는 3.8·3.9절에 있다. 12월 25일에 새 버전 수치와 추가 벤치마크로 다시 확인했고 권장은 바뀌지 않았다(3.10·3.11절). Haiku는 AA에 Default Fallback 표기가 없어 새 모델군 계산에서 제외했다.
 
 | 그룹 | 작업 유형 | Daily | Hard | 최후 승격 | 규칙 참고값 | 근거 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 코딩 | 일반 코딩·디버깅·리팩터링 | Opus 5.5 `medium` | Fable 5.2 `high` | Fable 5.2 `xhigh`(실측 후) | 공식 FC 2.0: Daily Opus `medium`, Hard Fable `xhigh` / AA FC 2.0: Daily Fable `low`, Hard Fable `high` | 벤치마크 충돌·벤더 가이드·행동 문제: 비용이 낮은 공식 Daily Opus `medium`을 유지한다. Hard는 AA에서 최고인 Fable `high`로 올리고 공식 `xhigh`는 검증 실패 후 과제별 비교한다. 공식 Fable `high` 45.3%·$6.72는 Opus `max` 45.5%·$12.82와 동급이나 Opus `xhigh` 43.4%·$5.18도 비용 우선 대안이다. Fable `low`·`medium`의 중도 종료를 확인한다. Cursor는 새 prompt·harness여서 모델군 합산에서 제외 |
-| 코딩 | 장기 자율 코딩·대규모 저장소 | Opus 5.5 `high` | Opus 5.5 `xhigh` | Fable 5.2 `high` → `xhigh`(자체 평가 후) | 기존 VulcanBench: Daily = Hard Opus `medium` / 새 FC 2.0은 일반 코딩 행 참고 / FrontierSWE는 `max` 단일값·비용 미확보 | 벤치마크 충돌·벤더 가이드·표본 한계: 기존 장기 Daily/Hard는 유지하고 과거 Fable 5.1 전환 후보를 Fable 5.2로 갱신한다. FrontierSWE v2 69.9%는 Opus 62.3%보다 높지만 모두 `max`·20시간/과제·비용 미확보다. Fable 일반 코딩의 `high` 우세를 인접 근거로 쓰며, 독립 장기 effort sweep 확보 전 전역 `max`로 올리지 않는다 |
-| 코딩 | 터미널·환경 구축 | Opus 5.5 `high` | Opus 5.5 `xhigh` | Sonnet 5.5 `max` | AA TB 4.0: Daily Opus `high`, Hard Opus `xhigh`, 최후 Sonnet `max` / 기존 공식 TB도 동일 | 새 AA 비교 단위에서도 유지. Fable `high` 59.60%·$13.47, `xhigh` 61.62%·$20.81, `max` 59.60%·$31.59는 Sonnet `max` 63.64%·$12.65에 지배당한다. 공식 Fable `max` 67.6±1.8%p는 offline·10회/과제이고 Opus `xhigh` 66.4±2.6%p는 5회/과제로, 동일 frontier에 섞지 않는다. Vals는 또 다른 실행이다 |
-| 코딩 | 코드 리뷰 | Opus 5.5 `medium` | Opus 5.5 `xhigh` | diff 리뷰: Opus 5.5 `max`; 저장소 전체 탐색·수정: Sonnet 5.5 `max` 비교 | MacroscopeBench 및 Bug Hunt Opus 단독: `medium`/`xhigh`/`max`; Bug Hunt Sonnet 단독: Daily = Hard `high`, 최후 `max` | 11월 10일 재확인. 직접 diff 리뷰의 Macroscope F1 Score·SNR·리뷰당 비용을 우선해 기본 경로를 유지한다. Bug Hunt는 105개 심은 버그의 실제 수정 수로 Opus `medium` 30.3·$15.68 → `xhigh` 36.0·$34.98 → `max` 41.7·$58.53이다. 독립 전수 탐색은 Sonnet `high` 34.3·$19.85를 비교하고, 검증된 누락이 남으며 예산을 허용하면 `max` 51.3·$154.03·287.1분을 비교한다. CLI 버전·compaction·측정 당시 단가가 달라 엄격한 모델군 우열이나 순차 재실행 이득은 미확정이다. Haiku의 반복 수 혼재·Fable 직접 값 부재로 기본 리뷰어를 바꾸지 않는다(3.7절) |
-| 지식작업·글쓰기 | 문서·리서치·보고서 산출물 | Sonnet 5.5 `high` | Sonnet 5.5 `xhigh`(판단 중심이면 Opus `xhigh` 비교) | Sonnet 5.5 `max`(Opus `max` 비교) | 현재 AA-Briefcase: Daily Sonnet `high`, Hard Sonnet `xhigh`, 최후 Sonnet `max` | 참고값을 반영해 Hard를 Opus `xhigh`에서 Sonnet `xhigh`로 바꾼다. Sonnet `xhigh` 1,741.64·$6.98와 Opus `xhigh` 1,759.61·$12.27은 공개 CI가 겹친다. Fable 최고 1,785.32·$59.35는 Sonnet `max` 1,813.33·$20.47에 지배당한다. 공식 rubric 우세만으로 Elo·완료 품질 전체 우위를 주장하지 않는다 |
-| 지식작업·글쓰기 | 긴 문서·다수 PDF 종합 | Opus 5.5 `medium` | Opus 5.5 `high` | — | 현재 GDP.pdf: Daily = Hard Opus `high`; AA-LCR effort별 비용 미확보 | 벤치마크 충돌·표본 한계: PDF All-pass는 Opus `high` 28.8%·$0.83이 Fable 전 설정보다 유리하다. AA-LCR에서 Fable은 최대 83.3%로 Opus `max` 84.7%보다 높지 않다. PDF와 장문 종합은 다른 작업이므로 일반 장문 Daily는 기존 `medium`을 유지하고 PDF 검증 실패 시 `high`를 쓴다. MLCR의 이전 버전 수치를 현재 값과 섞지 않는다 |
-| 지식작업·글쓰기 | 사실 정확성이 중요한 질의 | Fable 5.2 `low` | — | Fable 5.2 `max`(근거 검증 후) | AA-Omniscience v1.1 Accuracy: Daily = Hard Fable `low`, 최후 `max` | 현재 Daily Opus `xhigh` 정확도 65.53%·환각률 64.99% → Fable `low` 76.30%·56.40%로 두 지표가 개선된다. Fable `max`는 정확도 79.13%지만 환각률 59.27%로 올라 최후 비교만 허용한다. Opus `max`는 65.50%·50.34%로 지식 범위는 낮아도 미지 질문의 오답 시도가 적은 대안이다. 환각률 분모는 오답+부분 답변+미시도 |
-| 지식작업·글쓰기 | 글쓰기 | Opus 5.5 `high` | Opus 5.5 `xhigh` | — | ToneBench Opus·Sonnet 부분집합: Daily Opus `high`, Hard `xhigh`; Sonnet 단독 Daily `medium`·Hard `xhigh` | 참고값·표본 한계: 11월 9일 board에서 Opus `high` 2490·$0.328 → `xhigh` 2729·$1.00이다. `max` 2731·$2.58은 xhigh와 CI가 겹쳐 자동 승격을 해제한다. Sonnet 초안은 벤더 용도·완성도 때문에 `high`를 유지하며, 모델 고정 시 `xhigh`, 모델 변경 가능 시 Opus `high`를 비교한다. 고유 문체의 YouTube 원고 10개×5 draft·4 judge 평가이며 다른 장르·한국어는 자체 검증한다(3.6절) |
-| 에이전트 운영 | 업무 자동화·도구 사용 | Sonnet 5.5 `xhigh` | Sonnet 5.5 `max` | Fable 5.2 `xhigh` → `max`(자체 평가 후) | AA AutomationBench-AA: Daily Sonnet `xhigh`, Hard Fable `xhigh`, 최후 Fable `max` / Zapier Fable 단독: Daily `high`, Hard `xhigh`, 최후 `max` | 벤치마크 충돌·비용 외 제약: 저비용 일상·Hard는 기존 Sonnet을 유지하고 Fable을 추가 승격으로 둔다. AA Sonnet `max` 71.77%·$1.03 → Fable `xhigh` 74.16%·$2.27은 2.39%p에 비용 약 2.20배다. Zapier 리더보드 Sonnet `max` 44.75%·$1.14 대비 Fable `xhigh` 47.95%·$2.29, `max` 51.45%·$4.64다. 상세 export는 cache write·fallback 집계가 달라 모델군 frontier로 합치지 않았다 |
-| 에이전트 운영 | computer use | Opus 5.5 (`max`만 측정) | — | Fable 5.2 (`max`, 자체 평가 후) | 근거 부족(동일 offline set의 effort별 비용 없음) | 공식 Fable OSWorld 2.1 offline partial 89.3%, Opus 87.2%다. strict·비용 sweep과 기존 snapshot의 같은 subset 여부를 확인하지 못해 Daily를 유지한다. 5.2 전환 시 computer_toolset_20260801 필요(Bedrock 예외) |
-| 에이전트 운영 | 장기 도구 세션·역할 분리 | Opus 5.5 `high` | Opus 5.5 `max` | Fable 5.2 `high`(자체 평가 후) | Agent Arena 11월 8일: Opus `max` 단일 설정; Fable 직접 값 재검토는 이번 범위에서 제외 | 벤더 가이드·표본 한계: 기존 Daily/Hard 유지. Fable 5.1 전환 후보는 Fable 5.2로 갱신하되 장기 코딩·공식 Advisor/Orchestrator 용도를 인접 근거로 빌렸음을 밝힌다. 11월 8일 웹 원표는 확인했고 실제 Chrome은 Cloudflare 응답 대기 상태다. subagent 비용·작업 중단·모델 하향 전환의 thinking 손실을 측정한다 |
-| 추론·대량 처리 | 복합 추론·설계 | Opus 5.5 `medium` | Fable 5.2 `high` | Fable 5.2 `max` | AA Index v5.0.1: Daily Fable `low`, Hard Fable `high`, 최후 `max` / HLE-Diamond: Daily Fable `low`, Hard `xhigh` / CritPt Hard: Daily Fable `low`, Hard `high` | 벤더 가이드·벤치마크 충돌: Opus Daily를 권하는 공식 가이드와 전체 업무의 비용·행동을 고려해 Daily를 유지하고 Hard만 Fable `high`로 바꾼다. `high` 61.82·$9.08은 Opus `max` 59.11·$10.04를 지배한다. `xhigh` 62.22는 지수상 +0.40으로 동급이라 Hard로 강제하지 않는다. HLE의 추가 이득이나 ARC harness별 차이는 자체 표본으로 확인한다 |
-| 추론·대량 처리 | 대량·단순·자동 검증 처리 | Haiku 5.5 `low` | Haiku 5.5 `medium` → `high` | Sonnet 5.5 `high` 또는 Opus 5.5 `medium` | Fable의 현재 default-fallback family 참고값과 Haiku 직접 비교는 미산출 | 비용 외 제약·벤더 가이드: 대량 Daily는 Haiku `low` 유지. AA에서 Haiku는 default fallback 표기가 없어 이번 새 family 곡선과 합치지 않았다. Fable `low`의 높은 종합점수만으로 지연·절대 비용이 중요한 대량 처리를 바꾸지 않는다. 100K prompt 가격 구간과 자동 검증을 유지 |
+| 코딩 | 일반 코딩·디버깅·리팩터링 | Opus 5.6 `medium` | Opus 5.6 `high` | Opus 5.6 `max`(자체 평가 후) | Cursor 4.1: Sonnet 5.6 `medium` / Opus 5.6 `high` / Opus 5.6 `max`. FC 2.0 Cognition: Sonnet 5.6 `low` / Opus 5.6 `low`. FC 2.0 AA: Sonnet 5.6 `medium` / `high` | 벤치마크 충돌·벤더 가이드: Opus `medium`은 Sonnet `medium`보다 Cursor 7.5%p, FC 9.4%p 높고 공식 시작점이다. Opus `low`는 점수가 동급이고 비용이 5~11% 낮아 범위가 분명하고 test로 확인되는 구현에 쓴다. 절감 폭이 작아 재작업 한 번으로 사라질 수 있고, 코드 작성을 두 설정으로 직접 비교한 사용자 사례도 없어 기본값은 `medium`으로 둔다. `high`는 Cursor에서 +2.4%p지만 FC에서는 이득이 없다. `max`는 Cursor에서만 이득이 있다. 비용 우선은 Sonnet 5.6 `medium`이다 |
+| 코딩 | 장기 자율 코딩·대규모 저장소 | Opus 5.6 `high` | Opus 5.6 `xhigh` | Fable 5.2 `high`(자체 평가 후) | AA CAI v2.1: Sonnet 5.6 `high` / Opus 5.6 `xhigh`. Vulcan v5·FrontierSWE의 5.6 결과 없음 | 벤더 가이드·표본 한계: 장기 평가의 직접 결과가 없어 CAI를 인접 근거로 쓴다. Opus `high` 58.7·$2.06은 Fable `xhigh` 58.5·$15.47과 동급이다. Fable은 측정된 코딩 비교에서 열세지만 공식 가이드가 Opus의 높은 effort로 부족한 장기 작업에 권해 최후 비교로만 남긴다. ProgramBench에서 남은 context를 표시하면 78.6%에서 95.4%로 올랐으므로 harness부터 점검한다 12월 25일에도 VulcanBench·FrontierSWE·DeepSWE·SlopCodeBench에 5.6이 없다. FrontierSWE v2에서 Fable 5.2는 69.9%·$168.78로 1위, Opus 5.5는 62.3%·$98.87이라 Fable을 최후 비교로 유지한다 |
+| 코딩 | 터미널·환경 구축 | Opus 5.6 `medium` | Opus 5.6 `xhigh` | Opus 5.6 `max` | AA TB 4.1: Opus 5.6 `low` / `high` / `max`. Opus 단독: `medium` / `xhigh` / `max` | 벤더 가이드: Daily `medium` 66.2%·$1.55는 `low` 64.6%·$1.46과 동급이라 공식 시작점을 따른다. `high` 67.7%는 `medium`과 2%p 미만 차이여서, 구분되는 다음 단계인 `xhigh` 68.7%·$3.32를 Hard로 둔다. `max`는 73.2%·$10.31이다 12월 25일 AA v5.1.1에서 `max`는 73.7%·$10.33이다. 공식 tbench.ai `max`는 Opus 70.3% ±2.3·$11.27, Sonnet 69.4% ±2.7·$5.06으로 구간이 겹친다. `max`가 필요하면 Sonnet도 비교한다 |
+| 코딩 | 코드 리뷰 | Sonnet 5.6 `medium` | Sonnet 5.6 `high`. 중대 버그·잡음이 문제면 Opus 5.6 `high` | 저장소 전체 탐색·수정: Opus 5.6 `xhigh`, 비용을 감수하면 `max` | MacroscopeBench: Sonnet 5.6 `medium` / `high`. Bug Hunt(저장소 전체 수정): Opus 5.6 `xhigh`(Daily = Hard) / `max`. CodeRabbit은 비용 미공개로 미산출 | 행동 문제·표본 한계: Macroscope에서 Sonnet `high` 83.6%·$0.75는 Opus `xhigh` 83.5%·$2.09와 동급이다. Opus는 SNR 4.09(`high`)로 Sonnet 3.28보다 잡음이 적고, CodeRabbit의 `low` 중대 버그 탐지율도 82.5% 대 78.4%로 높다. CodeRabbit에서는 effort를 올려도 탐지율이 거의 변하지 않고 5.6의 댓글 수가 크게 늘었으므로 게시 전 검증을 둔다. Bug Hunt에서는 Opus `xhigh` 58개·$34.95가 Fable `max` 58개·$139.65와 같다. Opus `max`는 64.3개지만 $216.14에 7시간이 넘는다. diff 리뷰와 다른 과제이므로 최후 열에만 쓴다 12월 25일 Bug Hunt에 Sonnet 5.6이 등재됐다. `high` 43.7개·$10.46, `max` 49.0개·$37.41로, Opus `low` 51.3개·$17.95가 Sonnet `max`보다 많이 고치고 싸다. Sonnet `high` 다음은 Opus로 바꾼다 |
+| 지식작업·글쓰기 | 문서·리서치·보고서 산출물 | Opus 5.6 `medium` | Sonnet 5.5 `xhigh` | Sonnet 5.5 `max` | AA-Briefcase, 현 세대만: Opus 5.6 `medium` / Sonnet 5.6 `max` / Opus 5.6 `max`. 5.5 포함: Opus 5.6 `medium` / Opus 5.5 `xhigh` / Sonnet 5.5 `max` | 벤치마크 충돌: 5.6의 `xhigh`·`max`가 Briefcase와 GDPval-AA에서 대체로 5.5보다 낮아 이전 세대를 유지한다. Sonnet 5.5 `xhigh` 1,730·$6.98은 Opus 5.6 `xhigh` 1,702·$6.49보다 28 Elo 높다. 참고값인 Opus 5.5 `xhigh`는 +23 Elo로 동급이면서 약 1.8배 비싸 제외했다. 5.6으로 통일해야 하면 Opus 5.6 `xhigh`를 쓴다 넓은 범위의 자료 수집(WANDR, Anthropic 측정)에서는 Opus 5.6 `medium` 70.4%가 Opus 5.5 `max` 69.0%와 동급이고 비용은 약 5분의 1이라 Daily를 뒷받침한다(3.11절) |
+| 지식작업·글쓰기 | 긴 문서·다수 PDF 종합 | Sonnet 5.6 `medium` | Opus 5.6 `high` | — | GDP.pdf v1.1: Sonnet 5.6 `medium` / Opus 5.6 `high` | 참고값을 따른다. 40.2%·$0.13 → 42.2%·$0.34로 차이는 약 2%p다. Opus `low`도 42.0%·$0.24이므로 비용 우선 대안이다. effort보다 원문 분할과 인용 검사가 먼저다. 의료 기록 60문항을 쓰는 MLCR-AA에서는 `max` 기준 Opus 5.6 58.9%, Sonnet 5.6 47.8%, Fable 5.2 43.9%로 Opus를 Hard로 둔 판단을 뒷받침한다. AA-LCR은 5.6 미측정이다 100쪽 규정을 따르는 HANDBOOK.md(`max`)도 Opus 5.6 59.8%가 Fable 5.2 52.3%보다 높다(3.11절) |
+| 지식작업·글쓰기 | 사실 정확성이 중요한 질의 | Opus 5.6 `medium` | — | Opus 5.6 `max`. 지식 범위가 우선이면 Fable 5.2 `max` | Omniscience Accuracy: Fable 5.2 `medium`(Daily = Hard) / Fable 5.2 `max` | 행동 문제: 참고값은 정확도만 본다. Opus `medium`은 정확도 74.2%·환각률 35.2%, 이전 Daily인 Fable `low`는 76.3%·56.4%다. 정확도 2.1%p를 내주고 환각률을 21.2%p 낮추며 비용도 $0.0061로 절반 이하다. `max`는 76.2%·31.0%다. 근거 검증이 뒤따르고 누락이 더 비싸면 Fable `max` 79.1%·59.3%를 쓴다 Epoch SimpleQA Verified `max`도 Fable 94.0%, Opus 5.6 89.1%, Sonnet 5.6 72.4%로 같은 순서다(3.11절) |
+| 지식작업·글쓰기 | 글쓰기 | Sonnet 5.6 `low` | Opus 5.6 `xhigh`. 비용을 줄이려면 `high` | — | ToneBench 12월 22일: Sonnet 5.6 `low` / Opus 5.6 `xhigh` | 참고값을 따른다. Sonnet `low` 2,166·$0.084는 이전 Daily인 Opus 5.5 `high` 1,998·$0.325보다 높고 싸다. Opus `xhigh` 2,296·$0.54는 `high` 2,241·$0.26과 95% 구간이 겹친다. Opus `low`·`medium`은 Sonnet `low`보다 낮아 쓰지 않는다. 표본 한계: 영어 영상 원고 한 유형이고, 초기 후기는 Opus 5.6의 문체를 약점으로 꼽았다. 고유 문체가 중요하면 Opus 5.5 `high`와 자체 비교한다 창작 선호 투표인 Arena Creative Writing에서도 Opus 5.5 `high` 1529가 Opus 5.6 `medium` 1474보다 높다. effort가 다르고 style control을 적용하면 CI가 겹친다(3.11절) |
+| 에이전트 운영 | 업무 자동화·도구 사용 | Sonnet 5.6 `high` | Opus 5.6 `high` | Opus 5.6 `max` | AutomationBench-AA: Sonnet 5.6 `high` / Opus 5.6 `xhigh` / `max`. Zapier 1.5.3 pass^5: Sonnet 5.6 `low` / Opus 5.6 `high` / `max` | 벤치마크 충돌: Daily는 1회 성공률이 뚜렷이 오르는 Sonnet `high`(79.0%·$0.48)로 둔다. Hard는 반복 성공을 재는 Zapier를 우선해 Opus `high` 59%·$0.97로 둔다. 같은 평가에서 `xhigh`는 56%·$1.12로 불리하다. `max`는 63%·$1.95다 |
+| 에이전트 운영 | computer use | Opus 5.6 `medium` | — | Opus 5.6 `max` | OSWorld 2.1 offline partial: Opus 5.6 `medium`(Daily = Hard) / `max`. strict: `medium` | 참고값을 따른다. 공식 차트 판독 근사값이다. `medium` partial 87.4%·strict 55.9%·$2.03, `max` 89.9%·57.6%·$8.79다. 완전 성공률이 60% 미만이므로 최종 상태를 검증한다 12월 25일 확인한 Vals CUA-bench Work(40과제 1회, GUI 전용, `max`)는 Opus 45.0% ±8.0·$32.51, Sonnet 42.1% ±8.1·$17.18로 동급이다 |
+| 에이전트 운영 | 장기 도구 세션·역할 분리 | Opus 5.6 `high` | Fable 5.2 `high`: 여러 agent 총괄이나 며칠간의 무인 작업은 처음부터 사용 | Fable 5.2 `max` | Agent Arena 2026-12-23 Overall IPS(하한 Opus 5.5 `high` 18.7): Opus 5.6 `high`(Daily = Hard) / Fable 5.2 `max` | 참고값을 따르되 Hard는 벤더 가이드: Opus 5.6 `high` 26.5(95% CI 24.2–28.8)·P50 $2.66은 이전 Daily Opus 5.5 `high` 18.7·$2.36보다 뚜렷이 높고, Opus 5.5 `max` 28.8·$7.49와 CI가 겹친다. Sonnet 5.6 `max` 24.1·$2.86은 Opus `high`에 지배당한다. Fable `max` 34.9·$11.02가 1위다. 공식 활용 가이드가 여러 agent 총괄과 며칠간의 무인 작업에 Fable을 권해 Hard에 두지만 `high`는 Arena에서 미측정이다. 5.5 세대의 1회 실행 비교에서는 Fable 총괄이 단독 실행보다 비싸고 낮았으므로, 나눌 필요가 분명할 때만 총괄 구성을 쓴다(3.11절) |
+| 추론·대량 처리 | 복합 추론·설계 | Opus 5.6 `medium` | Opus 5.6 `high` | Opus 5.6 `max` | AA Index v5.1: Sonnet 5.6 `medium` / Opus 5.6 `high` / `max`. HLE-Diamond: Sonnet 5.6 `medium` / Opus 5.6 `max` / Fable 5.2 `max` | 벤더 가이드: Daily는 Sonnet `medium` 49.1점·$0.74보다 9.8점 높은 Opus `medium` 58.9점·$1.62를 쓴다. Hard와 최후는 Index 참고값을 따른다. `high` 61.2점·$2.20은 Fable `max` 61.6점·$32.63과 동급이다. 전문 지식 추론에서는 Fable `max`도 비교한다 12월 25일 Vals Index effort sweep에서 Opus는 `low` 69.4·$9.44, `high` 70.0·$10.98, `max` 68.7·$27.30, Sonnet은 `high` 68.3·$6.10이다. `max`를 실패 과제에만 쓰는 근거다 검색·코드 도구를 쓰는 HLE-Diamond에서는 Opus `low` 85.1%와 `high` 85.0%가 같아, 도구로 확인할 수 있는 전문 질의는 `low`로 시작해도 된다(벤더 측정, 3.11절) |
+| 추론·대량 처리 | 대량·단순·자동 검증 처리 | Haiku 5.5 `low` | Sonnet 5.6 `low` | Sonnet 5.6 `medium` | Haiku와 5.6의 같은 fallback 조건 계산은 미산출 | 비용 외 제약: 절대 비용이 가장 낮은 Haiku `low`를 유지한다. AA 표시값은 Haiku `medium` 22.1점·$0.46, `high` 26.3점·$0.84, Sonnet 5.6 `low` 45.9점·$0.56이다. fallback 표기가 다르지만 격차가 커서 Haiku의 effort를 올리기보다 Sonnet으로 바꾼다 |
 
 ### 1.2 가장 단순한 운영안
 
 | 역할 | 설정 |
 | --- | --- |
-| 범용 Daily | Opus 5.5 `medium` |
-| 범용 Hard | Fable 5.2 `high`: Opus 높은 effort에서도 검증 기준을 못 맞춘 개방형 기술 작업 |
-| 저비용·고속 | Sonnet 5.5 `high`: 문서·slide·spreadsheet 산출물, 잘 정의된 반복 코딩·subagent |
-| 코드 리뷰 | Opus 5.5 `medium` → `xhigh` → `max`. 저장소 전체 버그 탐색·수정은 Sonnet `high`, 추가 누락 탐색은 예산 허용 시 `max`를 비교 |
-| 업무 자동화 | Sonnet 5.5 `xhigh`, 어려우면 `max`: 여러 SaaS를 오가는 다단계 자동화 |
-| 대량 처리 | Haiku 5.5 `low`: 자동 검증이 있는 분류·추출·변환. 검증 실패 시 `medium`·`high`; prompt 길이별 가격 확인 |
+| 범용 Daily | Opus 5.6 `medium`. 범위가 분명하고 test로 확인되는 구현은 `low` |
+| 범용 Hard | Opus 5.6 `high`. 터미널은 `xhigh`, 추론·자동화의 마지막 단계는 `max` |
+| 저비용 기본 | Sonnet 5.6 `medium`: 코드 리뷰, PDF 종합, 범위가 분명한 코딩·subagent |
+| 업무 자동화 | Sonnet 5.6 `high`, 어려우면 Opus 5.6 `high` |
+| 여러 agent 총괄·며칠간의 무인 작업 | Fable 5.2 `high` |
+| 문서 산출물의 높은 품질 | Sonnet 5.5 `xhigh` |
+| 글쓰기 | Sonnet 5.6 `low`, 높은 품질은 Opus 5.6 `xhigh` |
+| 대량 처리 | Haiku 5.5 `low`, 검증 실패 시 Sonnet 5.6 `low` |
 
 ### 1.3 승격 조건
 
-- 테스트·빌드 실패, 요구사항 누락, 검토자 반려가 반복되면 Opus `medium` → `high`·`xhigh`를 비교하고, 충족하지 못하면 Fable 5.2 `high`로 바꾼다. Fable `xhigh`는 남은 실패를 개선하는지 직접 확인한 장기 작업에 쓴다.
-- 코드 리뷰에서 재현 가능한 결함을 놓치거나 검토자 반려가 반복되면 Opus `medium` → `xhigh` → `max`를 비교한다. 저장소 전체 탐색·수정은 Sonnet `high`를 독립 비교하고, 검증된 누락이 남으며 비용·시간 예산이 충분하면 Sonnet `max`를 비교한다. 이는 고정 effort 실행의 인접 근거이며 앞선 리뷰의 미탐지만 추가로 해결한다는 측정은 아니다.
-- 사실 질의는 Fable `low`에서 원문·인용을 검증한다. 지식 누락이 남으면 `max`를 최후 비교하되 환각률이 올라갈 수 있어 다시 검증한다. 높은 effort로 입력에 없는 정보·잘못된 질문을 해결한다고 가정하지 않는다.
-- 문서 산출물은 Sonnet `high` → `xhigh`·`max`를 비교하고, 판단·모호성 문제가 남으면 Opus `xhigh`·`max`를 비교한다. Fable로 자동 승격하지 않는다.
-- 업무 자동화는 Sonnet `xhigh` → `max`, 최종 상태 검증 실패가 남으면 Fable `xhigh`·`max`를 자체 평가한다. Fable `high`와 Sonnet `max`가 비슷한 점수면 저렴한 쪽을 유지한다.
-- Fable `low`·`medium`에서 미완료 종료·반복 도구 실패가 나타나면 `high`와 완료 지시를 비교한다. subagent 비용·최종 산출물을 함께 기록한다.
-- `stop_reason: max_tokens`·timeout·환경 오류·권한 누락은 effort 부족과 구분한다. 최대 출력 128K 안에서 예산을 확보하고 timeout 원인이면 시간·harness를 먼저 고친다.
-- 거절은 `stop_details`와 실제 응답 `model`·fallback을 확인한다. Fable의 cyber Opus 4.8·biology Opus 5 전환 결과를 Fable 단독 성공으로 세지 않는다. 승인된 업무의 Mythos 사용은 접근 조건부터 확인한다.
-- 5.2 → Opus 전환은 5.2 thinking을 잃는다. 조사 결과·증거·남은 작업을 명시적으로 전달한다. 모든 계정의 prefix check 때문에 `system`·`tools`·이전 message를 바꾸며 thinking을 재전송하지 않는다.
-- 대화 중 effort는 지원 경로에서 per-message beta로 바꾸면 cache를 유지한다. Claude Code `/effort`의 플랫폼별 cache 조건은 기존 운영 근거를 따르고 현재 문서를 확인한다.
-- Fable의 실패분 재실행 비용 곡선은 미확보다. 기대 비용은 시작 비용 + 실제 승격률 × 조건부 승격 비용 + 검증 비용으로 계산한다. benchmark 실패율을 실제 승격률로 대체하지 않는다.
+- **코딩·추론:** 테스트·빌드 실패, 요구사항 누락, 검토자 반려가 남으면 Opus 5.6 `medium` → `high`로 올린다. 장기 코딩은 `xhigh`까지 비교하고, 그래도 실패한 과제만 Fable 5.2 `high`와 비교한다. 여러 agent 총괄과 며칠간의 무인 작업은 처음부터 Fable 5.2 `high`를 비교한다.
+- **`low`로 시작한 코딩:** test 실패나 요구사항 누락이 나오면 점수가 동급인 `medium`을 거치지 말고 `high`로 올린다. 요구사항이 모호하거나 자동 검증이 없는 작업, 긴 자율 작업은 `low`로 시작하지 않는다. 사용자 의견은 [[AI/claude/claude-opus-5.6|Opus 5.6 보고서]] 9절에 있다.
+- **Sonnet에서 시작한 작업:** Sonnet 5.6 `high`로 부족하면 `xhigh`·`max`보다 Opus 5.6 `low`~`high`를 먼저 비교한다. Sonnet 5.6의 thinking은 Opus 5.6으로 이월된다.
+- **코드 리뷰:** 재현 가능한 누락이 남으면 Sonnet 5.6 `medium` → `high`를 비교한다. 중대 버그 누락이나 과도한 댓글이 문제면 Opus 5.6 `high`로 바꾼다. 저장소 전체에서 버그를 찾아 고칠 때는 Opus 5.6 `xhigh`를 쓴다.
+- **글쓰기:** Sonnet 5.6 `low`가 반려되면 Sonnet의 effort를 올리지 말고 Opus 5.6 `high`·`xhigh`로 바꾼다.
+- **사실 질의:** Opus 5.6 `medium`에서 원문·인용을 검증한다. 틀린 답의 비용이 크면 `max`, 지식 누락이 더 문제면 Fable 5.2 `max`를 비교한다.
+- **문서 산출물:** Opus 5.6 `medium`이 반려되면 5.6의 effort를 올리기보다 Sonnet 5.5 `xhigh`·`max`와 비교한다. 정보가 빠진 정도라면 원하는 상세도부터 지정한다.
+- **업무 자동화:** 최종 상태 검증에 실패하면 Sonnet 5.6 `high` → Opus 5.6 `high` → `max` 순으로 올린다.
+- **effort 문제가 아닌 실패:** `stop_reason: max_tokens`, timeout, 환경 오류, 권한 누락, context 소진은 해당 원인을 먼저 고친다. 장기 작업에는 남은 context를 표시한다.
+- **구조화 출력 실패:** 5.6은 schema 일치를 보장하지 않는다. `schema_enforcement_failed`는 200으로 과금되고 SDK가 재시도하지 않는다. 자동화에서는 결과를 직접 검증하고 재시도를 구현한다([문서](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)).
+- **거절:** `stop_reason`과 실제 응답 `model`을 확인한다. fallback 모델이 완료한 결과를 5.6의 성공으로 세지 않는다.
+- **모델 하향 전환:** Opus 5.6·Fable 5.2의 thinking은 다른 모델로 이어지지 않을 수 있다. 조사 결과·증거·남은 작업을 명시적으로 넘긴다.
+- **기대 비용:** 시작 비용 + 실제 승격률 × 조건부 승격 비용 + 검증 비용으로 계산한다. benchmark 실패율을 승격률로 쓰지 않는다.
 
 ### 1.4 신규 작업의 모델 선택과 검증
+
+> [!note] 5.6 적용
+> 아래 표는 5.5 세대에 쓰인 원문 기록이다. 5.6으로 옮길 때는 Opus 5.5를 Opus 5.6 `medium`으로, Sonnet 5.5를 Sonnet 5.6 `medium`으로 바꿔 다시 시험한다. 문서·슬라이드 산출물은 1.1절을 따른다. 원문의 재실행 수치가 5.6에도 적용되는지는 확인하지 않았다.
+
+**5.6 공식 시작점.** 12월 21일 Claude 개발자 블로그의 [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)가 제시한 표다.
+
+| 작업 | 시작점 |
+| --- | --- |
+| 도면·screenshot·3D·마우스 조작 | Opus 5.6 |
+| 점수로 결과를 판정할 수 있는 개방형 문제 | Opus 5.6 |
+| 일반 기능 구현·버그 수정 | Opus 5.6 `medium`. 기다리는 작업이면 test 범위를 제한 |
+| 답을 바로 읽으며 주고받는 작업 | Opus 5.6 또는 Sonnet 5.6, `low`부터 |
+| 여러 agent 총괄·며칠간의 무인 작업 | Fable 5.2 |
+| Opus 5.5에서 이미 잘 되는 prompt | 두 모델을 함께 실행해 시간·비용 비교 |
+
+아래부터는 11월 9일 원문의 기록이다.
 
 11월 9일 Claude 개발자 가이드는 실측 전 첫 실행에 쓸 설정을 제시한다. 1.1절의 Daily·Hard는 작업별 벤치마크와 비용을 반영한 운영값이다. [Addy Osmani의 모델 선택 가이드](https://claude.dev/blog/which-claude-model-should-you-build-with/)
 
@@ -93,11 +113,13 @@ aliases:
 | --- | --- | --- | --- | --- | --- | --- |
 | Fable 5.2 (`claude-fable-5-2`) | 어려운 개방형 기술 작업·승격 | $8 / $40 | $0.20 | 1M | `low`~`max` (API `high`, 앱·Code `medium`) | [[AI/claude/claude-fable-5.2\|Fable 5.2]] |
 | Mythos 5.2 (`claude-mythos-5-2`) | 같은 기반 모델의 검증 조직용 제품 | $8 / $40 | $0.20 | 1M | `low`~`max` (API `high`) | 별도 보고서 없음 |
-| Opus 5.5 (`claude-opus-5-5`) | 범용 기본. 신중한 판단이 필요한 복잡한 작업 | $4 / $20 | $0.20 | 1M | `low`~`max` (API·Claude Code `medium`) | [[AI/claude/claude-opus-5.5\|Opus 5.5]] |
-| Sonnet 5.5 (`claude-sonnet-5-5`) | 저비용·고속. 잘 정의된 일상 작업, 문서 산출물 | $2 / $10 | $0.10 | 1M | `low`~`max` (API `high`, Claude Code `medium`) | [[AI/claude/claude-sonnet-5.5\|Sonnet 5.5]] |
+| Opus 5.6 (`claude-opus-5-6`) | 범용 기본·Hard. 장기 agentic coding과 지식 업무 | $4 / $20 | $0.20 | 1M | `low`~`max` (API·Claude Code `medium`) | [[AI/claude/claude-opus-5.6\|Opus 5.6]] |
+| Sonnet 5.6 (`claude-sonnet-5-6`) | 저비용 기본. 코드 리뷰·PDF·업무 자동화 | $2 / $10 | $0.10 | 1M | `low`~`max` (API·Claude Code `medium`) | [[AI/claude/claude-sonnet-5.6\|Sonnet 5.6]] |
+| Opus 5.5 (`claude-opus-5-5`) | 이전 세대. 세무·법률·의료 agent와 고유 문체 비교 | $4 / $20 | $0.20 | 1M | `low`~`max` (API·Claude Code `medium`) | [[AI/claude/claude-opus-5.5\|Opus 5.5]] |
+| Sonnet 5.5 (`claude-sonnet-5-5`) | 이전 세대. 문서 산출물 Hard | $2 / $10 | $0.10 | 1M | `low`~`max` (API `high`, Claude Code `medium`) | [[AI/claude/claude-sonnet-5.5\|Sonnet 5.5]] |
 | Haiku 5.5 (`claude-haiku-5-5`) | 대량·지연 민감 작업, 좁은 subagent | ≤100K: $0.10 / $0.50; >100K: $0.50 / $2.50 | $0.01 / $0.05 | 1M | `low`~`max` (API `medium`) | [[AI/claude/claude-haiku-5.5\|Haiku 5.5]] |
 
-- 최대 출력은 표의 다섯 제품 모두 일반 Messages API에서 128K다. Haiku는 `low`~`high`에서 thinking을 끌 수 있고 `xhigh`·`max`에서는 adaptive가 필요하다. 기존 세 모델의 호환성은 각 보고서를 따른다.
+- 최대 출력은 표의 모든 제품이 일반 Messages API에서 128K다. Opus·Sonnet 5.6의 캐시 쓰기 단가는 5.5와 같고 Batch는 입력·출력이 절반이다. Opus 5.6 Fast mode는 $8/$40이며 현재 Google Cloud에서만 제공된다([가격](https://platform.claude.com/docs/en/about-claude/pricing), 2026-12-22). Haiku는 `low`~`high`에서 thinking을 끌 수 있고 `xhigh`·`max`에서는 adaptive가 필요하다. 기존 세 모델의 호환성은 각 보고서를 따른다.
 - 5분 캐시 쓰기는 Fable·Mythos 5.2 $10, Opus $5, Sonnet $2.50, Haiku ≤100K $0.125 / >100K $0.625다. Sonnet 캐시 읽기는 10월 7일 $0.20에서 $0.10으로 내려 Opus $0.20의 절반이다.
 - Haiku의 100K 기준은 prompt 길이로 판정하고 해당 요청의 입력·출력·캐시 전체에 그 tier 단가를 적용한다. 다른 표의 모델은 1M 전 구간 표준 단가다. 장기 세션에 짧은 prompt용 비용을 일괄 적용하지 않는다.
 - Fast mode는 Opus 5.5(입력 $8, 출력 $40, 최대 2.5배 속도)를 지원한다. 10월 15일 research preview를 종료해 Opus 5.5 요청에는 beta header와 사전 접근 신청이 필요 없어졌다. 기존 Opus 5·4.8은 preview를 유지한다.
@@ -107,7 +129,7 @@ aliases:
 
 ## 3. 비교 단위별 frontier
 
-**현재 추가분은 3.5절의 Fable 초판, 3.6절의 기존 모델 갱신, 3.7절의 코드 리뷰 재검토(2026-11-10)**다. 아래 3.1~3.4는 각 날짜의 과거 snapshot이며, 버전·harness가 달라진 값은 새 표로 대체해 읽는다. 2026년 10월 21일 재계산에서 CursorBench·FrontierCode·AA Index·Agent Arena·MacroscopeBench를 갱신하고 ARC-AGI-2 비교 단위를 추가했다. 다른 표는 적힌 확인일의 snapshot이다. 품질 하한은 각 표 머리의 `현재 Daily`이며, 직전 권장의 Daily가 측정되지 않은 비교 단위는 하한 없이 계산했다. 작업당 비용은 각 출처의 API 가격 기준이다. 기존 표의 단가 변경분은 토큰 구성이 공개되지 않으면 추정하지 않았다.
+**현재 권장은 3.8절(2026-12-22)을 따른다.** 3.5~3.7절은 11월 10일 기록이다. 아래 3.1~3.4는 각 날짜의 과거 snapshot이며, 버전·harness가 달라진 값은 새 표로 대체해 읽는다. 2026년 10월 21일 재계산에서 CursorBench·FrontierCode·AA Index·Agent Arena·MacroscopeBench를 갱신하고 ARC-AGI-2 비교 단위를 추가했다. 다른 표는 적힌 확인일의 snapshot이다. 품질 하한은 각 표 머리의 `현재 Daily`이며, 직전 권장의 Daily가 측정되지 않은 비교 단위는 하한 없이 계산했다. 작업당 비용은 각 출처의 API 가격 기준이다. 기존 표의 단가 변경분은 토큰 구성이 공개되지 않으면 추정하지 않았다.
 
 ### 3.1 코딩
 
@@ -947,18 +969,1407 @@ Claude Code 2.1.292의 **1회 부분집합**은 `low` 11/105·$1.61·8.7분, `me
 
 Haiku 비용은 요청별 100K prompt 가격 tier를 반영하며, `xhigh`·`max`의 실제 요청 effort를 확인했다. 나머지 effort는 같은 CLI 경로의 통과를 근거로 하며 별도 wire capture는 없다. title call은 `high`다. Haiku `max`도 구조화 비용 $5.83과 note의 실행별 $6.92·$4.72 평균 $5.82가 다르다. 낮은 비용만으로 Opus·Sonnet의 리뷰 품질을 대체한다고 판단하지 않는다. Fable 5.2의 Bug Hunt 값은 원자료에 없어 이번 코드 리뷰 재검토에서 자동 승격 대상으로 추가하지 않았다.
 
+### 3.8 Opus·Sonnet 5.6 출시 재계산 — 2026-12-22
+
+모든 표는 2026-12-22 확인, 일반 API 작업당 비용이다. 이전 버전의 점수와 연결하지 않는다. `family`는 현 세대인 Opus 5.6·Sonnet 5.6·Fable 5.2와 품질 하한으로 쓴 직전 Daily를 포함한다. `alone`은 모델 한 종의 effort 곡선이다.
+
+| 비교 단위 | harness·분모·반복 | 지표·비용 | fallback·불확실성 |
+| --- | --- | --- | --- |
+| AA Index v5.1 | AA의 9개 구성 평가 | 종합 지수 / 가중 평균 작업당 비용 | Default Fallback |
+| AA 구성 평가 | Briefcase v1.1, AutomationBench-AA v1.5, GDP.pdf v1.1, FrontierCode-AA 2.0, TB 4.1, TB-Science 0.1, FrontierPhysics, Omniscience v1.1, HLE-Diamond | 평가별 점수 / 가중 비용을 가중치로 나눈 값 | Default Fallback |
+| AA CAI v2.1 | Claude Code. FC-AA 2.0·TB 4.1·SWE-Atlas-QnA, 과제당 3회 | 지수 / 작업당 비용 | Opus 5.6은 effort별 966회 중 44~55회 fallback |
+| CursorBench 4.1 | Cursor harness, 비공개 과제 | 점수 / 작업당 비용 | 5.6은 다른 모델이 개입한 실행 제외 |
+| FrontierCode 2.0 Main | Cognition의 Claude Code, 132과제×5회 | 점수 / 작업당 비용 | 5.6은 차단·fallback 0건 |
+| AutomationBench 1.5.3 | Zapier, 100과제×5회 | pass^5 / 작업당 비용 | fallback 없음 |
+| MacroscopeBench | Macroscope 리뷰, 3회 평균 | Score / 리뷰당 비용 | 5.6 `max` 미게시 |
+| ARC-AGI-2 | ARC Prize semi-private | 정답률 / 과제당 비용 | Sonnet 5.6은 출시본과 다른 checkpoint. 대부분 partial coverage |
+| OSWorld 2.1 offline | Anthropic, 82과제×5회 | partial·strict / 작업당 비용 | fallback 없음. 그림 판독 근사값 |
+
+AA 구성 비용의 환산은 기존 Fable 표의 값과 맞는지 확인했다. 공식 FrontierCode 차트는 점수가 Cognition과 같지만 Fable 5.2·5.5 세대의 비용이 달라, 한 표에는 Cognition 값만 썼다. 같은 세대만 비교하는 원칙의 예외로, 문서 산출물은 5.5 세대를 넣은 `AA-Briefcase v1.1 with 5.5 generation`도 계산했다. TB-Science·FrontierPhysics는 도메인 참고용이다.
+
+**Agent Arena.** [전체 목록](https://arena.ai/leaderboard/agent)을 2026-12-22에 Chrome으로 확인했다. 5.6은 없다. 지표가 과거의 Net Improvement에서 Agent Arena Index로 바뀌어 3.3절과 비교하지 않는다. 비용은 실제 세션의 P50이며 과제를 통제한 effort sweep이 아니다. 신뢰구간을 읽지 못해 25점 미만을 동급으로 계산했다. 결과는 이 절의 마지막 표에 있다.
+
+**계산하지 않은 비교 단위.** CodeRabbit은 effort별 비용을 공개하지 않는다. 당시 Vals의 effort sweep은 확인하지 못했다(12월 25일 값은 3.10절). Bug Hunt Bench와 ToneBench의 5.6 결과는 이 계산 뒤에 확인해 3.9절에 두었다. Bug Hunt 12월 21일 자료에서 Claude Code 2.1.321로 실행한 Fable 5.2의 실제 수정 수와 비용은 `low` 41개·$24.32, `medium` 41.5개·$26.55, `high` 43개·$46.67(각 2회), `xhigh` 49개·$61.01, `max` 58개·$139.65(각 3회)다.
+
+아래는 `frontier.py` 출력이며 지배당한 설정도 보존한다.
+
+#### AA Intelligence Index v5.1 / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 44.71
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 45.92 | $0.5562 | — | — |  |
+| Sonnet 5.6 `medium` | 49.07 | $0.741 | 17.01 | — | Daily |
+| Sonnet 5.6 `high` | 54.25 | $1.425 | 7.583 | 0.45 | 승격 단계 |
+| Opus 5.6 `low` | 58.71 | $1.443 | 239.9 | 31.63 | 승격 단계 |
+| Opus 5.6 `medium` | 58.91 | $1.622 | 1.145 | 0.00 |  |
+| Opus 5.6 `high` | 61.2 | $2.198 | 3.975 | 3.47 | Hard |
+| Opus 5.6 `xhigh` | 61.99 | $3.477 | 0.6128 | 0.15 |  |
+| Opus 5.6 `max` | 64.82 | $11.56 | 0.3511 | 0.57 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `xhigh` (57.4, $2.829) ← Opus 5.6 `high`
+- Opus 5.5 `medium` (44.71, $2.912) ← Opus 5.6 `high`
+- Fable 5.2 `low` (50.64, $3.74) ← Opus 5.6 `xhigh`
+- Fable 5.2 `medium` (53.54, $4.612) ← Opus 5.6 `xhigh`
+- Sonnet 5.6 `max` (59.14, $7.886) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (58.05, $11) ← Opus 5.6 `xhigh`
+- Fable 5.2 `xhigh` (58.98, $18.26) ← Opus 5.6 `max`
+- Fable 5.2 `max` (61.62, $32.63) ← Opus 5.6 `max`
+
+#### AA Intelligence Index v5.1 / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 58.71 | $1.443 | — | — |  |
+| Opus 5.6 `medium` | 58.91 | $1.622 | 1.145 | — |  |
+| Opus 5.6 `high` | 61.2 | $2.198 | 3.975 | 3.47 | Daily = Hard |
+| Opus 5.6 `xhigh` | 61.99 | $3.477 | 0.6128 | 0.15 |  |
+| Opus 5.6 `max` | 64.82 | $11.56 | 0.3511 | 0.57 | 최후 승격 |
+
+#### AA Intelligence Index v5.1 / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 45.92 | $0.5562 | — | — |  |
+| Sonnet 5.6 `medium` | 49.07 | $0.741 | 17.01 | — | Daily |
+| Sonnet 5.6 `high` | 54.25 | $1.425 | 7.583 | 0.45 | 승격 단계 |
+| Sonnet 5.6 `xhigh` | 57.4 | $2.829 | 2.242 | 0.30 | Hard |
+| Sonnet 5.6 `max` | 59.14 | $7.886 | 0.3445 | 0.15 |  |
+
+#### AA FrontierCode 2.0 (Stirrup) / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 33.08
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 44.59 | $0.4676 | — | — |  |
+| Sonnet 5.6 `medium` | 48.25 | $0.6095 | 25.79 | — | Daily |
+| Sonnet 5.6 `high` | 52.39 | $1.229 | 6.686 | 0.26 | Hard |
+| Opus 5.6 `low` | 54.35 | $1.272 | 45.88 | 6.86 |  |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (52.93, $1.386) ← Opus 5.6 `low`
+- Opus 5.5 `medium` (33.08, $1.709) ← Opus 5.6 `low`
+- Opus 5.6 `high` (53.22, $1.837) ← Opus 5.6 `low`
+- Fable 5.2 `low` (38.44, $2.117) ← Opus 5.6 `low`
+- Sonnet 5.6 `xhigh` (51.13, $2.196) ← Opus 5.6 `low`
+- Fable 5.2 `medium` (41.3, $2.686) ← Opus 5.6 `low`
+- Opus 5.6 `xhigh` (53.24, $3.273) ← Opus 5.6 `low`
+- Sonnet 5.6 `max` (48.85, $5.224) ← Opus 5.6 `low`
+- Fable 5.2 `high` (49.13, $9.635) ← Opus 5.6 `low`
+- Opus 5.6 `max` (50.87, $13.65) ← Opus 5.6 `low`
+- Fable 5.2 `xhigh` (47.58, $21.41) ← Opus 5.6 `low`
+- Fable 5.2 `max` (48.76, $43.37) ← Opus 5.6 `low`
+
+#### AA FrontierCode 2.0 (Stirrup) / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- frontier 구간이 2개 미만이라 급락을 판정하지 못한다
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 54.35 | $1.272 | — | — | Daily = Hard |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (52.93, $1.386) ← Opus 5.6 `low`
+- Opus 5.6 `high` (53.22, $1.837) ← Opus 5.6 `low`
+- Opus 5.6 `xhigh` (53.24, $3.273) ← Opus 5.6 `low`
+- Opus 5.6 `max` (50.87, $13.65) ← Opus 5.6 `low`
+
+#### AA FrontierCode 2.0 (Stirrup) / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 44.59 | $0.4676 | — | — |  |
+| Sonnet 5.6 `medium` | 48.25 | $0.6095 | 25.79 | — | Daily |
+| Sonnet 5.6 `high` | 52.39 | $1.229 | 6.686 | 0.26 | Hard |
+
+지배당한 설정:
+
+- Sonnet 5.6 `xhigh` (51.13, $2.196) ← Sonnet 5.6 `high`
+- Sonnet 5.6 `max` (48.85, $5.224) ← Sonnet 5.6 `high`
+
+#### AA Terminal-Bench 4.1 / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `high` 56.06
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 45.96 | $0.7328 | — | — |  |
+| Sonnet 5.6 `medium` | 52.02 | $1.002 | 22.5 | — |  |
+| Opus 5.6 `low` | 64.65 | $1.46 | 27.59 | 1.23 | Daily |
+| Opus 5.6 `medium` | 66.16 | $1.55 | 16.9 | 0.61 |  |
+| Opus 5.6 `high` | 67.68 | $2.066 | 2.934 | 0.17 | Hard |
+| Opus 5.6 `xhigh` | 68.69 | $3.323 | 0.8038 | 0.27 |  |
+| Opus 5.6 `max` | 73.23 | $10.31 | 0.6505 | 0.81 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `high` (57.07, $1.632) ← Opus 5.6 `medium`
+- Sonnet 5.6 `xhigh` (61.62, $2.805) ← Opus 5.6 `high`
+- Fable 5.2 `low` (54.55, $4.34) ← Opus 5.6 `xhigh`
+- Fable 5.2 `medium` (54.55, $5.251) ← Opus 5.6 `xhigh`
+- Opus 5.5 `high` (56.06, $5.835) ← Opus 5.6 `xhigh`
+- Sonnet 5.6 `max` (62.63, $7.219) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (60.1, $13.47) ← Opus 5.6 `max`
+- Fable 5.2 `xhigh` (61.62, $20.81) ← Opus 5.6 `max`
+- Fable 5.2 `max` (61.62, $31.59) ← Opus 5.6 `max`
+
+#### AA Terminal-Bench 4.1 / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 64.65 | $1.46 | — | — |  |
+| Opus 5.6 `medium` | 66.16 | $1.55 | 16.9 | — | Daily |
+| Opus 5.6 `high` | 67.68 | $2.066 | 2.934 | 0.17 |  |
+| Opus 5.6 `xhigh` | 68.69 | $3.323 | 0.8038 | 0.27 | Hard |
+| Opus 5.6 `max` | 73.23 | $10.31 | 0.6505 | 0.81 | 최후 승격 |
+
+#### AA Terminal-Bench 4.1 / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 45.96 | $0.7328 | — | — |  |
+| Sonnet 5.6 `medium` | 52.02 | $1.002 | 22.5 | — | Daily |
+| Sonnet 5.6 `high` | 57.07 | $1.632 | 8.024 | 0.36 | 승격 단계 |
+| Sonnet 5.6 `xhigh` | 61.62 | $2.805 | 3.873 | 0.48 | Hard |
+| Sonnet 5.6 `max` | 62.63 | $7.219 | 0.2288 | 0.06 |  |
+
+#### AA-Briefcase v1.1 / family
+
+- 품질 하한: 현재 Daily Sonnet 5.5 `high` 1,628
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 1,428 | $0.9466 | — | — |  |
+| Sonnet 5.6 `medium` | 1,496 | $1.16 | 322 | — |  |
+| Sonnet 5.6 `high` | 1,605 | $2.43 | 85.57 | 0.27 |  |
+| Opus 5.6 `low` | 1,616 | $3.06 | 16.69 | 0.20 |  |
+| Sonnet 5.5 `high` | 1,628 | $3.271 | 59.47 | 3.56 |  |
+| Opus 5.6 `medium` | 1,647 | $3.409 | 134.8 | 2.27 | Daily |
+| Opus 5.6 `high` | 1,678 | $4.483 | 29.48 | 0.22 | 승격 단계 |
+| Opus 5.6 `xhigh` | 1,702 | $6.49 | 11.62 | 0.39 | 승격 단계 |
+| Sonnet 5.6 `max` | 1,732 | $16.56 | 3.039 | 0.26 | Hard |
+| Opus 5.6 `max` | 1,758 | $22.29 | 4.52 | 1.49 | 최후 승격 |
+| Fable 5.2 `max` | 1,778 | $59.35 | 0.5259 | 0.12 |  |
+
+지배당한 설정:
+
+- Sonnet 5.6 `xhigh` (1,666, $5.2) ← Opus 5.6 `high`
+- Fable 5.2 `low` (1,559, $5.617) ← Opus 5.6 `high`
+- Fable 5.2 `medium` (1,617, $6.835) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (1,672, $15.49) ← Opus 5.6 `xhigh`
+- Fable 5.2 `xhigh` (1,731, $28.56) ← Opus 5.6 `max`
+
+#### AA-Briefcase v1.1 / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 1,616 | $3.06 | — | — |  |
+| Opus 5.6 `medium` | 1,647 | $3.409 | 89.28 | — | Daily |
+| Opus 5.6 `high` | 1,678 | $4.483 | 29.48 | 0.33 | 승격 단계 |
+| Opus 5.6 `xhigh` | 1,702 | $6.49 | 11.62 | 0.39 | Hard |
+| Opus 5.6 `max` | 1,758 | $22.29 | 3.577 | 0.31 | 최후 승격 |
+
+#### AA-Briefcase v1.1 / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 1,428 | $0.9466 | — | — |  |
+| Sonnet 5.6 `medium` | 1,496 | $1.16 | 322 | — | Daily |
+| Sonnet 5.6 `high` | 1,605 | $2.43 | 85.57 | 0.27 | 승격 단계 |
+| Sonnet 5.6 `xhigh` | 1,666 | $5.2 | 21.91 | 0.26 | Hard |
+| Sonnet 5.6 `max` | 1,732 | $16.56 | 5.854 | 0.27 | 최후 승격 |
+
+#### AA GDP.pdf v1.1 / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 39.8
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 39.6 | $0.119 | — | — |  |
+| Sonnet 5.6 `medium` | 40.2 | $0.1347 | 38.24 | — | Daily |
+| Opus 5.6 `low` | 42 | $0.2366 | 17.66 | 0.46 |  |
+| Opus 5.6 `high` | 42.2 | $0.3359 | 2.015 | 0.11 | Hard |
+| Fable 5.2 `xhigh` | 42.8 | $1.456 | 0.5357 | 0.27 |  |
+| Fable 5.2 `max` | 43.6 | $4.286 | 0.2827 | 0.53 |  |
+
+지배당한 설정:
+
+- Sonnet 5.6 `high` (38.8, $0.1863) ← Sonnet 5.6 `medium`
+- Opus 5.6 `medium` (41, $0.2655) ← Opus 5.6 `low`
+- Opus 5.5 `medium` (39.8, $0.2694) ← Opus 5.6 `low`
+- Sonnet 5.6 `xhigh` (40.2, $0.2876) ← Opus 5.6 `low`
+- Opus 5.6 `xhigh` (41.8, $0.4432) ← Opus 5.6 `high`
+- Fable 5.2 `low` (39.8, $0.4651) ← Opus 5.6 `high`
+- Fable 5.2 `medium` (40.4, $0.511) ← Opus 5.6 `high`
+- Sonnet 5.6 `max` (39.2, $0.6063) ← Opus 5.6 `high`
+- Fable 5.2 `high` (41.6, $0.872) ← Opus 5.6 `high`
+- Opus 5.6 `max` (42, $1.434) ← Opus 5.6 `high`
+
+#### AA GDP.pdf v1.1 / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- frontier 구간이 2개 미만이라 급락을 판정하지 못한다
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 42 | $0.2366 | — | — |  |
+| Opus 5.6 `high` | 42.2 | $0.3359 | 2.015 | — | Daily = Hard |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (41, $0.2655) ← Opus 5.6 `low`
+- Opus 5.6 `xhigh` (41.8, $0.4432) ← Opus 5.6 `high`
+- Opus 5.6 `max` (42, $1.434) ← Opus 5.6 `high`
+
+#### AA GDP.pdf v1.1 / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- frontier 구간이 2개 미만이라 급락을 판정하지 못한다
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 39.6 | $0.119 | — | — |  |
+| Sonnet 5.6 `medium` | 40.2 | $0.1347 | 38.24 | — | Daily = Hard |
+
+지배당한 설정:
+
+- Sonnet 5.6 `high` (38.8, $0.1863) ← Sonnet 5.6 `medium`
+- Sonnet 5.6 `xhigh` (40.2, $0.2876) ← Sonnet 5.6 `medium`
+- Sonnet 5.6 `max` (39.2, $0.6063) ← Sonnet 5.6 `medium`
+
+#### AA-Omniscience v1.1 Accuracy / family
+
+- 품질 하한: 현재 Daily Fable 5.2 `low` 76.3
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 69.1 | $0.00242 | — | — |  |
+| Sonnet 5.6 `medium` | 69.7 | $0.00273 | 1,935 | — |  |
+| Sonnet 5.6 `high` | 70.57 | $0.00389 | 747.2 | 0.39 |  |
+| Opus 5.6 `low` | 74.17 | $0.00567 | 2,022 | 2.71 |  |
+| Opus 5.6 `high` | 74.93 | $0.0076 | 397.2 | 0.20 |  |
+| Opus 5.6 `xhigh` | 76.1 | $0.01 | 486.1 | 1.22 |  |
+| Fable 5.2 `low` | 76.3 | $0.01375 | 53.33 | 0.11 |  |
+| Fable 5.2 `medium` | 76.97 | $0.01534 | 419.3 | 7.86 | Daily = Hard |
+| Fable 5.2 `high` | 77.23 | $0.01955 | 63.33 | 0.15 |  |
+| Fable 5.2 `xhigh` | 78.03 | $0.03259 | 61.35 | 0.97 |  |
+| Fable 5.2 `max` | 79.13 | $0.219 | 5.902 | 0.10 | 최후 승격 |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (74.17, $0.00607) ← Opus 5.6 `low`
+- Sonnet 5.6 `xhigh` (71.13, $0.00638) ← Opus 5.6 `low`
+- Sonnet 5.6 `max` (71.6, $0.01625) ← Fable 5.2 `medium`
+- Opus 5.6 `max` (76.2, $0.04981) ← Fable 5.2 `xhigh`
+
+#### AA-Omniscience v1.1 Accuracy / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 74.17 | $0.00567 | — | — |  |
+| Opus 5.6 `high` | 74.93 | $0.0076 | 397.2 | — |  |
+| Opus 5.6 `xhigh` | 76.1 | $0.01 | 486.1 | 1.22 | Daily = Hard |
+| Opus 5.6 `max` | 76.2 | $0.04981 | 2.512 | 0.01 |  |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (74.17, $0.00607) ← Opus 5.6 `low`
+
+#### AA-Omniscience v1.1 Accuracy / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 69.1 | $0.00242 | — | — |  |
+| Sonnet 5.6 `medium` | 69.7 | $0.00273 | 1,935 | — | Daily = Hard |
+| Sonnet 5.6 `high` | 70.57 | $0.00389 | 747.2 | 0.39 |  |
+| Sonnet 5.6 `xhigh` | 71.13 | $0.00638 | 227.6 | 0.30 |  |
+| Sonnet 5.6 `max` | 71.6 | $0.01625 | 47.28 | 0.21 |  |
+
+#### AutomationBench-AA v1.5 / family
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 73.59 | $0.3639 | — | — |  |
+| Sonnet 5.6 `medium` | 74.1 | $0.3895 | 20.09 | — |  |
+| Sonnet 5.6 `high` | 79 | $0.4822 | 52.83 | 2.63 | Daily |
+| Sonnet 5.6 `xhigh` | 80.03 | $0.6064 | 8.325 | 0.16 |  |
+| Sonnet 5.6 `max` | 83.43 | $0.8527 | 13.78 | 1.66 | 승격 단계 |
+| Opus 5.6 `high` | 83.66 | $1.01 | 1.484 | 0.11 |  |
+| Opus 5.6 `xhigh` | 85.73 | $1.168 | 13.15 | 8.86 | Hard |
+| Opus 5.6 `max` | 91.76 | $2.039 | 6.918 | 0.53 | 최후 승격 |
+
+지배당한 설정:
+
+- Opus 5.6 `low` (79.41, $0.9372) ← Sonnet 5.6 `max`
+- Opus 5.6 `medium` (82.1, $0.9377) ← Sonnet 5.6 `max`
+- Fable 5.2 `low` (64.31, $1.855) ← Opus 5.6 `xhigh`
+- Fable 5.2 `medium` (63.42, $1.951) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (68.56, $2.431) ← Opus 5.6 `max`
+- Fable 5.2 `xhigh` (71.13, $3.002) ← Opus 5.6 `max`
+- Fable 5.2 `max` (81.31, $5.299) ← Opus 5.6 `max`
+
+#### AutomationBench-AA v1.5 / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 79.41 | $0.9372 | — | — |  |
+| Opus 5.6 `medium` | 82.1 | $0.9377 | 5,177 | — | Daily |
+| Opus 5.6 `high` | 83.66 | $1.01 | 21.63 | 0.00 |  |
+| Opus 5.6 `xhigh` | 85.73 | $1.168 | 13.15 | 0.61 | Hard |
+| Opus 5.6 `max` | 91.76 | $2.039 | 6.918 | 0.53 | 최후 승격 |
+
+#### AutomationBench-AA v1.5 / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 73.59 | $0.3639 | — | — |  |
+| Sonnet 5.6 `medium` | 74.1 | $0.3895 | 20.09 | — |  |
+| Sonnet 5.6 `high` | 79 | $0.4822 | 52.83 | 2.63 | Daily = Hard |
+| Sonnet 5.6 `xhigh` | 80.03 | $0.6064 | 8.325 | 0.16 |  |
+| Sonnet 5.6 `max` | 83.43 | $0.8527 | 13.78 | 1.66 | 최후 승격 |
+
+#### AA HLE-Diamond / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 51.4
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 51 | $0.0156 | — | — |  |
+| Sonnet 5.6 `medium` | 53.8 | $0.02271 | 393.8 | — | Daily |
+| Sonnet 5.6 `high` | 60.5 | $0.05483 | 208.6 | 0.53 | 승격 단계 |
+| Opus 5.6 `low` | 68.6 | $0.05901 | 1,938 | 9.29 | 승격 단계 |
+| Opus 5.6 `medium` | 70.9 | $0.09761 | 59.59 | 0.03 | 승격 단계 |
+| Opus 5.6 `high` | 73.4 | $0.1341 | 68.44 | 1.15 | 승격 단계 |
+| Opus 5.6 `xhigh` | 74.8 | $0.1847 | 27.71 | 0.40 |  |
+| Opus 5.6 `max` | 75.9 | $0.3941 | 5.253 | 0.19 | Hard |
+| Fable 5.2 `max` | 80.2 | $1.734 | 3.209 | 0.61 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `xhigh` (63.9, $0.1094) ← Opus 5.6 `medium`
+- Fable 5.2 `low` (60.8, $0.1283) ← Opus 5.6 `medium`
+- Opus 5.5 `medium` (51.4, $0.1299) ← Opus 5.6 `medium`
+- Fable 5.2 `medium` (66.3, $0.1831) ← Opus 5.6 `high`
+- Sonnet 5.6 `max` (65.7, $0.1835) ← Opus 5.6 `high`
+- Fable 5.2 `high` (73.8, $0.4645) ← Opus 5.6 `max`
+- Fable 5.2 `xhigh` (75.8, $0.8756) ← Opus 5.6 `max`
+
+#### AA HLE-Diamond / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 68.6 | $0.05901 | — | — |  |
+| Opus 5.6 `medium` | 70.9 | $0.09761 | 59.59 | — |  |
+| Opus 5.6 `high` | 73.4 | $0.1341 | 68.44 | 1.15 | Daily = Hard |
+| Opus 5.6 `xhigh` | 74.8 | $0.1847 | 27.71 | 0.40 |  |
+| Opus 5.6 `max` | 75.9 | $0.3941 | 5.253 | 0.19 | 최후 승격 |
+
+#### AA HLE-Diamond / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 51 | $0.0156 | — | — |  |
+| Sonnet 5.6 `medium` | 53.8 | $0.02271 | 393.8 | — | Daily |
+| Sonnet 5.6 `high` | 60.5 | $0.05483 | 208.6 | 0.53 | 승격 단계 |
+| Sonnet 5.6 `xhigh` | 63.9 | $0.1094 | 62.32 | 0.30 | Hard |
+| Sonnet 5.6 `max` | 65.7 | $0.1835 | 24.27 | 0.39 |  |
+
+#### AA FrontierPhysics / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 15.54
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 13.86 | $1.244 | — | — |  |
+| Sonnet 5.6 `medium` | 17.23 | $1.764 | 6.474 | — |  |
+| Opus 5.6 `low` | 23.32 | $2.885 | 5.438 | 0.84 | Daily |
+| Opus 5.6 `medium` | 25 | $3.357 | 3.548 | 0.65 |  |
+| Opus 5.6 `xhigh` | 25.29 | $7.307 | 0.07365 | 0.02 |  |
+| Fable 5.2 `medium` | 28.06 | $8.67 | 2.029 | 27.55 | Hard |
+| Opus 5.6 `max` | 34.38 | $20.14 | 0.551 | 0.27 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `high` (20.73, $3.583) ← Opus 5.6 `medium`
+- Opus 5.5 `medium` (15.54, $4.366) ← Opus 5.6 `medium`
+- Opus 5.6 `high` (24.36, $4.471) ← Opus 5.6 `medium`
+- Sonnet 5.6 `xhigh` (24.65, $6.938) ← Opus 5.6 `medium`
+- Fable 5.2 `low` (22.84, $6.987) ← Opus 5.6 `medium`
+- Sonnet 5.6 `max` (26.02, $17.43) ← Fable 5.2 `medium`
+- Fable 5.2 `high` (26.31, $20.31) ← Opus 5.6 `max`
+- Fable 5.2 `xhigh` (32, $36.62) ← Opus 5.6 `max`
+- Fable 5.2 `max` (32.91, $65.95) ← Opus 5.6 `max`
+
+#### AA FrontierPhysics / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 23.32 | $2.885 | — | — |  |
+| Opus 5.6 `medium` | 25 | $3.357 | 3.548 | — | Daily = Hard |
+| Opus 5.6 `xhigh` | 25.29 | $7.307 | 0.07365 | 0.02 |  |
+| Opus 5.6 `max` | 34.38 | $20.14 | 0.7079 | 9.61 | 최후 승격 |
+
+지배당한 설정:
+
+- Opus 5.6 `high` (24.36, $4.471) ← Opus 5.6 `medium`
+
+#### AA FrontierPhysics / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 13.86 | $1.244 | — | — |  |
+| Sonnet 5.6 `medium` | 17.23 | $1.764 | 6.474 | — | Daily |
+| Sonnet 5.6 `high` | 20.73 | $3.583 | 1.925 | 0.30 | 승격 단계 |
+| Sonnet 5.6 `xhigh` | 24.65 | $6.938 | 1.167 | 0.61 | Hard |
+| Sonnet 5.6 `max` | 26.02 | $17.43 | 0.1309 | 0.11 |  |
+
+#### AA Terminal-Bench-Science 0.1 / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 43.33
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 38.1 | $0.8021 | — | — |  |
+| Sonnet 5.6 `medium` | 43.33 | $1.133 | 15.81 | — |  |
+| Opus 5.6 `low` | 65.71 | $1.956 | 27.2 | 1.72 | Daily |
+| Opus 5.6 `high` | 71.9 | $3.434 | 4.19 | 0.15 | Hard |
+| Opus 5.6 `xhigh` | 72.86 | $5.66 | 0.4277 | 0.10 |  |
+| Opus 5.6 `max` | 77.62 | $19.34 | 0.3481 | 0.81 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `high` (55.24, $2.098) ← Opus 5.6 `low`
+- Opus 5.6 `medium` (62.38, $2.278) ← Opus 5.6 `low`
+- Sonnet 5.6 `xhigh` (65.24, $4.59) ← Opus 5.6 `high`
+- Opus 5.5 `medium` (43.33, $6.93) ← Opus 5.6 `xhigh`
+- Fable 5.2 `low` (53.81, $8.776) ← Opus 5.6 `xhigh`
+- Fable 5.2 `medium` (60.48, $10.98) ← Opus 5.6 `xhigh`
+- Sonnet 5.6 `max` (70.48, $13.73) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (70, $24.28) ← Opus 5.6 `max`
+- Fable 5.2 `xhigh` (67.62, $31.37) ← Opus 5.6 `max`
+- Fable 5.2 `max` (73.33, $45.21) ← Opus 5.6 `max`
+
+#### AA Terminal-Bench-Science 0.1 / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 65.71 | $1.956 | — | — |  |
+| Opus 5.6 `high` | 71.9 | $3.434 | 4.19 | — | Daily = Hard |
+| Opus 5.6 `xhigh` | 72.86 | $5.66 | 0.4277 | 0.10 |  |
+| Opus 5.6 `max` | 77.62 | $19.34 | 0.3481 | 0.81 | 최후 승격 |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (62.38, $2.278) ← Opus 5.6 `low`
+
+#### AA Terminal-Bench-Science 0.1 / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 38.1 | $0.8021 | — | — |  |
+| Sonnet 5.6 `medium` | 43.33 | $1.133 | 15.81 | — |  |
+| Sonnet 5.6 `high` | 55.24 | $2.098 | 12.34 | 0.78 | Daily |
+| Sonnet 5.6 `xhigh` | 65.24 | $4.59 | 4.012 | 0.33 | Hard |
+| Sonnet 5.6 `max` | 70.48 | $13.73 | 0.5728 | 0.14 | 최후 승격 |
+
+#### CursorBench 4.1 / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 50
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Haiku 5.5 `low` | 27.8 | $0.08 | — | — |  |
+| Haiku 5.5 `medium` | 34.2 | $0.17 | 71.11 | — |  |
+| Haiku 5.5 `high` | 37.5 | $0.31 | 23.57 | 0.33 |  |
+| Haiku 5.5 `xhigh` | 45.2 | $0.56 | 30.8 | 1.31 |  |
+| Sonnet 5.6 `low` | 48.5 | $0.72 | 20.62 | 0.67 |  |
+| Sonnet 5.6 `medium` | 51.1 | $0.92 | 13 | 0.63 | Daily |
+| Sonnet 5.6 `high` | 53.7 | $1.57 | 4 | 0.31 | 승격 단계 |
+| Opus 5.6 `low` | 58.9 | $2.27 | 7.429 | 1.86 | 승격 단계 |
+| Opus 5.6 `high` | 61 | $3.25 | 2.143 | 0.29 | Hard |
+| Opus 5.6 `max` | 63.9 | $15.62 | 0.2344 | 0.11 | 최후 승격 |
+
+지배당한 설정:
+
+- Haiku 5.5 `max` (48.4, $1.14) ← Sonnet 5.6 `medium`
+- Opus 5.6 `medium` (58.6, $2.56) ← Opus 5.6 `low`
+- Sonnet 5.6 `xhigh` (57, $2.57) ← Opus 5.6 `low`
+- Opus 5.5 `medium` (50, $2.85) ← Opus 5.6 `low`
+- Fable 5.2 `low` (53.4, $4.26) ← Opus 5.6 `high`
+- Opus 5.6 `xhigh` (60.9, $4.62) ← Opus 5.6 `high`
+- Fable 5.2 `medium` (54.2, $5.01) ← Opus 5.6 `high`
+- Sonnet 5.6 `max` (58.9, $6.24) ← Opus 5.6 `high`
+- Fable 5.2 `high` (56.5, $10.51) ← Opus 5.6 `high`
+- Fable 5.2 `xhigh` (58.8, $17.84) ← Opus 5.6 `max`
+- Fable 5.2 `max` (61.3, $48.11) ← Opus 5.6 `max`
+
+#### CursorBench 4.1 / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 58.9 | $2.27 | — | — |  |
+| Opus 5.6 `high` | 61 | $3.25 | 2.143 | — | Daily = Hard |
+| Opus 5.6 `max` | 63.9 | $15.62 | 0.2344 | 0.11 | 최후 승격 |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (58.6, $2.56) ← Opus 5.6 `low`
+- Opus 5.6 `xhigh` (60.9, $4.62) ← Opus 5.6 `high`
+
+#### CursorBench 4.1 / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 48.5 | $0.72 | — | — |  |
+| Sonnet 5.6 `medium` | 51.1 | $0.92 | 13 | — | Daily |
+| Sonnet 5.6 `high` | 53.7 | $1.57 | 4 | 0.31 | 승격 단계 |
+| Sonnet 5.6 `xhigh` | 57 | $2.57 | 3.3 | 0.82 | Hard |
+| Sonnet 5.6 `max` | 58.9 | $6.24 | 0.5177 | 0.16 |  |
+
+#### FrontierCode 2.0 Main (Cognition) / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 31.43
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Haiku 5.5 `low` | 10.59 | $0.065 | — | — |  |
+| Haiku 5.5 `medium` | 14.05 | $0.097 | 108.1 | — |  |
+| Haiku 5.5 `high` | 19.27 | $0.139 | 124.3 | 1.15 |  |
+| Haiku 5.5 `xhigh` | 22.92 | $0.226 | 41.95 | 0.34 |  |
+| Haiku 5.5 `max` | 28.93 | $0.366 | 42.93 | 1.02 |  |
+| Sonnet 5.6 `low` | 42.12 | $0.477 | 118.8 | 2.77 | Daily |
+| Sonnet 5.6 `medium` | 46.6 | $0.59 | 39.65 | 0.33 | 승격 단계 |
+| Sonnet 5.6 `high` | 49.49 | $0.96 | 7.811 | 0.20 | 승격 단계 |
+| Opus 5.6 `low` | 56.21 | $1.277 | 21.2 | 2.71 | Hard |
+| Opus 5.6 `xhigh` | 57.6 | $3.116 | 0.7558 | 0.04 |  |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (55.99, $1.348) ← Opus 5.6 `low`
+- Sonnet 5.6 `xhigh` (52.06, $1.608) ← Opus 5.6 `low`
+- Opus 5.5 `medium` (31.43, $1.699) ← Opus 5.6 `low`
+- Opus 5.6 `high` (55.74, $1.822) ← Opus 5.6 `low`
+- Fable 5.2 `low` (35.26, $2.623) ← Opus 5.6 `low`
+- Fable 5.2 `medium` (38.78, $3.103) ← Opus 5.6 `low`
+- Sonnet 5.6 `max` (52.01, $3.791) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (46.24, $8.402) ← Opus 5.6 `xhigh`
+- Opus 5.6 `max` (56.04, $12.68) ← Opus 5.6 `xhigh`
+- Fable 5.2 `xhigh` (50.18, $17.73) ← Opus 5.6 `xhigh`
+- Fable 5.2 `max` (48.23, $55.87) ← Opus 5.6 `xhigh`
+
+#### FrontierCode 2.0 Main (Cognition) / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- frontier 구간이 2개 미만이라 급락을 판정하지 못한다
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 56.21 | $1.277 | — | — |  |
+| Opus 5.6 `xhigh` | 57.6 | $3.116 | 0.7558 | — | Daily = Hard |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (55.99, $1.348) ← Opus 5.6 `low`
+- Opus 5.6 `high` (55.74, $1.822) ← Opus 5.6 `low`
+- Opus 5.6 `max` (56.04, $12.68) ← Opus 5.6 `xhigh`
+
+#### FrontierCode 2.0 Main (Cognition) / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 42.12 | $0.477 | — | — |  |
+| Sonnet 5.6 `medium` | 46.6 | $0.59 | 39.65 | — | Daily |
+| Sonnet 5.6 `high` | 49.49 | $0.96 | 7.811 | 0.20 | 승격 단계 |
+| Sonnet 5.6 `xhigh` | 52.06 | $1.608 | 3.966 | 0.51 | Hard |
+
+지배당한 설정:
+
+- Sonnet 5.6 `max` (52.01, $3.791) ← Sonnet 5.6 `xhigh`
+
+#### AutomationBench 1.5.3 pass^5 (Zapier) / family
+
+- 품질 하한: 현재 Daily Sonnet 5.5 `xhigh` 17
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Haiku 5.5 `medium` | 2 | $0.02 | — | — |  |
+| Haiku 5.5 `high` | 3 | $0.03 | 100 | — |  |
+| Haiku 5.5 `xhigh` | 6 | $0.04 | 300 | 3.00 |  |
+| Sonnet 5.6 `low` | 43 | $0.34 | 123.3 | 0.41 | Daily |
+| Sonnet 5.6 `high` | 46 | $0.45 | 27.27 | 0.22 | 승격 단계 |
+| Sonnet 5.6 `max` | 50 | $0.81 | 11.11 | 0.41 | 승격 단계 |
+| Opus 5.6 `low` | 53 | $0.88 | 42.86 | 3.86 | 승격 단계 |
+| Opus 5.6 `medium` | 55 | $0.91 | 66.67 | 1.56 | 승격 단계 |
+| Opus 5.6 `high` | 59 | $0.97 | 66.67 | 1.00 | Hard |
+| Opus 5.6 `max` | 63 | $1.95 | 4.082 | 0.06 | 최후 승격 |
+
+지배당한 설정:
+
+- Haiku 5.5 `low` (0, $0.02) ← Haiku 5.5 `medium`
+- Haiku 5.5 `max` (6, $0.06) ← Haiku 5.5 `xhigh`
+- Sonnet 5.6 `medium` (42, $0.37) ← Sonnet 5.6 `low`
+- Sonnet 5.5 `xhigh` (17, $0.53) ← Sonnet 5.6 `high`
+- Sonnet 5.6 `xhigh` (46, $0.55) ← Sonnet 5.6 `high`
+- Opus 5.6 `xhigh` (56, $1.12) ← Opus 5.6 `high`
+- Fable 5.2 `low` (23, $1.76) ← Opus 5.6 `high`
+- Fable 5.2 `medium` (28, $1.83) ← Opus 5.6 `high`
+- Fable 5.2 `high` (32, $2.24) ← Opus 5.6 `max`
+- Fable 5.2 `xhigh` (38, $2.88) ← Opus 5.6 `max`
+- Fable 5.2 `max` (45, $5.27) ← Opus 5.6 `max`
+
+#### AutomationBench 1.5.3 pass^5 (Zapier) / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 53 | $0.88 | — | — |  |
+| Opus 5.6 `medium` | 55 | $0.91 | 66.67 | — |  |
+| Opus 5.6 `high` | 59 | $0.97 | 66.67 | 1.00 | Daily = Hard |
+| Opus 5.6 `max` | 63 | $1.95 | 4.082 | 0.06 | 최후 승격 |
+
+지배당한 설정:
+
+- Opus 5.6 `xhigh` (56, $1.12) ← Opus 5.6 `high`
+
+#### AutomationBench 1.5.3 pass^5 (Zapier) / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 43 | $0.34 | — | — |  |
+| Sonnet 5.6 `high` | 46 | $0.45 | 27.27 | — | Daily = Hard |
+| Sonnet 5.6 `max` | 50 | $0.81 | 11.11 | 0.41 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `medium` (42, $0.37) ← Sonnet 5.6 `low`
+- Sonnet 5.6 `xhigh` (46, $0.55) ← Sonnet 5.6 `high`
+
+#### MacroscopeBench Score / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 70.1
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 79.3 | $0.44 | — | — |  |
+| Sonnet 5.6 `medium` | 81.1 | $0.5 | 30 | — | Daily |
+| Sonnet 5.6 `high` | 83.6 | $0.75 | 10 | 0.33 | Hard |
+| Sonnet 5.6 `xhigh` | 83.7 | $1.17 | 0.2381 | 0.02 |  |
+
+지배당한 설정:
+
+- Opus 5.6 `low` (79.6, $0.81) ← Sonnet 5.6 `high`
+- Opus 5.6 `medium` (80.6, $0.88) ← Sonnet 5.6 `high`
+- Opus 5.5 `medium` (70.1, $0.97) ← Sonnet 5.6 `high`
+- Fable 5.2 `low` (71.1, $1) ← Sonnet 5.6 `high`
+- Fable 5.2 `medium` (72.7, $1.22) ← Sonnet 5.6 `xhigh`
+- Opus 5.6 `high` (82.3, $1.27) ← Sonnet 5.6 `xhigh`
+- Opus 5.6 `xhigh` (83.5, $2.09) ← Sonnet 5.6 `xhigh`
+- Fable 5.2 `high` (76, $3.01) ← Sonnet 5.6 `xhigh`
+- Fable 5.2 `xhigh` (78.5, $7.41) ← Sonnet 5.6 `xhigh`
+
+#### MacroscopeBench Score / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 79.6 | $0.81 | — | — |  |
+| Opus 5.6 `medium` | 80.6 | $0.88 | 14.29 | — | Daily |
+| Opus 5.6 `high` | 82.3 | $1.27 | 4.359 | 0.31 |  |
+| Opus 5.6 `xhigh` | 83.5 | $2.09 | 1.463 | 0.34 | Hard |
+
+#### MacroscopeBench Score / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 79.3 | $0.44 | — | — |  |
+| Sonnet 5.6 `medium` | 81.1 | $0.5 | 30 | — | Daily |
+| Sonnet 5.6 `high` | 83.6 | $0.75 | 10 | 0.33 | Hard |
+| Sonnet 5.6 `xhigh` | 83.7 | $1.17 | 0.2381 | 0.02 |  |
+
+#### ARC-AGI-2 Semi-Private / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 87.5
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Haiku 5.5 `low` | 2.778 | $0.00799 | — | — |  |
+| Haiku 5.5 `medium` | 9.444 | $0.01497 | 955.1 | — |  |
+| Haiku 5.5 `high` | 30.69 | $0.04668 | 670.1 | 0.70 |  |
+| Haiku 5.5 `xhigh` | 61.25 | $0.08499 | 797.6 | 1.19 |  |
+| Sonnet 5.6 `low` | 79.58 | $0.1225 | 489 | 0.61 |  |
+| Sonnet 5.6 `medium` | 84.58 | $0.1523 | 167.7 | 0.34 |  |
+| Sonnet 5.6 `high` | 92.08 | $0.1957 | 172.7 | 1.03 |  |
+| Opus 5.6 `low` | 95 | $0.2135 | 163.9 | 0.95 | Daily = Hard |
+| Opus 5.6 `max` | 95.42 | $0.7439 | 0.7857 | 0.00 |  |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (92.5, $0.2182) ← Opus 5.6 `low`
+- Opus 5.6 `high` (93.33, $0.233) ← Opus 5.6 `low`
+- Opus 5.6 `xhigh` (93.75, $0.2754) ← Opus 5.6 `low`
+- Sonnet 5.6 `xhigh` (89.17, $0.2987) ← Opus 5.6 `low`
+- Opus 5.5 `medium` (87.5, $0.3369) ← Opus 5.6 `low`
+- Fable 5.2 `low` (86.67, $0.5159) ← Opus 5.6 `low`
+- Fable 5.2 `medium` (89.58, $0.6268) ← Opus 5.6 `low`
+- Sonnet 5.6 `max` (91.25, $0.7517) ← Opus 5.6 `max`
+- Fable 5.2 `high` (90.42, $0.9076) ← Opus 5.6 `max`
+- Fable 5.2 `xhigh` (93.75, $0.9832) ← Opus 5.6 `max`
+- Fable 5.2 `max` (92.5, $2.814) ← Opus 5.6 `max`
+
+#### ARC-AGI-2 Semi-Private / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- frontier 구간이 2개 미만이라 급락을 판정하지 못한다
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 95 | $0.2135 | — | — |  |
+| Opus 5.6 `max` | 95.42 | $0.7439 | 0.7857 | — | Daily = Hard |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (92.5, $0.2182) ← Opus 5.6 `low`
+- Opus 5.6 `high` (93.33, $0.233) ← Opus 5.6 `low`
+- Opus 5.6 `xhigh` (93.75, $0.2754) ← Opus 5.6 `low`
+
+#### ARC-AGI-2 Semi-Private / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 79.58 | $0.1225 | — | — |  |
+| Sonnet 5.6 `medium` | 84.58 | $0.1523 | 167.7 | — |  |
+| Sonnet 5.6 `high` | 92.08 | $0.1957 | 172.7 | 1.03 | Daily = Hard |
+
+지배당한 설정:
+
+- Sonnet 5.6 `xhigh` (89.17, $0.2987) ← Sonnet 5.6 `high`
+- Sonnet 5.6 `max` (91.25, $0.7517) ← Sonnet 5.6 `high`
+
+#### AA Coding Agent Index v2.1 (Claude Code) / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `medium` 46.84
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 48.49 | $0.5138 | — | — |  |
+| Sonnet 5.6 `medium` | 50.23 | $0.6568 | 12.15 | — |  |
+| Sonnet 5.6 `high` | 53.61 | $0.9985 | 9.891 | 0.81 | Daily |
+| Opus 5.6 `low` | 57.47 | $1.561 | 6.877 | 0.70 | 승격 단계 |
+| Opus 5.6 `medium` | 57.61 | $1.639 | 1.799 | 0.26 |  |
+| Opus 5.6 `high` | 58.71 | $2.065 | 2.584 | 1.44 |  |
+| Opus 5.6 `xhigh` | 59.75 | $3.11 | 0.9865 | 0.38 | Hard |
+| Opus 5.6 `max` | 59.8 | $10.92 | 0.006578 | 0.01 |  |
+
+지배당한 설정:
+
+- Sonnet 5.6 `xhigh` (57.17, $1.678) ← Opus 5.6 `medium`
+- Opus 5.5 `medium` (46.84, $1.881) ← Opus 5.6 `medium`
+- Fable 5.2 `low` (47.96, $2.495) ← Opus 5.6 `high`
+- Fable 5.2 `medium` (53.04, $2.89) ← Opus 5.6 `high`
+- Sonnet 5.6 `max` (57.29, $3.927) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (58.24, $7.507) ← Opus 5.6 `xhigh`
+- Fable 5.2 `xhigh` (58.47, $15.47) ← Opus 5.6 `max`
+- Fable 5.2 `max` (55.74, $44.22) ← Opus 5.6 `max`
+
+#### AA Coding Agent Index v2.1 (Claude Code) / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 57.47 | $1.561 | — | — |  |
+| Opus 5.6 `medium` | 57.61 | $1.639 | 1.799 | — |  |
+| Opus 5.6 `high` | 58.71 | $2.065 | 2.584 | 1.44 | Daily = Hard |
+| Opus 5.6 `xhigh` | 59.75 | $3.11 | 0.9865 | 0.38 |  |
+| Opus 5.6 `max` | 59.8 | $10.92 | 0.006578 | 0.01 |  |
+
+#### AA Coding Agent Index v2.1 (Claude Code) / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 48.49 | $0.5138 | — | — |  |
+| Sonnet 5.6 `medium` | 50.23 | $0.6568 | 12.15 | — |  |
+| Sonnet 5.6 `high` | 53.61 | $0.9985 | 9.891 | 0.81 | Daily |
+| Sonnet 5.6 `xhigh` | 57.17 | $1.678 | 5.241 | 0.53 | Hard |
+| Sonnet 5.6 `max` | 57.29 | $3.927 | 0.05224 | 0.01 |  |
+
+#### OSWorld 2.1 offline partial (Anthropic, approx) / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `max` 87.2
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 83.1 | $1.11 | — | — |  |
+| Sonnet 5.6 `medium` | 84.3 | $1.25 | 8.571 | — |  |
+| Sonnet 5.6 `high` | 86 | $1.73 | 3.542 | 0.41 |  |
+| Opus 5.6 `low` | 87 | $1.98 | 4 | 1.13 |  |
+| Opus 5.6 `medium` | 87.4 | $2.03 | 8 | 2.00 | Daily = Hard |
+| Opus 5.6 `high` | 87.5 | $2.35 | 0.3125 | 0.04 |  |
+| Opus 5.6 `xhigh` | 88.7 | $3.15 | 1.5 | 4.80 |  |
+| Sonnet 5.6 `max` | 89.1 | $3.7 | 0.7273 | 0.48 |  |
+| Opus 5.6 `max` | 89.9 | $8.79 | 0.1572 | 0.22 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `xhigh` (87.1, $2.37) ← Opus 5.6 `high`
+- Fable 5.2 `low` (80.7, $2.88) ← Opus 5.6 `high`
+- Fable 5.2 `medium` (82.1, $3.48) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (87.2, $6.53) ← Sonnet 5.6 `max`
+- Opus 5.5 `max` (87.2, $8.59) ← Sonnet 5.6 `max`
+- Fable 5.2 `xhigh` (88.4, $9.59) ← Opus 5.6 `max`
+- Fable 5.2 `max` (89.6, $26.6) ← Opus 5.6 `max`
+
+#### OSWorld 2.1 offline partial (Anthropic, approx) / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 87 | $1.98 | — | — |  |
+| Opus 5.6 `medium` | 87.4 | $2.03 | 8 | — | Daily = Hard |
+| Opus 5.6 `high` | 87.5 | $2.35 | 0.3125 | 0.04 |  |
+| Opus 5.6 `xhigh` | 88.7 | $3.15 | 1.5 | 4.80 |  |
+| Opus 5.6 `max` | 89.9 | $8.79 | 0.2128 | 0.14 | 최후 승격 |
+
+#### OSWorld 2.1 offline partial (Anthropic, approx) / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 83.1 | $1.11 | — | — |  |
+| Sonnet 5.6 `medium` | 84.3 | $1.25 | 8.571 | — | Daily |
+| Sonnet 5.6 `high` | 86 | $1.73 | 3.542 | 0.41 |  |
+| Sonnet 5.6 `xhigh` | 87.1 | $2.37 | 1.719 | 0.49 | Hard |
+| Sonnet 5.6 `max` | 89.1 | $3.7 | 1.504 | 0.87 | 최후 승격 |
+
+#### OSWorld 2.1 offline strict (Anthropic, approx) / family
+
+- 품질 하한: 현재 Daily Opus 5.5 `max` 54.1
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 45.6 | $1.11 | — | — |  |
+| Sonnet 5.6 `medium` | 49.3 | $1.25 | 26.43 | — |  |
+| Sonnet 5.6 `high` | 53.2 | $1.73 | 8.125 | 0.31 |  |
+| Opus 5.6 `low` | 53.9 | $1.98 | 2.8 | 0.34 |  |
+| Opus 5.6 `medium` | 55.9 | $2.03 | 40 | 14.29 | Daily = Hard |
+| Opus 5.6 `xhigh` | 56.6 | $3.15 | 0.625 | 0.02 |  |
+| Opus 5.6 `max` | 57.6 | $8.79 | 0.1773 | 0.28 |  |
+
+지배당한 설정:
+
+- Opus 5.6 `high` (53.7, $2.35) ← Opus 5.6 `medium`
+- Sonnet 5.6 `xhigh` (52, $2.37) ← Opus 5.6 `medium`
+- Fable 5.2 `low` (47.1, $2.88) ← Opus 5.6 `medium`
+- Fable 5.2 `medium` (47.8, $3.48) ← Opus 5.6 `xhigh`
+- Sonnet 5.6 `max` (56.1, $3.7) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (52.9, $6.53) ← Opus 5.6 `xhigh`
+- Opus 5.5 `max` (54.1, $8.59) ← Opus 5.6 `xhigh`
+- Fable 5.2 `xhigh` (52.7, $9.59) ← Opus 5.6 `max`
+- Fable 5.2 `max` (56.3, $26.6) ← Opus 5.6 `max`
+
+#### OSWorld 2.1 offline strict (Anthropic, approx) / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 53.9 | $1.98 | — | — |  |
+| Opus 5.6 `medium` | 55.9 | $2.03 | 40 | — | Daily = Hard |
+| Opus 5.6 `xhigh` | 56.6 | $3.15 | 0.625 | 0.02 |  |
+| Opus 5.6 `max` | 57.6 | $8.79 | 0.1773 | 0.28 |  |
+
+지배당한 설정:
+
+- Opus 5.6 `high` (53.7, $2.35) ← Opus 5.6 `medium`
+
+#### OSWorld 2.1 offline strict (Anthropic, approx) / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 45.6 | $1.11 | — | — |  |
+| Sonnet 5.6 `medium` | 49.3 | $1.25 | 26.43 | — | Daily |
+| Sonnet 5.6 `high` | 53.2 | $1.73 | 8.125 | 0.31 | Hard |
+| Sonnet 5.6 `max` | 56.1 | $3.7 | 1.472 | 0.18 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `xhigh` (52, $2.37) ← Sonnet 5.6 `high`
+
+#### AA-Briefcase v1.1 with 5.5 generation / family
+
+- 품질 하한: 현재 Daily Sonnet 5.5 `high` 1,628
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.5 `low` | 1,268 | $0.8025 | — | — |  |
+| Sonnet 5.6 `low` | 1,428 | $0.9466 | 1,107 | — |  |
+| Sonnet 5.6 `medium` | 1,496 | $1.16 | 322 | 0.29 |  |
+| Sonnet 5.6 `high` | 1,605 | $2.43 | 85.57 | 0.27 |  |
+| Opus 5.6 `low` | 1,616 | $3.06 | 16.69 | 0.20 |  |
+| Sonnet 5.5 `high` | 1,628 | $3.271 | 59.47 | 3.56 |  |
+| Opus 5.6 `medium` | 1,647 | $3.409 | 134.8 | 2.27 | Daily |
+| Opus 5.6 `high` | 1,678 | $4.483 | 29.48 | 0.22 | 승격 단계 |
+| Opus 5.6 `xhigh` | 1,702 | $6.49 | 11.62 | 0.39 | 승격 단계 |
+| Sonnet 5.5 `xhigh` | 1,730 | $6.976 | 58.02 | 4.99 | 승격 단계 |
+| Opus 5.5 `xhigh` | 1,753 | $12.27 | 4.378 | 0.08 | Hard |
+| Sonnet 5.5 `max` | 1,804 | $20.47 | 6.248 | 1.43 | 최후 승격 |
+
+지배당한 설정:
+
+- Opus 5.5 `low` (1,276, $1.153) ← Sonnet 5.6 `low`
+- Sonnet 5.5 `medium` (1,433, $1.392) ← Sonnet 5.6 `medium`
+- Opus 5.5 `medium` (1,612, $4.398) ← Opus 5.6 `medium`
+- Sonnet 5.6 `xhigh` (1,666, $5.2) ← Opus 5.6 `high`
+- Fable 5.2 `low` (1,559, $5.617) ← Opus 5.6 `high`
+- Opus 5.5 `high` (1,675, $6.271) ← Opus 5.6 `high`
+- Fable 5.2 `medium` (1,617, $6.835) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (1,672, $15.49) ← Opus 5.5 `xhigh`
+- Sonnet 5.6 `max` (1,732, $16.56) ← Opus 5.5 `xhigh`
+- Opus 5.5 `max` (1,788, $21.05) ← Sonnet 5.5 `max`
+- Opus 5.6 `max` (1,758, $22.29) ← Sonnet 5.5 `max`
+- Fable 5.2 `xhigh` (1,731, $28.56) ← Sonnet 5.5 `max`
+- Fable 5.2 `max` (1,778, $59.35) ← Sonnet 5.5 `max`
+
+#### Agent Arena Index 2026-12-22 (P50) / Claude
+
+- 품질 하한: 현재 Daily Opus 5.5 `high` 1,288
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Haiku 5.5 `high` | 1,111 | $0.12 | — | — |  |
+| Sonnet 5.5 `high` | 1,230 | $0.95 | 143.4 | — |  |
+| Opus 5.5 `high` | 1,288 | $2.37 | 40.85 | 0.28 | Daily |
+| Sonnet 5.5 `max` | 1,293 | $4.4 | 2.463 | 0.06 |  |
+| Opus 5.5 `max` | 1,388 | $7.67 | 29.05 | 11.80 | Hard |
+| Fable 5.2 `max` | 1,448 | $11.02 | 17.91 | 0.62 | 최후 승격 |
+
+### 3.9 글쓰기·버그 수정 추가 계산 — 2026-12-22
+
+3.8절 계산 뒤 두 벤치마크에 5.6 결과가 올라와 추가했다.
+
+| 비교 단위 | harness·분모·반복 | 지표·비용 | 불확실성 |
+| --- | --- | --- | --- |
+| [ToneBench](https://benchmark.towardsai.com) 12월 22일 board | 영상 원고 10개×5회, judge 4명 | Writing Elo / 원고당 API 환산 비용 | 공개 95% 구간의 큰 쪽 반폭 사용. judge에 Opus 5.5 `xhigh` 포함. 채점 구성이 바뀌어 3.6절 Elo와 비교 불가 |
+| [Bug Hunt Bench](https://bughunt.productcompass.pm/data/benchmark.json) 12월 22일 자료 | Claude Code, 저장소 2개·버그 105개. Opus 5.6은 각 3회, Fable 5.2는 `low`~`high` 2회·`xhigh`·`max` 3회 | 수정 비율(%) / 전체 1회 실행의 API 정가 환산 비용 | Opus는 Claude Code 2.1.354, Fable은 2.1.321이라 모델 간 비교는 참고용. Sonnet 5.6 미등재 |
+
+- **글쓰기:** 5.6 세대가 5.5를 넘어 권장을 바꾼다. 품질 하한은 직전 Daily인 Opus 5.5 `high` 1,998이다.
+- **저장소 전체 버그 수정:** Opus 5.6 `xhigh`와 Fable 5.2 `max`가 58개로 같고 비용은 $34.95 대 $139.65다. 최후 비교 후보를 Fable에서 Opus로 바꾼다.
+- **`low`와 `medium`:** Bug Hunt 51.3개 대 51.0개, ToneBench 1,947 대 1,991로 두 평가 모두 동급이다. 코딩 기본값을 바꿀 차이는 아니다.
+
+#### ToneBench 2026-12-22 board / Claude
+
+- 품질 하한: 현재 Daily Opus 5.5 `high` 1,998
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Haiku 5.5 `low` | 1,358 | $0.002982 | — | — |  |
+| Haiku 5.5 `medium` | 1,400 | $0.003775 | 53,972 | — |  |
+| Haiku 5.5 `high` | 1,516 | $0.007134 | 34,236 | 0.63 |  |
+| Haiku 5.5 `xhigh` | 1,722 | $0.01998 | 16,049 | 0.47 |  |
+| Sonnet 5.5 `medium` | 1,756 | $0.0724 | 654.3 | 0.04 |  |
+| Sonnet 5.6 `low` | 2,166 | $0.08421 | 34,728 | 53.08 | Daily |
+| Opus 5.6 `high` | 2,241 | $0.2598 | 424.8 | 0.01 |  |
+| Opus 5.6 `xhigh` | 2,296 | $0.5392 | 197.3 | 0.46 | Hard |
+
+지배당한 설정:
+
+- Sonnet 5.5 `low` (1,712, $0.06749) ← Haiku 5.5 `xhigh`
+- Sonnet 5.6 `medium` (2,103, $0.08937) ← Sonnet 5.6 `low`
+- Sonnet 5.5 `high` (1,863, $0.1043) ← Sonnet 5.6 `low`
+- Haiku 5.5 `max` (1,802, $0.1226) ← Sonnet 5.6 `low`
+- Opus 5.5 `low` (1,772, $0.148) ← Sonnet 5.6 `low`
+- Opus 5.6 `low` (1,947, $0.1634) ← Sonnet 5.6 `low`
+- Opus 5.6 `medium` (1,991, $0.1645) ← Sonnet 5.6 `low`
+- Sonnet 5.6 `high` (2,165, $0.1739) ← Sonnet 5.6 `low`
+- Opus 5.5 `medium` (1,859, $0.2132) ← Sonnet 5.6 `low`
+- Opus 5.5 `high` (1,998, $0.3248) ← Opus 5.6 `high`
+- Sonnet 5.5 `xhigh` (1,990, $0.3583) ← Opus 5.6 `high`
+- Sonnet 5.6 `xhigh` (2,166, $0.4157) ← Opus 5.6 `high`
+- Fable 5.2 `low` (2,045, $0.459) ← Opus 5.6 `high`
+- Fable 5.2 `medium` (2,088, $0.5083) ← Opus 5.6 `high`
+- Opus 5.5 `xhigh` (2,070, $0.939) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (2,129, $1.22) ← Opus 5.6 `xhigh`
+- Sonnet 5.6 `max` (2,190, $1.334) ← Opus 5.6 `xhigh`
+- Fable 5.2 `xhigh` (2,148, $2.003) ← Opus 5.6 `xhigh`
+- Sonnet 5.5 `max` (2,046, $3.611) ← Opus 5.6 `xhigh`
+- Opus 5.5 `max` (2,118, $4.607) ← Opus 5.6 `xhigh`
+- Fable 5.2 `max` (2,162, $5.347) ← Opus 5.6 `xhigh`
+- Opus 5.6 `max` (2,215, $5.87) ← Opus 5.6 `xhigh`
+
+#### ToneBench 2026-12-22 board / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 1,947 | $0.1634 | — | — |  |
+| Opus 5.6 `medium` | 1,991 | $0.1645 | 40,625 | — | Daily |
+| Opus 5.6 `high` | 2,241 | $0.2598 | 2,617 | 0.06 | Hard |
+| Opus 5.6 `xhigh` | 2,296 | $0.5392 | 197.3 | 0.08 |  |
+
+지배당한 설정:
+
+- Opus 5.6 `max` (2,215, $5.87) ← Opus 5.6 `xhigh`
+
+#### ToneBench 2026-12-22 board / Sonnet 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- frontier 구간이 2개 미만이라 급락을 판정하지 못한다
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 2,166 | $0.08421 | — | — |  |
+| Sonnet 5.6 `max` | 2,190 | $1.334 | 19.44 | — | Daily = Hard |
+
+지배당한 설정:
+
+- Sonnet 5.6 `medium` (2,103, $0.08937) ← Sonnet 5.6 `low`
+- Sonnet 5.6 `high` (2,165, $0.1739) ← Sonnet 5.6 `low`
+- Sonnet 5.6 `xhigh` (2,166, $0.4157) ← Sonnet 5.6 `low`
+
+#### Bug Hunt Bench 2026-12-22 / Opus 5.6·Fable 5.2
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 48.86 | $17.95 | — | — |  |
+| Opus 5.6 `high` | 50.19 | $22.25 | 0.3093 | — |  |
+| Opus 5.6 `xhigh` | 55.24 | $34.95 | 0.3976 | 1.29 | Daily = Hard |
+| Opus 5.6 `max` | 61.24 | $216.1 | 0.03311 | 0.08 | 최후 승격 |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (48.57, $18.29) ← Opus 5.6 `low`
+- Fable 5.2 `low` (39.05, $24.32) ← Opus 5.6 `high`
+- Fable 5.2 `medium` (39.52, $26.55) ← Opus 5.6 `high`
+- Fable 5.2 `high` (40.95, $46.67) ← Opus 5.6 `xhigh`
+- Fable 5.2 `xhigh` (46.67, $61.01) ← Opus 5.6 `xhigh`
+- Fable 5.2 `max` (55.24, $139.7) ← Opus 5.6 `xhigh`
+
+#### Bug Hunt Bench 2026-12-22 / Opus 5.6 alone
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Opus 5.6 `low` | 48.86 | $17.95 | — | — |  |
+| Opus 5.6 `high` | 50.19 | $22.25 | 0.3093 | — |  |
+| Opus 5.6 `xhigh` | 55.24 | $34.95 | 0.3976 | 1.29 | Daily = Hard |
+| Opus 5.6 `max` | 61.24 | $216.1 | 0.03311 | 0.08 | 최후 승격 |
+
+지배당한 설정:
+
+- Opus 5.6 `medium` (48.57, $18.29) ← Opus 5.6 `low`
+
+### 3.10 새 버전 재확인 — 2026-12-25
+
+Opus·Sonnet 5.6 출시 D+4의 조기 재확인이다. AA가 12월 23일 v5.1.1에서 Terminal-Bench 4.1과 Terminal-Bench-Science의 실행 방식을 바꿔 두 비교 단위를 다시 계산했다. Bug Hunt Bench에는 Sonnet 5.6이 추가됐다. CursorBench 4.1, FrontierCode 2.0, MacroscopeBench, CodeRabbit, AutomationBench 1.5.3, ToneBench의 5.6 값은 3.8·3.9절과 같다.
+
+- **조건:** AA의 Fable·Opus·Sonnet은 모두 Default Fallback이다. AA Terminal-Bench 비용은 과제당 3회 합계다. Bug Hunt의 5.6 행은 3회 평균이고 judge는 GPT-6.2 Sol이다.
+- **AA 구성 평가 비용:** 3.8절의 작업당 비용도 과제당 반복 전체의 합이다. 1회 비용은 GDP.pdf가 5분의 1, FrontierCode-AA·Terminal-Bench·AutomationBench-AA가 3분의 1이다. 같은 평가 안의 순서는 그대로지만 Coding Agent Index처럼 시도 평균을 쓰는 비용과 비교하지 않는다.
+- **Vals 정정:** 이전 기록은 Vals Terminal-Bench 4.1의 Opus 67.17%·Sonnet 62.63%를 `max` 결과로 적었다. Vals는 `high`로 실행했고, `max`는 두 모델 모두 68.7%다([Vals effort 분석](https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation)).
+
+| Vals Index v2.3 | `low` | `high` | `xhigh` | `max` |
+| --- | ---: | ---: | ---: | ---: |
+| Opus 5.6 | 69.4 / $9.44 | 70.0 / $10.98 | — | 68.7 / $27.30 |
+| Sonnet 5.6 | 62.6 / $2.77 | 68.3 / $6.10 | 67.4 / $8.91 | 67.5 / $17.87 |
+
+`max`가 낮은 이유는 Code Migration의 5시간 제한이다. Opus는 이 평가에서 `high` 85.7%, `max` 68.2%다. Vals는 두 모델 모두 `high`를 권하며, `low`를 써야 하면 Opus를 고르라고 한다.
+
+**fallback을 실패로 처리한 값.** Opus 5.6 `high`는 Index 70.0에서 약 69.1, Terminal-Bench 4.1 67.2%에서 약 59.6%로 내려간다(Vals가 공개한 차단 26/198회와 하락폭으로 계산). Fable 5.2 `high`는 각각 70.35 → 68.54, 66.16% → 59.60%다. Sonnet 5.6은 Terminal-Bench 차단 12/198회만 공개됐다.
+
+#### AA Intelligence Index v5.1.1 · Claude 모델군
+
+- 품질 하한: 현재 Daily Opus 5.6 `medium` 58.91
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 45.92 | $0.5562 | — | — |  |
+| Sonnet 5.6 `medium` | 49.07 | $0.741 | 17 | — |  |
+| Sonnet 5.6 `high` | 54.25 | $1.425 | 7.583 | 0.45 |  |
+| Opus 5.6 `low` | 58.71 | $1.443 | 239.8 | 31.62 |  |
+| Opus 5.6 `medium` | 58.91 | $1.622 | 1.145 | 0.00 |  |
+| Opus 5.6 `high` | 61.2 | $2.198 | 3.975 | 3.47 | Daily = Hard |
+| Opus 5.6 `xhigh` | 62.06 | $3.477 | 0.6689 | 0.17 |  |
+| Opus 5.6 `max` | 65.23 | $11.54 | 0.3937 | 0.59 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `xhigh` (57.4, $2.842) ← Opus 5.6 `high`
+- Fable 5.2 `low` (50.64, $3.74) ← Opus 5.6 `xhigh`
+- Fable 5.2 `medium` (53.64, $4.575) ← Opus 5.6 `xhigh`
+- Sonnet 5.6 `max` (59.31, $7.962) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (58.05, $11) ← Opus 5.6 `xhigh`
+- Fable 5.2 `xhigh` (59.04, $18.22) ← Opus 5.6 `max`
+- Fable 5.2 `max` (61.89, $32.67) ← Opus 5.6 `max`
+
+#### AA Terminal-Bench 4.1 · Claude 모델군
+
+- 품질 하한: 현재 Daily Opus 5.6 `medium` 66.16
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 45.96 | $0.7328 | — | — |  |
+| Sonnet 5.6 `medium` | 52.02 | $1.002 | 22.5 | — |  |
+| Opus 5.6 `low` | 64.65 | $1.46 | 27.59 | 1.23 |  |
+| Opus 5.6 `medium` | 66.16 | $1.55 | 16.9 | 0.61 | Daily |
+| Opus 5.6 `high` | 67.68 | $2.066 | 2.934 | 0.17 |  |
+| Opus 5.6 `xhigh` | 68.69 | $3.323 | 0.8038 | 0.27 | Hard |
+| Opus 5.6 `max` | 73.74 | $10.33 | 0.7206 | 0.90 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `high` (57.07, $1.632) ← Opus 5.6 `medium`
+- Sonnet 5.6 `xhigh` (61.62, $2.805) ← Opus 5.6 `high`
+- Fable 5.2 `low` (54.55, $4.34) ← Opus 5.6 `xhigh`
+- Fable 5.2 `medium` (55.56, $4.885) ← Opus 5.6 `xhigh`
+- Sonnet 5.6 `max` (62.63, $7.219) ← Opus 5.6 `xhigh`
+- Fable 5.2 `high` (60.1, $13.47) ← Opus 5.6 `max`
+- Fable 5.2 `xhigh` (62.12, $20.81) ← Opus 5.6 `max`
+- Fable 5.2 `max` (62.12, $31.91) ← Opus 5.6 `max`
+
+#### Bug Hunt Bench 3회 · Opus·Sonnet 5.6
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sonnet 5.6 `low` | 38.3 | $5.32 | — | — |  |
+| Sonnet 5.6 `high` | 43.7 | $10.46 | 1.051 | — | Daily |
+| Sonnet 5.6 `xhigh` | 44 | $16.75 | 0.04769 | 0.05 |  |
+| Opus 5.6 `low` | 51.3 | $17.95 | 6.083 | 127.55 | 승격 단계 |
+| Opus 5.6 `high` | 52.7 | $22.25 | 0.3256 | 0.05 |  |
+| Opus 5.6 `xhigh` | 58 | $34.95 | 0.4173 | 1.28 | Hard |
+| Opus 5.6 `max` | 64.3 | $216.1 | 0.03477 | 0.08 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `medium` (37.3, $7.08) ← Sonnet 5.6 `low`
+- Opus 5.6 `medium` (51, $18.29) ← Opus 5.6 `low`
+- Sonnet 5.6 `max` (49, $37.41) ← Opus 5.6 `xhigh`
+
+### 3.11 벤치마크 목록 보강 — 2026-12-25
+
+[[AI/ai-benchmarks|AI Benchmarks]]에 있지만 3.10절에서 다루지 않은 평가의 최신 결과를 확인했다. 권장은 바뀌지 않았고, 장기 도구 세션 Daily에 5.6의 직접 근거가 생겼다.
+
+**장기 도구 세션.** Agent Arena는 웹 화면 대신 운영자가 공개한 [Arena 공식 dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)의 12월 23일 값을 썼다. 점수는 IPS 추정치에 100을 곱한 값이라 3.8절의 1,000점대 Index와 비교하지 않는다. 과제 배정이 통제되지 않은 관찰 자료다. [Vending-Bench 3](https://andonlabs.com/evals/vending-bench-3)(`max`, agent 2개 팀, 6회, ±SE)에서는 Opus 5.6이 $55.4k ±14.6k·run당 $356, Fable 5.2가 $13.0k다.
+
+#### Agent Arena IPS 2026-12-23 (P50) · Claude 모델군
+
+- 품질 하한: 이전 Daily Opus 5.5 `high` 18.74
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Haiku 5.5 `high` | 1.1 | $0.115 | — | — |  |
+| Sonnet 5.5 `high` | 13.11 | $0.945 | 14.47 | — |  |
+| Opus 5.5 `high` | 18.74 | $2.362 | 3.973 | 0.27 |  |
+| Opus 5.6 `high` | 26.5 | $2.657 | 26.31 | 6.62 | Daily = Hard |
+| Opus 5.5 `max` | 28.79 | $7.49 | 0.4738 | 0.02 |  |
+| Fable 5.2 `max` | 34.93 | $11.02 | 1.737 | 3.67 | 최후 승격 |
+
+지배당한 설정:
+
+- Sonnet 5.6 `max` (24.12, $2.856) ← Opus 5.6 `high`
+- Sonnet 5.5 `max` (19.04, $4.337) ← Opus 5.6 `high`
+
+**여러 agent 총괄.** [Kevin Kern의 장기 과제](https://kevinkern.dev/meta)(`high`, 구성마다 1회)에서 Fable 5.2가 GPT-6.2 Sol 5개를 총괄한 구성은 79.8점·$51.98로, Fable 단독 81.5점·$50.09나 GPT-6.2 Sol 단독 87.5점·$2.89보다 낫지 않았다. 5.6이 없고 개인 앱의 1회 실행이라 Hard 권장을 뒤집는 근거로는 쓰지 않았다.
+
+**5.6에서 후퇴한 업무와 오른 업무.** 같은 `max`끼리 비교한 값이다.
+
+| 평가 | Opus 5.6 / 5.5 | Sonnet 5.6 / 5.5 |
+| --- | ---: | ---: |
+| [Access to Justice](https://www.vals.ai/benchmarks/a2j) | 63.6 / **73.8** | 62.5 / **74.9** |
+| [Tax Agent Bench](https://www.vals.ai/benchmarks/tax_agent_bench) | 36.2 / **44.5** | 32.1 / **42.0** |
+| [PhysicianBench](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) | −11.0%p | −9.6%p |
+| [DAYJOB](https://surgehq.ai/benchmarks) 재무 | **51.2** / 42.5 | — |
+| DAYJOB 회계 | **32.9** / 20.0 | — |
+| DAYJOB 법률 | **30.5** / 23.7 | — |
+| DAYJOB 세무 | **14.0** / 9.2 | — |
+| DAYJOB 의료 | 47.0 / 48.3 | — |
+| Harvey LAB 2.0 Elo(system card) | **2219** / 2031 | **2109** / 2029 |
+| HealthBench Professional 길이 보정(system card) | **73.9** / 59.9 | **73.6** / 63.0 |
+
+DAYJOB은 CI를 공개하지 않는다. Harvey LAB-AA 완전 통과율은 Opus 5.3~7.5%, Sonnet 5.8~8.1%로 effort를 올려도 오르지 않는다.
+
+**리서치와 도구를 쓰는 추론.** Anthropic 측정이다. 비용은 차트 축을 읽은 근사값이다.
+
+| 평가·설정 | `low` | `medium` | `high` | `xhigh` | `max` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| WANDR · Opus 5.6 | 70.0 / ~$7 | 70.4 / ~$7.6 | 72.5 | 74.3 | 76.0 / ~$33 |
+| HLE-Diamond 도구 있음 · Opus 5.6 | 85.1 / ~$0.13 | 84.7 / ~$0.16 | 85.0 / ~$0.24 | 86.7 / ~$0.40 | 90.2 / ~$2.1 |
+| HLE-Diamond 도구 있음 · Sonnet 5.6 | 72.3 / ~$0.05 | 75.4 / ~$0.06 | 79.0 / ~$0.10 | 82.0 / ~$0.20 | 84.3 / ~$0.76 |
+| HLE-Diamond 도구 있음 · Fable 5.2 | 79.5 / ~$0.36 | 80.1 / ~$0.43 | 84.8 / ~$1.2 | 86.3 / ~$2.7 | 88.3 / ~$6.9 |
+
+WANDR의 비교 기준은 Opus 5.5 `max` 69.0(약 $39), Fable 5.2 `max` 73.9(약 $51)다.
+
+**고난도 수학과 safeguard.** Opus 5.6은 Riemann-bench에서 70.7로 Fable 5.2 83.2보다 낮다. ArXivMath 11월은 [MathArena](https://matharena.ai/?comp=arxivmath) 실행 55.1 ±13.9, safeguard를 끈 Anthropic 실행 96.4로 크게 갈린다. safeguard 차단이 원인일 가능성이 크지만 MathArena가 원인을 밝힌 것은 아니다. 연구 수학은 Fable 5.2와 비교하고 실제 응답 모델을 확인한다.
+
+**근거로 쓰지 않은 자료.** Ramp SWE-Bench v2에는 5.6이 없다(Fable 5.2 73.4%·$3.79, Opus 5.5 67.8%·$1.53, 모두 `high`). e2e bench는 33과제뿐이라 effort 사이의 작은 차이를 구분하지 못한다. FrontierMath와 GPQA Diamond는 포화됐다.
+
 ## 4. 모델별 effort 역할
 
 | 모델 | `low` | `medium` | `high` | `xhigh` | `max` |
 | --- | --- | --- | --- | --- | --- |
-| Fable 5.2 | 사실 질의 Daily; 짧고 검증 가능한 기술 작업 후보 | 앱·Code 기본값; 단독 곡선의 일반 Daily 참고값 | 일반 코딩·복합 추론 Hard; 장기 작업·API 기본 시작점 | 공식 FC 장기 코딩, 자동화 추가 승격. AA 일반 코딩에서는 `high`에 지배당함 | 추론·사실성·자동화의 최후 비교. 공식 FC·AA 터미널·GDP.pdf에서는 기본값 비권장 |
+| Opus 5.6 | 범위가 분명하고 test로 확인되는 코딩, PDF의 비용 우선 대안 | 범용 Daily: 일반 코딩·터미널·문서·사실 질의·computer use·복합 추론 | 일반 코딩·PDF·자동화·복합 추론 Hard, 장기 코딩·도구 세션 Daily, 저소음 코드 리뷰, 글쓰기 Hard의 저비용 대안 | 장기 코딩·터미널·글쓰기 Hard, 저장소 전체 버그 수정. Zapier 자동화에서는 `high`에 지배당함 | 터미널·자동화·추론·computer use·사실 질의·저장소 전체 버그 수정의 최후 승격. FrontierCode와 글쓰기에서는 이득 없음 |
+| Sonnet 5.6 | 글쓰기 Daily, 대량 처리 Hard | 코드 리뷰·PDF Daily, 비용 우선 코딩 | 업무 자동화 Daily, 코드 리뷰 Hard | 대체로 비권장: Opus 5.6 `high`가 지수에서 더 높고 쌈 | 비권장: 출력 한도 소진 위험, 지수·코딩에서 Opus 5.6에 지배당함 |
+| Fable 5.2 | 기존 통합의 회귀 비교 | 기존 통합의 회귀 비교 | 장기 도구 세션 Hard, 여러 agent 총괄·며칠간의 무인 작업, Opus 5.6 `xhigh`로도 실패한 장기 코딩 | 기존 통합의 회귀 비교. Bug Hunt에서 Opus 5.6 `xhigh`에 지배당함 | 장기 도구 세션 최후 승격, 지식 범위가 우선인 사실 질의, HLE류 지식 추론 |
 | Mythos 5.2 | 직접 근거 부족 | 직접 근거 부족 | 승인된 cyber·life sciences API 시작점, 최적값 미확정 | 자체 평가 후 | 공식 전용 평가의 최고 설정; 독립 비용 곡선 미확보 |
 | Fable 5.1 (이전 세대) | 기존 통합의 회귀 비교 | 기존 통합의 회귀 비교 | 기존 통합의 회귀 비교 | 기존 통합의 회귀 비교 | 기존 법률·세무·장기 작업 통합의 회귀 비교. 새 범용 승격은 Fable 5.2부터 평가 |
-| Opus 5.5 | 짧은 비교·저비용 후보 | 범용 Daily: 일반 코딩·긴 문서·복합 추론·코드 리뷰 | 장기 자율 코딩·터미널·장기 도구 세션·글쓰기 Daily | 장기 자율 코딩·터미널·코드 리뷰·글쓰기 Hard, 판단 중심 문서 산출물 대안 | 코드 리뷰 최후·장기 도구 세션 Hard; 사실성에서 낮은 환각률의 대안 |
-| Sonnet 5.5 | 좁은 저지연 작업 자체 평가 | 잘 정의된 짧은 agentic 작업·Code 기본값 | 문서·보고서 Daily, 반복 코딩·글쓰기 초안; 독립 전체 버그 탐색·수정 비교 후보 | 문서·보고서 Hard, 업무 자동화 Daily, 모델 고정 시 글쓰기 승격 | 문서 최후·업무 자동화 Hard·터미널 최후; 예산 허용 시 전체 버그 누락 탐색·수정 비교 후보 |
-| Haiku 5.5 | 대량·자동 검증 처리 Daily | 좁은 코딩·subagent 기본값, 대량 처리 승격 | 문서·엄격한 지시 준수, 대량 처리 승격 | 자체 평가 후; FrontierCode는 Sonnet `high`에 지배당함 | CursorBench의 Sonnet `high` 저비용 대안. FrontierCode는 Opus `medium`에 지배당함 |
+| Opus 5.5 (이전 세대) | 기존 통합의 회귀 비교 | 기존 통합의 회귀 비교 | 고유 문체가 중요한 글쓰기의 비교 후보 | 기존 통합의 회귀 비교 | 기존 통합의 회귀 비교 |
+| Sonnet 5.5 (이전 세대) | 기존 통합의 회귀 비교 | 기존 통합의 회귀 비교 | 기존 통합의 회귀 비교 | 문서 산출물 Hard | 문서 산출물 최후 승격 |
+| Haiku 5.5 | 대량·자동 검증 처리 Daily | 좁은 subagent. 비용이 비슷한 Sonnet 5.6 `low`와 비교 | 비권장: Sonnet 5.6 `low`가 지수에서 더 높고 쌈 | 자체 평가 후 | 자체 평가 후 |
 
-아래 단독 모델 계산은 2026-10-21까지의 기록이다. 현재 운영 역할은 위 표와 1절, 코드 리뷰의 최신 재확인은 3.7절을 따른다.
+2026-12-22 **단독** 참고값(`Daily / Hard / 최후`)은 다음과 같다. 표의 역할이 이 값과 다른 이유는 1.1절 `근거` 열에 있다.
+
+| 비교 단위 | Opus 5.6 | Sonnet 5.6 |
+| --- | --- | --- |
+| AA Index v5.1 | `high` / `high` / `max` | `medium` / `xhigh` / — |
+| CursorBench 4.1 | `high` / `high` / `max` | `medium` / `xhigh` / — |
+| FrontierCode 2.0 Cognition | `xhigh` / `xhigh` / — | `medium` / `xhigh` / — |
+| FrontierCode-AA 2.0 | `low` / `low` / — | `medium` / `high` / — |
+| AA CAI v2.1 | `high` / `high` / — | `high` / `xhigh` / — |
+| AA TB 4.1 | `medium` / `xhigh` / `max` | `medium` / `xhigh` / — |
+| MacroscopeBench | `medium` / `xhigh` / — | `medium` / `high` / — |
+| AA-Briefcase v1.1 | `medium` / `xhigh` / `max` | `medium` / `xhigh` / `max` |
+| GDP.pdf v1.1 | `high` / `high` / — | `medium` / `medium` / — |
+| Omniscience Accuracy | `xhigh` / `xhigh` / — | `medium` / `medium` / — |
+| AutomationBench-AA v1.5 | `medium` / `xhigh` / `max` | `high` / `high` / `max` |
+| AutomationBench 1.5.3 pass^5 | `high` / `high` / `max` | `high` / `high` / `max` |
+| HLE-Diamond | `high` / `high` / `max` | `medium` / `xhigh` / — |
+| OSWorld partial(근사) | `medium` / `medium` / `max` | `medium` / `xhigh` / `max` |
+| ToneBench 12월 22일 | `medium` / `high` / — | `max` / `max` / — |
+| Bug Hunt 12월 22일(Sonnet은 12월 25일 확인) | `xhigh` / `xhigh` / `max` | 모델군 계산에서 `high` 다음 Opus `low`로 승격(3.10절) |
+
+아래 단독 모델 계산은 2026-11-10까지의 기록이다. 현재 운영 역할은 위 표와 1절을 따른다.
 
 2026-10-21 재계산에서도 Sonnet 단독 CursorBench·FrontierCode·AA Index 참고값은 Daily `medium`, Hard `xhigh`다. Haiku 단독은 CursorBench·FrontierCode Daily `medium`, Hard `xhigh`, AA 정수 summary는 Daily `high`, Hard `xhigh`다. 대량 처리 Daily `low`는 비용 외 제약과 공식 용도로 정해 참고값과 다르다.
 
@@ -969,6 +2380,20 @@ Opus 5.5 단독 참고값은 FrontierCode·VulcanBench 모두 Daily = Hard `medi
 2026-11-10 **Fable 단독** 참고값은 Index `medium`/`high`/최후 `max`, 공식 FC `medium`/`xhigh`, AA FC·Cursor `medium`/`high`, AA TB `high`/`xhigh`, AA-Briefcase `medium`/`xhigh`/최후 `max`, Zapier 자동화 `high`/`xhigh`/최후 `max`다. AA 자동화는 `medium`/`xhigh`/최후 `max`, GDP.pdf는 `low`, Omniscience Accuracy는 `medium`/최후 `max`다. Fable 운영 시작을 `high`로 둔 항목은 공식 가이드·장기 완료성 때문이고, 사실 질의는 환각률을 함께 보아 `low`로 내렸다. 기존 표의 5.1 역할과 아래 단독 계산 기록은 해당 시점의 기록이다.
 
 ## 5. 타사 기준점
+
+2026-12-22 확인한 같은 비교 단위의 기준점이다. 타사는 선택 대상에 넣지 않았다. FrontierCode의 타사 비용은 공식 차트 값이다.
+
+| 비교 단위 | Claude 모델군 | GPT-6.3 Astra | Gemini 4 Neon |
+| --- | --- | --- | --- |
+| AA Index v5.1 | Opus 5.6 `max` 64.82 / $11.56 | `max` 61.46 / $8.06 | `xhigh` 59.10 / $7.52 |
+| AA Index v5.1.1(12월 25일) | Opus 5.6 `max` 65.23 / $11.54 | `max` 61.46 / $8.71 | 미수집 |
+| tbench.ai 4.1 `max`, 95% CI(12월 25일) | Opus 5.6 70.3% ±2.3 / $11.27 | 68.2% ±2.1 / $5.01 | 미수집 |
+| CursorBench 4.1 | Opus 5.6 `max` 63.9% / $15.62 | `max` 67.7% / $11.36 | `xhigh` 65.4% / $10.67 |
+| FrontierCode 2.0 | Opus 5.6 `xhigh` 57.6% / $3.12 | `max` 44.1% / $4.56 | `high` 46.2% / $4.38 |
+| AutomationBench 1.5.3 pass^5 | Opus 5.6 `max` 63% / $1.95 | 45% | `xhigh` 71% / $2.15 |
+
+- GPT-6.2 Sol `max`는 AA Index 53.81점·$1.14로 Sonnet 5.6 `high` 54.25점·$1.42와 동급이면서 싸다.
+- 코드 리뷰에서 GPT-6.1 Terra는 Sonnet 5.6보다 탐지율이 낮지만 precision·F1이 높다(CodeRabbit).
 
 2026-11-10 AA의 같은 비교 단위 기준점이다. 타사는 선택 대상에 넣지 않았다. 지수는 점, 나머지는 %다.
 
@@ -997,6 +2422,18 @@ Opus 5.5 단독 참고값은 FrontierCode·VulcanBench 모두 Daily = Hard `medi
 
 ## 6. 구독 사용 시 차이
 
+**2026-12-22 확인.** 아래 여섯 항목을 이전 기록보다 우선한다.
+
+- **기본 모델:** Claude Code 2.1.354부터 대부분의 플랜과 제공 경로에서 Opus·Sonnet 기본값이 5.6이다. 저장한 5.5 선택도 5.6으로 옮겨진다. 문서 산출물처럼 5.5를 계속 쓸 작업은 `/model claude-sonnet-5-5`처럼 모델 ID를 지정한다([CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)).
+- **기본 effort:** 두 모델 모두 `medium`에서 시작한다. 5.5에 저장한 effort와 auto-compact 설정은 이어지지 않으므로 `/effort`로 다시 정한다.
+- **예외:** Enterprise에서는 관리자가 켜기 전까지 5.6이 꺼져 있다. EU·일본·호주 Bedrock은 이전 모델에 머문다. Fast mode 세션은 Opus 5.6을 빠르게 실행할 수 없는 곳에서 Opus 5.5를 유지한다. claude.ai Free의 기본 모델은 Sonnet 5.6이다.
+- **연말 사용량:** 2026년 12월 21일 11:00 PT부터 2027년 1월 3일 16:00 PT까지 사용량이 5시간·주간 한도에 절반만 계산된다. 대상은 12월 21일 10:00 PT 이전에 만든 Pro·Max·Ultra·Team·좌석 기반 Enterprise 계정이다. API와 usage credit은 제외된다. reset 1회는 직접 눌러야 하며 12월 24일 23:59 PT에 만료된다([공식 조건](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion)). 이 기간의 소진 속도로 평상시 한도를 추정하지 않는다.
+- **12월 25일 추가 확인:** 연말 혜택에서 Pro와 standard seat의 Fable은 제외된다. Claude Code의 실험적 advisor는 2027년 1월 5일부터 기본으로 꺼진다. 2.1.354는 `/usage` Stats의 토큰 합계가 2~3배 크게 나오던 버그를 고쳤으므로 이전 개인 수치와 비교하지 않는다([changelog](https://claude.com/changelog)).
+- **CLAUDE.md 점검:** 문체를 강하게 제한하는 옛 규칙은 Opus 5.6의 답을 읽기 어렵게 만들 수 있다. `/doctor prompt-audit`으로 찾는다([Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)).
+- **비용:** Anthropic은 Claude Code 기본 설정에서 Sonnet 5.6이 Sonnet 5.5보다 약 10% 비싸다고 밝혔다. 구독 한도의 모델별 소비 배율은 확인하지 못했다.
+
+아래는 이전 기록이다. 11월 16일에 끝난 Fable 출시 혜택처럼 만료된 조건이 포함돼 있다.
+
 - 2026-11-10 확인: Fable 5.2의 앱·Claude Code 기본 effort는 `medium`, API는 `high`다. Claude Code 2.1.321은 Fable alias를 5.2로 바꿨고 계정의 범용 기본 모델 변경은 아니다([CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)).
 - Fable·Mythos 5.2 Fast는 입력/출력 $16/$80, 최대 2.5배 토큰 생성 속도다. Normal API의 비용 곡선과 섞지 않으며 실제 완료 시간·구독 quota 소비는 별도 측정한다.
 - [Fable 출시 프로모션](https://support.claude.com/en/articles/17506494): Pro·Team standard는 11월 16일 23:59 PT까지 주간 한도 최대 50%의 Fable 포함·reset 1회다. Max·Ultra·Team premium·legacy seat Enterprise premium은 구독 기간별 1~3회, 2027년 3월 8일 23:59 PT 만료다. 대상 billing·가입 cutoff를 확인한다. reset은 주간 Fable 소비분만 복원하고, 5시간 한도가 있는 계정은 해당 창 전체를 복원한다. 기본 한도 자체를 늘리지 않는다. Mythos 혜택으로 확대하지 않는다.
@@ -1016,6 +2453,13 @@ Opus 5.5 단독 참고값은 FrontierCode·VulcanBench 모두 Daily = Hard `medi
 
 ## 7. 주의 영역
 
+- **Opus·Sonnet 5.6 safeguard:** cyber는 Opus 4.8·Sonnet 5, 생물학은 Opus 5·Sonnet 5.5, cryptanalysis는 Opus 5.5·Sonnet 5.5로 전환된다. 암호뿐 아니라 정수론·복잡도 이론·quantum algorithm과 일부 대수기하·조합론도 대상이다. LLM pretraining은 Opus 5.6에서만 Opus 5.5로 전환된다. 앱은 자동, API는 opt-in이다.
+- **Opus·Sonnet 5.6 전환:** 이전 turn 편집은 기본 400이다. `schema_enforcement_failed`, 비표준 schema keyword, `computer_toolset_20260801`, thinking 이월 방향을 점검한다. Sonnet은 `between_tools`도 400이고 API 기본 effort가 `high`에서 `medium`으로 내려갔다. 세부 항목은 각 보고서 8절에 있다.
+- **데이터 보관:** Opus 5.6은 Covered Model이다. API 조직은 기존 ZDR 자격을 확인받거나 workspace별로 30일 보관을 설정해야 하며, 그렇지 않으면 요청이 400을 받는다. Sonnet 5.6은 Covered Model 목록에 없다([보관 정책](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), 2026-12-25). 구독 Claude Code의 보관 조건은 바뀌지 않았다([안내](https://claude.com/changelog/claude-opus-5-6-data-retention)).
+- **5.6에서 후퇴한 업무:** Vals의 Tax Agent·Harvey LAB·Access to Justice와 PhysicianBench는 두 모델 모두 5.5보다 낮다. Access to Justice와 Tax Agent는 양쪽 모두 `max`로 맞춰도 낮다. 반대로 Opus 5.6은 DAYJOB 재무·회계·법률·세무와 Harvey LAB 2.0에서 5.5보다 높다. 도메인 이름으로 한꺼번에 판단하지 말고, 세무 신고·법률 상담·EHR 실행 작업은 5.5를 바로 교체하지 않는다(3.11절).
+- **5.6의 행동:** Opus는 과도한 확인·읽기와 지나치게 짧은 답, Sonnet은 요청하지 않은 변경과 보고 누락이 공식 주의 사항이다. 외부 발송·삭제·배포 권한은 따로 제한한다.
+- **취약점 수정:** [CWE-bench v2](https://cwe-bench.com/)(`high`, 250과제×4회, Pass@1)는 Opus 5.6 75.7%·$1.80, Fable 5.2 75.0%·$7.85, Sonnet 5.6 67.9%·$0.95, Opus 5.5 67.1%·$1.85다. Opus 5.6을 쓴다.
+- **Prompt injection:** Gray Swan IPI 2.0에서 15회 공격했을 때의 성공률은 Sonnet 5.6 2.5%, Opus 5.6 4.1%, Haiku 5.5 5.3%, Fable 5.2 7.2%다. 새 공격은 보호가 없는 자체 API agent에서 coding 기준 Opus 13.1%, Sonnet 20.1%까지 성공하지만, 보호를 켠 Claude Code에서는 0.1% 미만과 0.7%다. 자체 harness에는 권한 제한과 입력 격리를 따로 둔다.
 - **Fable·Mythos 5.2 전환:** 모든 계정의 prefix check, 5.2 thinking의 하향 모델 비호환, computer toolset, advisor 조합, CMEK 조직 structured outputs 제약을 점검한다. 기본 30일 보관·ZDR 명시적 승인 조건은 [[AI/claude/claude-fable-5.2|Fable 보고서]] 8절을 따른다.
 - **Fable·Mythos의 구분:** 같은 기반 모델이며 일반 성능 tier를 둘로 세지 않는다. Fable은 cyber Opus 4.8·biology Opus 5 fallback, Mythos는 승인된 조직용이다. 둘 모두 일부 AI R&D 주제의 Opus 5 fallback이 남는다.
 - **전문 업무의 현재 공백:** Fable 5.2 Vals `high`는 Tax Agent 32.09%, HLAB-Vals-1.1 5.00%다. 아래의 Fable 5.1·Opus·Sonnet 옛 점수와 버전·effort·fallback을 맞추지 않고 비교하지 않는다.
@@ -1042,9 +2486,18 @@ Opus 5.5 단독 참고값은 FrontierCode·VulcanBench 모두 Daily = Hard `medi
 | 2026-11-10 | Opus·Sonnet·Haiku 갱신 대기 자료 재확인, 공개 ToneBench·Sonnet Vulcan·CAI v2.0·공식 TB 4.1 반영 | 글쓰기 Daily Opus `medium` → `high`, Hard `high` → `xhigh`; `max` 자동 승격 해제. 범용·장기 코딩·자동화는 유지. Haiku 현재 비용·fallback 조건은 보고서 기준으로 한정 | 3.6절, [[AI/claude/claude-opus-5.5\|Opus 보고서]], [[AI/claude/claude-sonnet-5.5\|Sonnet 보고서]], [[AI/claude/claude-haiku-5.5\|Haiku 보고서]] |
 | 2026-11-10 | 코드 리뷰의 Bug Hunt Bench 10월 27일 원자료 재확인·CLI/반복 수별 재계산 | 기본 Opus `medium`/`xhigh`/`max` 유지. 전체 버그 탐색·수정의 Sonnet `high` 비교 및 예산 허용 시 `max` 최후 비교를 현재 권장·승격 조건에 명시 | 3.7절. 과거 혼합 모델군 frontier 대신 모델별 조건을 분리하고 당시 정가·실제 수정 수·관측 범위를 반영 |
 | 2026-11-18 | 11월 9일 Claude 개발자 가이드 반영 | 신규 작업의 시작 effort, 실패분 재실행, 모델 분담과 자체 평가 기준 추가 | 1.4절 |
+| 2026-12-22 | Opus·Sonnet 5.6 초판·재계산(AA Index v5.1, CursorBench 4.1, FrontierCode 2.0, AutomationBench 1.5.3, CodeRabbit) | 범용 Daily Opus 5.5 `medium` → Opus 5.6 `medium`, 범용·일반 코딩·복합 추론 Hard Fable 5.2 `high` → Opus 5.6 `high`. 장기 코딩 Opus 5.5 → 5.6 `high`/`xhigh`. 터미널 Opus 5.5 `high`/`xhigh` → Opus 5.6 `medium`/`xhigh`. 코드 리뷰 Opus 5.5 `medium`/`xhigh` → Sonnet 5.6 `medium`/`high`. 문서 Daily Sonnet 5.5 `high` → Opus 5.6 `medium`, Hard 유지. PDF Opus 5.5 `medium`/`high` → Sonnet 5.6 `medium`/Opus 5.6 `high`. 사실 Daily Fable 5.2 `low` → Opus 5.6 `medium`. 자동화 Sonnet 5.5 `xhigh`/`max` → Sonnet 5.6 `high`/Opus 5.6 `high`. computer use Opus 5.5 → Opus 5.6 `medium`. 장기 도구 세션 Opus 5.5 `high`/`max` → Opus 5.6 `high`/Fable 5.2 `high`(최후 Fable `max`). 대량 처리 Hard Haiku 5.5 `medium`·`high` → Sonnet 5.6 `low`. 글쓰기 유지 | 3.8절, [[AI/claude/claude-opus-5.6\|Opus 5.6 보고서]], [[AI/claude/claude-sonnet-5.6\|Sonnet 5.6 보고서]] |
+| 2026-12-22 | 같은 날 추가 재계산(ToneBench·Bug Hunt Bench의 5.6 결과)·effort 사용 후기 반영 | 글쓰기 Daily Opus 5.5 `high` → Sonnet 5.6 `low`, Hard Opus 5.5 `xhigh` → Opus 5.6 `xhigh`. 저장소 전체 버그 탐색·수정 Fable 5.2 `xhigh`·`max` → Opus 5.6 `xhigh`·`max`. 일반 코딩 Daily `medium` 유지, `low`의 적용 조건을 범위가 분명하고 test로 확인되는 구현으로 구체화 | 3.9절, [[AI/claude/claude-opus-5.6\|Opus 5.6 보고서]] 5·6·9절, [[AI/claude/claude-sonnet-5.6\|Sonnet 5.6 보고서]] 6절 |
+| 2026-12-25 | 5.6 조기 재확인(D+4)·Fable 5.2 늦은 갱신(D+46), AA v5.1.1 재계산 | Daily·Hard·최후 승격 변경 없음. Vals Terminal-Bench 4.1의 effort 표기를 `max`에서 `high`로 정정. Sonnet 5.6 `high`로 부족한 저장소 전체 버그 수정은 Opus로 바꾸는 근거 추가. 구조화 출력 검증과 Opus 5.6 보관 조건 보강 | 3.10절, [[AI/claude/claude-opus-5.6\|Opus 5.6 보고서]], [[AI/claude/claude-sonnet-5.6\|Sonnet 5.6 보고서]], [[AI/claude/claude-fable-5.2\|Fable 5.2 보고서]] |
+| 2026-12-25 | 벤치마크 목록 보강: Agent Arena 공식 dataset의 5.6 결과, WANDR·HLE-Diamond effort별 값, DAYJOB·CWE-bench v2 등 | 권장 변경 없음. 장기 도구 세션 Daily Opus 5.6 `high`를 직접 근거로 확인. 후퇴한 업무를 과제 유형별로 다시 나눔 | 3.11절 |
 
 ## 9. 해석상 한계
 
+- 2026-12-25 재확인은 5.6의 정식 갱신이 아니다. 장기 코딩의 5.6 결과가 아직 없어 2026-12-28~2027-01-04에 다시 확인한다. Agent Arena는 웹 화면이 막혀 운영자의 공개 dataset으로 확인했고, 5.6은 Opus `high`와 Sonnet `max`만 있다.
+
+- 2026-12-22 재계산은 출시 직후 자료다. 장기 코딩, 장기 도구 세션, 일반 장문 종합에는 5.6의 직접 결과가 없다. 글쓰기 근거는 ToneBench 하나다. effort 사용 후기는 출시 하루 안팎의 개인 사례이며 권장값을 바꾸는 근거로는 쓰지 않았다.
+- 공개 신뢰구간이 거의 없어 동급 여부는 지수 2점·2%p·25 Elo 기준으로 판정했다. 28 Elo 차이인 문서 Hard처럼 경계에 가까운 선택은 갱신 때 다시 확인한다.
+- AA의 5.6 결과는 Default Fallback을 포함한다. Cursor·Cognition·Zapier·OSWorld는 fallback 처리가 서로 달라 한 곡선으로 합치지 않았다.
 - 2026-11-10 새 근거는 3.5·3.6·3.7절이다. 아래 기존 해석은 각 과거 snapshot에 한정한다. 특히 구성 평가별 비용 미공개라는 과거 문구는 3.5절에서 확보한 AA 작업당 비용에 적용하지 않는다.
 - 11월 10일 Haiku의 AA 비용은 100K 초과 5배 tier 미반영이므로 실제 장문 비용으로 사용하지 않았다. CAI의 실제 Opus 5 fallback도 API 기능과 구분한다.
 - 신규 Fable family 계산은 같은 Default Fallback인 Fable·Opus·Sonnet으로 한정했다. Haiku·Mythos와 정책이 같은 비용 곡선은 미확보이며, 직접 리뷰·글쓰기·장기 도구 세션은 Fable의 직접 근거가 부족하다.

@@ -15,7 +15,7 @@ aliases:
 > [!abstract] TLDR
 >
 > - **출처:** [Anthropic 출시 발표](https://www.anthropic.com/claude-fable-and-mythos-5-2), [system card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card), [API 문서](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Artificial Analysis](https://artificialanalysis.ai/models/claude-fable-5-2), [CursorBench](https://cursor.com/cursorbench), [Vals](https://www.vals.ai/models/anthropic_claude-fable-5-2), [Zapier](https://zapier.com/benchmarks/claude-fable5_2-report), [ARC Prize](https://arcprize.org/results/anthropic-claude-fable-5-2), [HN](https://news.ycombinator.com/item?id=50429068), [Reddit](https://www.reddit.com/r/ClaudeAI/comments/1xs5rpr/have_you_tried_fable_52/), [Mollick 리뷰](https://www.oneusefulthing.org/p/fable-52-and-jagged-agi), [Shumer 리뷰](https://somethingbig.ai/fable-5-2-review)
-> - **원문 기준:** 2026년 11월 9일 출시, 11월 10일 초판(D+1)·같은 날 사용자 반응 브라우저 재확인. AA Intelligence Index v5.0.1, FrontierCode 2.0, CursorBench 4.0, Vals Index v2.2, AutomationBench 1.0.6
+> - **원문 기준:** 2026년 11월 9일 출시, 11월 10일 초판(D+1)·같은 날 사용자 반응 브라우저 재확인. AA Intelligence Index v5.0.1, FrontierCode 2.0, CursorBench 4.0, Vals Index v2.2, AutomationBench 1.0.6. 2026-12-25 갱신(D+46, 권장 D+7~14보다 늦음)은 13절에 따로 둔다
 > - **주제:** Fable 5.2의 공식·독립 평가, effort별 성능·비용, 모델군 내 승격 역할, API 전환과 초기 반응
 > - **핵심 결론:** 범용 Daily는 Opus 5.5를 유지하고, 어려운 복합 추론·개방형 코딩은 Fable 5.2 `high`를 비교한다. `xhigh`는 장기 코딩에서 이득을 확인했을 때, `max`는 비용·시간을 허용하는 추론의 최후 승격으로 제한한다. 사실 질의에는 `low`도 유력하다.
 > - **적용 조건:** Default fallback 포함 결과는 서비스 구성의 성능이다. 공식·AA·Cursor의 harness와 비용을 섞지 않으며, 단가 인하를 작업당 비용 인하로 해석하지 않는다. 일반 API는 30일 보관이 필요하고 ZDR에는 Anthropic의 명시적 승인이 필요하다.
@@ -324,14 +324,14 @@ Shumer의 낮은 effort·단일 agent 선호와 Rauch의 대규모 병렬 권고
 | 일반 코딩·디버깅·리팩터링 | `high`; 짧고 검증 가능한 과제는 `medium` | 테스트·빌드 실패가 반복되고 시간 예산이 충분하면 `xhigh` 비교 | 단독 Daily 참고값은 `medium`, Hard는 AA·Cursor `high` / 공식 `xhigh`. 공식 모델 가이드와 낮은 effort의 중도 종료 위험으로 장기 작업은 `high`부터 시작 |
 | 장기 자율 코딩·대규모 저장소 | `high` | 요구사항 누락·동일 장애가 남고 자체 평가 이득이 있으면 `xhigh` | 공식 FrontierCode·FrontierSWE, 비용 미확보 장기 평가 한계 |
 | 터미널·환경 구축 | `high` | 실패 원인이 환경이 아니면 `xhigh`; 기존 Opus·Sonnet과 비용 비교 | 단독 AA 참고값 Daily `high`, Hard `xhigh`; 모델군에서는 Opus·Sonnet이 유리 |
-| 코드 리뷰 | 근거 부족 | 직접 탐지율·오탐률·비용 측정 후 결정 | 일반 코딩 인접 근거로 effort를 확정하지 않음 |
+| 코드 리뷰 | 비권장. 꼭 쓰면 `high` | Sonnet·Opus 5.6으로 바꾼다 | Macroscope F1 `high` 76.0·$3.01, `xhigh` 78.5·$7.41은 5.6보다 낮고 비싸다. Frontier Review 최고는 `high` PR당 1.40개·$2.06이다 |
 | 문서·리서치·보고서 산출물 | `high` | 검토자 반려·인용 부족 시 `xhigh` 비교; 비용 우선은 `medium` | 단독 참고값 `medium`/`xhigh`와 다름: 공식 API 기본값·장기 완료성. 모델군에서는 Sonnet·Opus 우선 |
 | 긴 문서·다수 PDF 종합 | `low` 자체 평가 | 정확도·인용 검사 실패 시 effort보다 원문·검색·기존 Opus 비교 | 단독 GDP.pdf는 `low` 최고; AA-LCR effort 차이 작음. 범용 장문 권장은 근거 부족 |
 | 사실 정확성이 중요한 질의 | `low` | 근거 확인 후 지식 누락이 남으면 `max` 최후 비교 | 정확도·환각률을 함께 보면 단독 참고값 `medium` 대신 더 싸고 환각률이 낮은 `low` |
-| 글쓰기 | 근거 부족 | 문체·수정 부담 자체 평가 | 직접 글쓰기 benchmark 미확보 |
+| 글쓰기 | 비권장. 꼭 쓰면 `medium` | Opus 5.6 `high` 이상으로 바꾼다 | ToneBench `medium` 2,088·$0.51, `max` 2,162·$5.35. Sonnet 5.6 `low` 2,166·$0.084에 지배당한다 |
 | 업무 자동화·도구 사용 | `high` | 최종 상태 검증 실패 시 `xhigh`, 마지막으로 `max` | Zapier 단독 Daily `high`·Hard `xhigh`, AA는 Daily `medium`·Hard `xhigh`; 비교 단위 충돌·공식 가이드 |
 | computer use | 근거 부족 (`max`만 공개) | toolset 전환 후 자체 평가 | offline partial 결과와 effort별 비용 공백 |
-| 장기 도구 세션·역할 분리 | `high` 자체 평가 | 미완료 종료·반복 도구 실패가 남으면 `xhigh` | 장기 코딩 인접 근거를 빌림; Agent Arena 직접 값 없음 |
+| 장기 도구 세션·역할 분리 | `high` 자체 평가 | 미완료 종료·반복 도구 실패가 남으면 `xhigh`, 최후는 `max` | Agent Arena 12월 23일 IPS `max` 34.9(95% CI 32.5–37.3)·P50 $11.02로 1위. `high`는 미측정이라 장기 코딩 근거를 빌림 |
 | 복합 추론·설계 | `high` | 검토 반려·검증 실패 후 `max`; `xhigh`는 과제별 비교 | 단독 Index Daily `medium`·Hard `high`; 공식 가이드로 시작을 높임. ARC는 harness 의존 |
 | 대량·단순·자동 검증 처리 | `low` 자체 평가 | 자동 검증 실패 시 다른 모델과 해결 건당 비용 비교 | 모델군은 Haiku 우선; Fable은 대량 기본값으로 권하지 않음 |
 
@@ -357,22 +357,46 @@ Shumer의 낮은 effort·단일 agent 선호와 Rauch의 대규모 병렬 권고
 
 | 자료 | 작업 유형 | 상태 | 확인일 |
 | --- | --- | --- | --- |
-| VulcanBench·SlopCodeBench·Senior SWE-Bench·독립 DeepSWE sweep | 장기 자율 코딩·대규모 저장소 | 직접 독립 결과·작업당 비용 미확보 | 2026-11-10 |
-| MacroscopeBench 등 직접 리뷰 평가 | 코드 리뷰 | 미확보 | 2026-11-10 |
-| FrontierCode 공개 차트·system card 불일치 | 일반 코딩·디버깅·리팩터링 | `max` 45.6/45.7 및 timeout 처리 정정 여부 대기 | 2026-11-10 |
-| Vals 구성 평가별 fallback 실패 처리·같은 effort 비교 | 전문 업무·터미널 | 전체 지수·`high`는 확인, 단독 모델 결과 대조 미완료 | 2026-11-10 |
-| Zapier 비용 확정·fallback 정책 일치 export | 업무 자동화·도구 사용 | 추정 단가가 공식 단가와 같아졌지만 비용 집계 차이 미해소 | 2026-11-10 |
-| Agent Arena·직접 글쓰기 평가·computer use strict sweep | 장기 도구 세션·글쓰기·computer use | Arena는 403/Cloudflare, 나머지는 직접 수치 미확보 | 2026-11-10 |
-| ARC effort별 비용과 Standard/Adapter metadata | 복합 추론·설계 | 점수·timeout 확인, 동일 비용 단위 대조 미완료 | 2026-11-10 |
-| 구독 Normal/Fast 소비·실제 완료 시간 | 전 작업 유형 | 공식 프로모션 확인, 독립 반복 측정 미확보 | 2026-11-10 |
-| X·Reddit·Lobsters·GeekNews 댓글 | 사용자 반응 | 추가 확인: X 게시물 3개·공개 답글, Reddit 토론 2개 표시 댓글, GeekNews 본문·GN⁺의 HN 번역 댓글 2개, Mollick·Shumer 본인 리뷰. Lobsters는 검색 성공이나 대상 토론 미확보; Reddit 일부 URL 차단·X 전체 답글은 미확인(9절) | 2026-11-10 |
+| VulcanBench·FrontierSWE | 장기 자율 코딩·대규모 저장소 | 확보(13절) | 2026-12-25 |
+| SlopCodeBench·Senior SWE-Bench·DeepSWE | 장기 자율 코딩·대규모 저장소 | 확인한 전체 목록에서 미등재 | 2026-12-25 |
+| MacroscopeBench·Frontier Review | 코드 리뷰 | 확보. Macroscope `max`는 없음 | 2026-12-25 |
+| FrontierCode 공개 차트·system card 불일치 | 일반 코딩·디버깅·리팩터링 | 이번에 다시 대조하지 않음. `max`를 기본값으로 쓰지 않으므로 권장에는 영향 없음 | 2026-11-10 |
+| Vals fallback 실패 처리 값 | 전문 업무·터미널 | 확보: `high` Index 70.35 → 68.54, TB 4.1 66.16% → 59.60%, Code Migration 83.27% → 73.02% | 2026-12-25 |
+| Zapier 비용·fallback 정책 | 업무 자동화·도구 사용 | 1.5.3 전 effort 값 확보. 화면에 fallback 표시 없음 | 2026-12-25 |
+| ToneBench | 글쓰기 | 전 effort 확보 | 2026-12-25 |
+| Agent Arena `max` 외 effort·OSWorld strict sweep | 장기 도구 세션·computer use | Agent Arena는 [Arena 공식 dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)으로 재확인했으며 `max`만 있음. OSWorld 독립 결과 미등재 | 2026-12-25 |
+| ARC effort별 비용 | 복합 추론·설계 | 확보(13절) | 2026-12-25 |
+| 구독 Normal/Fast 소비·실제 완료 시간 | 전 작업 유형 | 독립 반복 측정 미확보 | 2026-12-25 |
 
-다음 실행은 **갱신**, 권장일은 2026-11-16~23(D+7~14)이다.
+정기 갱신은 끝났다. 다음 실행은 가격 변경이나 같은 모델군 신규 모델이 나올 때의 **재계산**이다.
 
 ## 13. 이후 변경
 
 | 날짜 | 사건 | 영향 | 근거 |
 | --- | --- | --- | --- |
+| 2026-12-22 | Opus·Sonnet 5.6 출시(2026-12-21)·선택 가이드 재계산 | 범용·일반 코딩·복합 추론 Hard를 Fable `high`에서 Opus 5.6 `high`로, 사실 질의 Daily를 Fable `low`에서 Opus 5.6 `medium`으로 바꿨다. 장기 도구 세션 Hard는 Fable `high`, 최후는 `max`로 두었다. 공식 가이드가 여러 agent 총괄·며칠간의 무인 작업에 Fable을 권하고, Agent Arena 12월 22일 목록에서 `max`가 1위다. 그 밖에는 Opus 5.6으로 실패한 장기 코딩, 지식 범위가 우선인 질의, 저장소 전체 버그 탐색의 비교 후보로 남는다. Bug Hunt Bench에 Fable 결과가 추가됐다(`max` 58개·$139.65) | [[AI/claude/claude-model-selection\|선택 가이드]] 1·3.8절, [[AI/claude/claude-opus-5.6\|Opus 5.6 보고서]] |
+| 2026-12-22 | Bug Hunt Bench에 Opus 5.6 결과 등재 | 저장소 전체 버그 탐색·수정의 비교 후보에서 Fable을 뺐다. Opus 5.6 `xhigh`가 Fable `max`와 같은 58개를 $34.95 대 $139.65로 고쳤다. Claude Code 버전은 다르다 | [[AI/claude/claude-model-selection\|선택 가이드]] 1·3.9절 |
+| 2026-12-25 | D+46 늦은 갱신 | 여러 agent 총괄·며칠간의 무인 작업과 장기 코딩의 최후 비교라는 역할을 유지한다. 코드 리뷰와 글쓰기는 직접 근거를 확보해 비권장으로 바꿨다 | 아래 갱신 근거, [[AI/claude/claude-model-selection\|선택 가이드]] 3.10절 |
+| 2026-12-25 | 벤치마크 목록 보강 | 역할 변경 없음. Agent Arena `max` 1위와 SimpleQA Verified `max` 94.0%(1위)는 장기 세션 최후 승격과 지식 범위 우선 질의를 뒷받침한다. Kevin Kern 장기 과제에서 Sol 5개를 총괄한 구성은 79.8점·$51.98로 Fable 단독 81.5점·$50.09보다 낮았다(1회 실행). CWE-bench v2 `high`는 75.0%·$7.85로 Opus 5.6 75.7%·$1.80보다 비싸다 | [[AI/claude/claude-model-selection\|선택 가이드]] 3.11절 |
+
+### 2026-12-25 갱신 근거
+
+각 칸은 점수 / 비용이다. 본문 4~6절의 11월 10일 값과 버전이 다르면 차이를 계산하지 않는다.
+
+| 평가 | `low` | `medium` | `high` | `xhigh` | `max` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AA Intelligence Index v5.1.1 | 50.6 / $3.74 | 53.6 / $4.58 | 58.1 / $11.00 | 59.0 / $18.22 | 61.9 / $32.67 |
+| VulcanBench v4(23/23 통과) | 91.92 / $1.72 | 92.25 / $1.72 | 92.76 / $2.86 | 93.25 / $4.99 | 93.85 / $10.88 |
+| MacroscopeBench F1 | 71.1 / $1.00 | 72.7 / $1.22 | 76.0 / $3.01 | 78.5 / $7.41 | — |
+| Frontier Review(PR당 버그) | 1.10 / $0.78 | 1.30 / $0.94 | 1.40 / $2.06 | 1.38 / $4.09 | — |
+| AutomationBench 1.5.3 pass^5 | 23% / $1.76 | 28% / $1.83 | 32% / $2.24 | 38% / $2.88 | 45% / $5.27 |
+| ToneBench Elo | 2,045 / $0.46 | 2,088 / $0.51 | 2,129 / $1.22 | 2,148 / $2.00 | 2,162 / $5.35 |
+| ARC-AGI-2 | 86.7% / $0.52 | 89.6% / $0.63 | 90.4% / $0.91 | 93.8% / $0.98 | 92.5% / $2.81 |
+
+- **VulcanBench:** Opus 5.5와 judge 구성이 달라 원점수를 바로 비교하지 않는다. 모든 effort가 통과율 상한에 닿아 effort 선택 근거로 약하다.
+- **[FrontierSWE v2](https://www.frontierswe.com/):** 69.9%로 1위이고 시도당 $168.78이다. Opus 5.5는 62.3%·$98.87이며 5.6 결과는 없다. 장기 코딩의 최후 비교로 두는 근거다.
+- **ARC-AGI-3 Standard:** `xhigh` 81.2%가 `max` 65.7%보다 높다.
+- **CursorBench:** 본문 표는 4.0 값이다. 4.1의 `max`는 61.3%·$48.11이다.
 
 ## 최종 평가
 

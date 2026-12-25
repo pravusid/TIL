@@ -320,6 +320,8 @@ AutomationBench-AA는 Zapier 상세 보고서의 **strict 완료율과 다른 pa
 | --- | --- | --- | --- |
 | 2026-10-21 | D+14 초판·모델군 재계산 | 대량 처리 시작점을 Haiku `low`로 변경. 범용 Opus 권장은 유지 | [[AI/claude/claude-model-selection\|Claude 모델·effort 선택 가이드]] |
 | 2026-11-10 | D+34 대기 자료 재확인·AA v5.0.1·CAI v2.0·Vulcan v4 보강 | 대량 `low`·좁은 코딩 `medium`·지식작업 `high` 유지. 제한된 Vulcan형 작업의 `xhigh` 자체 평가 후보 추가. AA 비용 tier 누락으로 모델군 가격 우위 재판정 보류 | 본문 4~6절의 날짜별 원출처 |
+| 2026-12-22 | Opus·Sonnet 5.6 출시(2026-12-21)·선택 가이드 재계산 | 대량 처리 Daily `low`는 유지한다. 검증 실패 시 승격은 Haiku `medium`·`high`에서 Sonnet 5.6 `low`로 바꿨다. AA Index v5.1 표시값은 Haiku `high` 26.3점·$0.84, Sonnet 5.6 `low` 45.9점·$0.56이며 fallback 표기는 다르다 | [[AI/claude/claude-model-selection\|선택 가이드]] 1·3.8절, [[AI/claude/claude-sonnet-5.6\|Sonnet 5.6 보고서]] |
+| 2026-12-25 | AA v5.1.1·tbench.ai 재확인 | 대량 처리 `low`를 유지한다. AA 지수 비용은 `low` 17.2점·$0.18, `medium` 22.1점·$0.46, `high` 26.3점·$0.84, `max` 34.2점·$2.28이다. 점수가 같은 FrontierCode-AA `max`의 비용이 $0.46에서 $2.12로 늘어 100K 초과 단가가 반영된 것으로 보이지만 AA의 설명은 찾지 못했다. `medium`은 Sonnet 5.6 `low`(45.9점·$0.56)와 비용이 비슷하고 점수는 절반이므로 effort를 올리기보다 Sonnet으로 바꾼다. 공식 tbench.ai 4.1에는 `max` 40.0% ±3.6이 등재됐다 | [AA](https://artificialanalysis.ai/models/claude-haiku-5-5), [Terminal-Bench](https://www.tbench.ai/?version=4.1), [[AI/claude/claude-model-selection\|선택 가이드]] 3.10절 |
 
 ## 최종 평가
 

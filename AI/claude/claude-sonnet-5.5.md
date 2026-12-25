@@ -783,6 +783,7 @@ Reddit에서 점수가 높은 글은 대부분 시각 산출물 데모였다. �
 | 2026-10-07 | Sonnet 캐시 읽기 $0.20 → $0.10/1M tokens | 공식 발표는 대부분의 agentic 작업 비용 약 20% 감소를 주장한다. 10월 21일 AA `max` $5.46, CursorBench `max` $7.05를 실제 현재 페이지와 대조했다. 이 두 감소율을 캐시 인하만의 효과나 재실행 결과로 단정하지 않았다 | [Haiku 발표의 Further updates](https://www.anthropic.com/claude-haiku-5-5), [release notes](https://platform.claude.com/docs/en/release-notes/overview), [AA](https://artificialanalysis.ai/models/claude-sonnet-5-5), [CursorBench](https://cursor.com/cursorbench) |
 | 2026-10-21 | Haiku 출시·현재 독립 평가를 반영한 모델군 재계산 | 대량 처리 Daily를 Haiku `low`로 변경. CursorBench에서는 Sonnet `xhigh`가 Opus `medium`보다 싸고 점수가 높아 과거의 일괄 Opus 전환 규칙을 해제했다. 업무 자동화 Sonnet `xhigh`/`max`는 유지 | [[AI/claude/claude-model-selection\|선택 가이드]], [[AI/claude/claude-haiku-5.5\|Haiku 보고서]] |
 | 2026-11-10 | Fable·Mythos 5.2 출시·선택 가이드 재계산 | 현재 AA-Briefcase에서 문서 Hard를 Opus xhigh에서 Sonnet xhigh로 바꿨다. 업무 자동화 xhigh/max는 유지하고, 추가 승격으로 Fable 5.2 xhigh/max를 자체 평가한다. AA·Zapier export의 비용·fallback 차이는 분리했다 | [[AI/claude/claude-model-selection\|선택 가이드]] 1·3.5절, [[AI/claude/claude-fable-5.2\|Fable 5.2 보고서]] |
+| 2026-12-22 | Opus·Sonnet 5.6 출시(2026-12-21)·선택 가이드 재계산 | 업무 자동화는 Sonnet 5.6 `high`/Opus 5.6 `high`, 문서 Daily는 Opus 5.6 `medium`으로 옮겼다. 문서 산출물 Hard `xhigh`·최후 `max`는 5.6보다 Elo가 높아 Sonnet 5.5를 유지한다. API 기본 effort가 `high`인 5.5와 `medium`인 5.6을 구분한다 | [[AI/claude/claude-model-selection\|선택 가이드]] 1·3.8절, [[AI/claude/claude-sonnet-5.6\|Sonnet 5.6 보고서]] |
 
 ### 2026-10-21 현재 게시값
 

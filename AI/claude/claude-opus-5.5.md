@@ -716,6 +716,8 @@ HN 최상위 댓글들은 출시 글이 AI 발전 속도 조절을 앞세우면�
 | 2026-10-21 | Sonnet 캐시 인하·Haiku 출시·현재 모델군 재계산 | 범용 Opus `medium`/`xhigh`는 유지. 코드 리뷰는 직접 MacroscopeBench를 반영해 Opus `medium`/`xhigh`/`max`, 장기 도구 세션 Hard는 최신 Agent Arena의 Opus `max`로 갱신. CursorBench에서 Sonnet `xhigh`가 Opus `medium`보다 싸져 일괄 Opus 전환 규칙을 해제 | [[AI/claude/claude-model-selection\|선택 가이드]], [[AI/claude/claude-haiku-5.5\|Haiku 보고서]] |
 | 2026-11-10 | Fable·Mythos 5.2 출시·선택 가이드 재계산 | 범용 Daily medium은 유지하고 범용·복합 추론 Hard는 Fable 5.2 high, 사실 질의 Daily는 Fable 5.2 low로 바꿨다. 현재 AA-Briefcase의 비용·CI에 따라 문서 Hard는 Sonnet 5.5 xhigh로 조정했다. 터미널·장기 자율 코딩의 기존 시작점은 유지한다 | [[AI/claude/claude-model-selection\|선택 가이드]] 1·3.5절, [[AI/claude/claude-fable-5.2\|Fable 5.2 보고서]] |
 | 2026-11-10 | 원래 대기 19개 행 재확인 | Senior SWE-Bench·공식 TB 4.1·Vals effort sweep 게시를 반영했다. 범용 `medium` 유지, 글쓰기 `medium`/`high` → `high`/`xhigh` 및 `max` 자동 승격 해제. 기존 Fable 출시 재계산은 유지 | 아래 현재 비교 단위·12절 접근 기록 |
+| 2026-12-22 | Opus·Sonnet 5.6 출시(2026-12-21)·선택 가이드 재계산 | 범용·코딩·코드 리뷰·PDF·장기 도구 세션의 기본값을 5.6 세대로 옮겼다. 5.6의 직접 평가가 없는 글쓰기만 Opus 5.5 `high`/`xhigh`를 유지한다. 문서 산출물의 `xhigh`·`max`는 5.5가 5.6보다 높지만 비용이 낮은 Sonnet 5.5를 우선한다 | [[AI/claude/claude-model-selection\|선택 가이드]] 1·3.8절, [[AI/claude/claude-opus-5.6\|Opus 5.6 보고서]] |
+| 2026-12-22 | ToneBench에 5.6 결과 등재 | 글쓰기 Daily·Hard를 Sonnet 5.6 `low`/Opus 5.6 `xhigh`로 옮겼다. 12월 22일 board에서 Opus 5.5 `high` 1,998·`xhigh` 2,070이 Sonnet 5.6 `low` 2,166보다 낮다. 고유 문체가 중요한 글의 비교 후보로 남는다 | [[AI/claude/claude-model-selection\|선택 가이드]] 1·3.9절 |
 
 ### 13.1 AA의 현재 비교 단위와 Opus 단독 effort
 
