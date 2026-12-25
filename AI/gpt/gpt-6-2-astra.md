@@ -15,9 +15,9 @@ aliases:
 > [!abstract] TLDR
 >
 > - **출처:** [OpenAI 출시 발표](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [API 모델 문서](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [GPT-6.2 system card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol), [Artificial Analysis Astra](https://artificialanalysis.ai/models/gpt-6-2-astra), [Zapier AutomationBench 1.0.6](https://zapier.com/benchmarks), [Vals AI](https://www.vals.ai/benchmarks/vals_index), [ARC Prize Astra](https://arcprize.org/results/openai-gpt-6-2-astra), [Hacker News 출시 토론](https://news.ycombinator.com/item?id=50535230), [Cognition FrontierCode](https://cognition.com/frontiercode), [AA 출시 분석](https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol/), [Plotly 평가](https://plotly.com/blog/gpt-6-2-astra-plotly-data-analytics-bench/), [Epoch 실무 평가](https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work), [X 사용자 후기](https://x.com/antirez/status/2122982023480414282), [X 지시 준수 퇴행 주장](https://x.com/Howaboua/status/2124154099264348534), [Bug Hunt 실행 기록](https://github.com/phuryn/bug-hunt-bench/blob/main/results/run-notes.md#gpt-62-astra-max-effort---mean-of-3)
-> - **원문 기준:** 2026-11-17 출시, 2026-11-18 KST 초판 및 추가 확인(D+1, 달력일). AA Intelligence Index v5.0.1, Zapier AutomationBench 1.0.6, Vals Index v2.2, ARC-AGI-2·3.
+> - **원문 기준:** 2026-11-17 출시, 2026-11-18 KST 초판 및 추가 확인(D+1, 달력일). AA Intelligence Index v5.0.1, Zapier AutomationBench 1.0.6, Vals Index v2.2, ARC-AGI-2·3. 2026-12-25 갱신(D+38, 권장 D+7~14보다 늦음). 갱신값은 13절에 따로 둔다.
 > - **주제:** GPT-6.2 Astra의 API·구독 운영, 공식·독립 평가, effort별 비용과 승격 기준
-> - **핵심 결론:** 전문 산출물·복합 추론의 검증 실패에서 Astra `high` → `xhigh`를 비교한다. Cognition 일반 코딩은 Sol `max`가 Astra `max`와 통과율이 같고 비용이 낮다.
+> - **핵심 결론:** 2026-12-25 현재 새 작업의 Astra는 6.3을 쓰고, 6.2 Astra는 코드 리뷰 Hard(`high`)에 남긴다. 아래는 출시 시점 판단이다. 전문 산출물·복합 추론의 검증 실패에서 Astra `high` → `xhigh`를 비교한다. Cognition 일반 코딩은 Sol `max`가 Astra `max`와 통과율이 같고 비용이 낮다.
 > - **적용 조건:** API Standard 비용, 벤치마크별 harness·fallback·표본 조건을 확인한다. Work·Codex의 기본 effort와 최종 산출물 검증은 별도로 적용한다.
 
 ## 결론
@@ -71,7 +71,7 @@ Standard, 요청 입력 272K 이하, 100만 토큰당 USD. 캐시 쓰기는 30�
 | LifeVal | Sol이 GPT-6 Astra보다 높은 점수, 비용 약 1/7 | 일상 과제 평가. effort별 값 미확보 |
 | Terminal-Bench-Science 0.1 | Astra가 GPT-6 Astra 대비 +9%p, 비용 1/3 미만 | OpenAI chart 기준. Vals·AA의 별도 harness 결과와 분리 |
 | Harvey LAB-AA v1.1 | Astra가 Claude Fable 5.2 대비 완전 통과율 2배 초과, 비용 약 1/6 | 중대한 환각 없이 모든 채점 기준을 충족하는 비율 |
-| AA-3D | Astra 1,318 · Fable 5.2 1,271 · Sol 1,259 Elo | AA-3D v1.0, 오프라인 Stirrup·55과제·사람의 블라인드 선호 투표. 95% 구간은 Astra [1286, 1349], Sol [1231, 1288]로 겹친다. [AA 원표](https://artificialanalysis.ai/evaluations/aa-3d) |
+| AA-3D(출시 시점) | Astra 1,318 · Fable 5.2 1,271 · Sol 1,259 Elo | 12월 25일 현재 Fable 5.2 1,208 · Sol 1,281이고 6.2 Astra 행은 없다. AA-3D v1.0, 오프라인 Stirrup·55과제·사람의 블라인드 선호 투표. 95% 구간은 Astra [1286, 1349], Sol [1231, 1288]로 겹친다. [AA 원표](https://artificialanalysis.ai/evaluations/aa-3d) |
 | AA-AnalystAgent | Astra 62.5% | OpenAI 본문 단일 사례의 5회 모두 맞힌 문항 비율 |
 
 [OpenAI 출시 발표](https://openai.com/index/introducing-gpt-6-2-astra-sol/)의 설명과 [LifeVal 평가 소개](https://openai.com/index/lifeval/)를 확인했다. OpenAI 출시 차트의 절대 점수·작업당 비용은 접근 확인 화면에서 확보하지 못했다. Cognition과 AA 원표를 확인한 항목은 4~6절에 반영했다. 본문에 없는 effort·harness·예산·CI는 확인하지 못했다. 공개 ALE 리더보드는 v1.1이며 두 6.2 모델의 행을 확보하지 못했다. 원문에 인용된 Fable 결과를 공개 v1.1 행과 합산하지 않았다.
@@ -246,7 +246,8 @@ Reddit에서는 Codex 재시작 뒤 두 모델이 나타났다는 초기 사용 
 | 터미널·환경 구축 | `max`(Sol에서 실패 후 비교) | 검증이 되면 다음 유사 작업에서 `high` 비용 실험 | Vals 직접 자료는 `max`만, 과제당 8시간 |
 | 복합 추론·설계 | `high` | 요구사항 누락이나 계산 불합격 시 `xhigh`. `max`는 동일 과제에서 추가 이득이 확인된 경우 | AA 단독 참고 Daily `medium`·Hard `xhigh`. Sol 승격용이라는 전제에서 `high` 시작 |
 | 저장소 전체 결함 탐색·수정 | `xhigh`(Sol에서 확인된 미탐지·미수정이 남을 때 비교) | 검증된 결함이 계속 남고 추가 비용을 감수할 수 있으면 `max` 비교 | Bug Hunt 단독 규칙 참고값은 `max`이나 두 설정만 측정했고 3회의 관측 범위가 61개에서 겹친다. 일반 diff 리뷰는 직접 근거 부족 |
-| 주어진 diff 리뷰·긴 문서·computer use·장기 도구 세션·글쓰기·사실성 | 근거 부족 | 각각 기존 기준에 같은 입력을 넣어 직접 비교 | AA 종합 지수·출시 데모의 작업 범위 한계 |
+| 주어진 diff 리뷰 | `high`(Terra `high`의 미탐지가 확인될 때) | 댓글이 과하면 6.1 Sol `high` | Frontier Review·Macroscope 모두 모델군 Hard 참고값 |
+| 긴 문서·computer use·장기 도구 세션·글쓰기·사실성 | 6.3 Astra 또는 가이드의 기존 경로 | — | 6.3 Astra가 같은 단가의 후속이다 |
 
 ### 운영 규칙
 
@@ -257,7 +258,7 @@ Reddit에서는 Codex 재시작 뒤 두 모델이 나타났다는 초기 사용 
 
 ## 11. 해석상 한계
 
-- 공식 출시 차트의 일부 절대값과 독립 computer use effort sweep이 빠졌다. Cognition은 공개 행의 Codex 버전·CI가 미확인이고, AA CAI와 구성 평가의 완전한 비용 원표는 추가 확인이 필요하다.
+- 독립 computer use effort sweep이 빠졌다. 공식 출시 차트의 절대값은 12월 25일에 확보했다. Cognition은 공개 행의 Codex 버전·CI가 미확인이고, AA CAI와 구성 평가의 완전한 비용 원표는 추가 확인이 필요하다.
 - Zapier strict pass, Vals avg@3, AA 지수, ARC harness별 점수와 Elo는 각각 다른 척도다. USD/과제와 포함 사용량 배수도 서로 다른 단위다.
 - 11월 18일 공개 페이지 snapshot이다. 벤더가 선정한 사례, HN 댓글, X 인기·최신 검색에서 고른 게시물로 전체 사용자의 실패율을 추정하기 어렵다.
 
@@ -265,20 +266,36 @@ Reddit에서는 Codex 재시작 뒤 두 모델이 나타났다는 초기 사용 
 
 | 자료 | 작업 유형 | 상태 | 확인일 |
 | --- | --- | --- | --- |
-| OpenAI 차트·Cognition FrontierCode 2.0·CursorBench 4.0 | 일반 코딩·업무 자동화·도메인 | Cognition 두 모델의 전 effort 확보. OpenAI 절대값 차트와 CursorBench 동일 조건 원표 대기 | 2026-11-18 |
-| DeepSWE·VulcanBench·SlopCodeBench·AA Coding Agent Index·Terminal-Bench 4.1 | 장기 자율 코딩·터미널 | CAI v2.1 공개 화면과 출시 분석 확인. 동일 Codex 버전의 전 effort 비용·구성 평가 원표 대기 | 2026-11-18 |
-| MacroscopeBench·Bug Hunt Bench | diff 리뷰·저장소 전체 탐색·수정 | Bug Hunt의 6.2 두 모델 `xhigh`·`max` 실행 기록 확인. 직접 diff 리뷰의 탐지·오탐·검토 부담과 같은 조건의 직전 모델 비교 대기 | 2026-11-18 |
-| AA v5.0.1·구성 평가·Epoch | 복합 추론·문서·PDF·사실성 | AA 전 effort 지수·비용 및 AA 출시 분석의 max 환각률 확보. Epoch Astra ECI·실무 평가 확인. Briefcase·GDP.pdf 등 구성 평가별 원표와 사실성의 정확도·비용 대기 | 2026-11-18 |
-| OSWorld·Agents’ Last Exam·Agent Arena·ToneBench | computer use·장기 세션·글쓰기 | ALE·ToneBench와 확인한 Arena 종합 표에서 6.2 결과 미확인. OSWorld 동일 조건 원표 대기 | 2026-11-18 |
-| X·Reddit·GeekNews·Lobsters | 초기 반응·구독 체감 | HN·Reddit·X 공개 후기 확인. GeekNews·Lobsters와 검증 가능한 사용량·장기 재현 자료 대기 | 2026-11-18 |
+| OpenAI 차트·CursorBench | 일반 코딩·도메인 | CursorBench 4.1과 OpenAI 출시 차트의 effort별 값 확보(13절) | 2026-12-25 |
+| VulcanBench·tbench.ai 4.1·AA Coding Agent Index | 장기 자율 코딩·터미널 | 확보(13절). tbench.ai는 `max`만 | 2026-12-25 |
+| DeepSWE·SlopCodeBench·FrontierSWE | 장기 자율 코딩 | 확인한 전체 목록에서 미등재 | 2026-12-25 |
+| MacroscopeBench·Frontier Review·Bug Hunt Bench | 코드 리뷰·저장소 전체 수정 | 확보(13절). Macroscope는 `low`~`high`만 | 2026-12-25 |
+| AA 구성 평가·Epoch | 복합 추론·문서·PDF·사실성 | AA가 deprecated로 표시해 v5.1.1 지수와 비용이 없음. 일부 구성 평가 점수만 남음 | 2026-12-25 |
+| ToneBench·Agents’ Last Exam | 글쓰기·장기 세션 | 확보(ToneBench는 `medium`·`max`만) | 2026-12-25 |
+| Zapier 1.5.3·OSWorld·Agent Arena `max` 외 effort | 업무 자동화·computer use·장기 세션 | Zapier·OSWorld 미등재. Agent Arena는 [Arena 공식 dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)으로 재확인했으며 `max`만 있음 | 2026-12-25 |
+| Reddit·GeekNews·Lobsters | 사용자 반응 | 이번에도 본문 미확인(차단) | 2026-12-25 |
 
-다음 재확인 권장일은 2026-11-24~12-01(D+7~14, 발표일 기준)이다.
+정기 갱신은 끝났다. 다음 실행은 위 미등재 결과의 게시나 가격 변경 때의 **재계산**이다.
 
 ## 13. 이후 변경
 
 | 날짜 | 사건 | 영향 | 근거 |
 | --- | --- | --- | --- |
-| — | — | — | — |
+| 2026-12-25 | 벤치마크 목록 보강 | 권장 변경 없음. OpenAI 내부 GDPval v2는 `low`~`max` 28.9·39.3·45.0·47.8·50.4%, LifeVal은 46.3%·$0.59, 78.9%·$1.56, 83.1%·$2.41, 83.7%·$2.94, 86.1%·$4.23이다. Agent Arena `max` 14.7·$3.60은 6.3 Astra `medium` 21.1·$0.79에 지배당한다 | [[AI/gpt/gpt-model-selection\|선택 가이드]] 3.14절 |
+| 2026-12-25 | D+38 늦은 갱신 | 대부분의 승격은 6.3 Astra로 옮긴다. 주어진 diff 코드 리뷰의 Hard에는 `high`를 남긴다. AA는 이 모델을 deprecated로 표시하고 v5.1.1 지수를 내지 않는다 | 아래 갱신 근거, [[AI/gpt/gpt-model-selection\|선택 가이드]] 3.13절 |
+| 2026-12-11 | GPT-6.3 Astra 출시 | 문서·복합 추론·자동화·터미널 승격을 같은 단가의 6.3 Astra로 바꿨다 | [[AI/gpt/gpt-6-3-astra\|6.3 Astra 보고서]] |
+| 2026-11-26 | 구독 한도 정정 | 출시 때의 과금 실수를 고친 뒤 한도에 40% 더 빨리 도달한다 | [직원 게시물](https://x.com/thsottiaux/status/2125784147889393806) |
+
+### 2026-12-25 갱신 근거
+
+| 평가 | 6.2 Astra | 6.3 Astra | 해석 |
+| --- | --- | --- | --- |
+| Frontier Review `high`(PR당 버그, 95% CI) | 3.83(3.27–4.47)·$1.12 | 2.98(2.52–3.47)·$0.98 | 6.2가 더 많이 찾는다. precision은 79% 대 85% |
+| MacroscopeBench `high` F1 | 83.2·$2.17 | 81.6·$1.07 | 동급. critical recall은 61.9% 대 42.9%, SNR은 2.65 대 3.45 |
+| AA CAI v2.1 `high` | 52.28·$2.37 | 53.58·$2.15 | 6.3이 더 싸고 높다 |
+| AutomationBench-AA 1.5 `max` | 80.4% | 82.4% | 6.3이 높다 |
+
+- 6.3이 6.2를 대체하지 못하는 영역은 코드 리뷰와 Cognition 일반 코딩이다. 일반 코딩은 6.2 Sol을 먼저 쓴다. 코드 리뷰는 잡음이 많으므로 게시 전 검증을 둔다.
 
 ## 최종 평가
 

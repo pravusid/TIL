@@ -328,14 +328,14 @@ Terra에 한정한 운영안이다. 모델군 선택은 [[AI/gpt/gpt-model-selec
 | 일반 코딩·디버깅·리팩터링 | `medium`(범위가 정해진 수정) | 테스트 실패·요구사항 누락 시 `high`, 이후 Sol 비교 | 벤더 가이드·비용 외 제약: Codex 참고값 `high`보다 낮게 시작하되 명확한 검증 조건을 둠 |
 | 장기 자율 코딩·대규모 저장소 | 근거 부족, Sol 유지 | Terra를 쓰면 `high` 별도 평가 | Codex 참고값 Daily=Hard `high`; 대규모 저장소 전용 근거 부족 |
 | 터미널·환경 구축 | `medium`(검증 가능한 간단한 과제) | `high` → `xhigh`, 어려운 과제는 Sol | AA 표준 단독 Daily `medium`·Hard `xhigh`, Codex는 `high` |
-| 코드 리뷰 | 한정 diff `medium` 비용 실험 | 전체 저장소 탐색·수정은 Sol 우선, Terra 고정 시 `max` 자체 평가 | Macroscope F1 81.2·$0.35이나 SNR 3.69는 Sol high 6.93보다 낮음. Bug Hunt medium 7.3/105 대 max 40.7/105(각3회), 낮은 effort 조기 종료·max 관측 폭 12. 직접 리뷰와 전체 수정은 구분(14절) |
+| 코드 리뷰 | `high` | 미탐지가 확인되면 6.2 Astra `high`, 잡음이 문제면 6.1 Sol `high`. 저장소 전체 탐색·수정에는 쓰지 않는다 | Frontier Review `high` 2.78개·$0.16, `medium` 2.40개·$0.12. Macroscope F1 82.3 대 81.2, critical recall 54.8% 대 50.0%. SNR 3.45는 Sol `high` 6.93보다 낮다. Bug Hunt는 `high` 9.7/105로 전체 수정에 부족하다 |
 | 문서·리서치·보고서 산출물 | `medium`(초안) | 근거·인용 누락 시 `xhigh`보다 Sol을 먼저 비교 | Terra 단독 GDPval·Briefcase는 `medium`/`xhigh`이나 모델군 품질 하한 미달 |
-| 긴 문서·다수 PDF 종합 | `medium` | 전체 기준 누락 시 Sol로 전환 | GDP.pdf 단독 Daily=Hard `medium`. AA-LCR는 `low`이나 다른 유형 |
+| 긴 문서·다수 PDF 종합 | `medium` | 전체 기준 누락 시 6.2 Sol `xhigh` | GDP.pdf v1.1 `medium` 41.8%·$0.037, `max` 42.6%·$0.139. effort를 올려도 이득이 작다 |
 | 사실 정확성이 중요한 질의 | Sol 유지 | 입력 자료 기반의 제한된 비교는 Terra `medium` → `xhigh`+외부 검증 | 벤치마크 충돌: AA-Omniscience v1.1 단독 `low`/`xhigh`, 공식 오류 유도 단독 `medium`/`xhigh`다. 오류율과 지식 회수 능력을 구분한다 |
 | 글쓰기 | `low`(제공 자료 기반 대본 초안) | 독자·문체·기술 정확도 기준 미달 시 기존 글쓰기 모델 비교 | ToneBench 10개 대본×5회에서 전 effort Elo 범위 겹침. 단독 규칙 `max` 대신 평가자의 `low` 선택을 채택. 일반 기술 문서는 같은 입력으로 별도 검증 |
 | 업무 자동화·도구 사용 | `medium`(결과 검증 가능) | assertion 실패 시 Sol, 비용 실험은 `xhigh` | 단독 AA `medium`/`xhigh`, ALE v1 Daily=Hard `medium`. SaaS 자동화의 기존 품질 하한은 Sol |
 | computer use | `high`(결과 검증 가능한 작업) | 오류 반복 시 Sol `medium` → `high`·`max`, Terra 안에서는 `xhigh` 비교 | 공식 OSWorld 2.1 단독 Daily `high`·Hard `xhigh`. 독립 검증은 대기 |
-| 장기 도구 세션·역할 분리 | 근거 부족 | 기존 Sol 유지 | 장기 세션 직접 자료 미확보 |
+| 장기 도구 세션·역할 분리 | 비용 우선이면 `medium` 자체 평가 | 미완료가 남으면 6.3 Astra `medium` | Agent Arena 12월 23일 IPS `medium` 6.7·$0.18, `max` 13.6·$0.97. `max`는 6.3 Astra `medium` 21.1·$0.79에 지배당한다 |
 | 복합 추론·설계 | Sol 유지 | Terra 비용 실험은 `medium` → `high` | 새 AA Index v5.0.1 단독 `medium`/`xhigh`(+최후 `max`), 모델군에서는 Terra `max`가 Sol `xhigh`에 지배당함. 종합 지수·공식 시작점 채택 |
 | 대량·단순·자동 검증 처리 | `low` 또는 `medium` | Luna에서 검증 실패가 반복될 때 Terra `medium` 비교 | Luna는 더 저렴함. Terra를 일괄 대체 기본값으로 두지 않음 |
 
@@ -382,11 +382,13 @@ Terra에 한정한 운영안이다. 모델군 선택은 [[AI/gpt/gpt-model-selec
 
 | 날짜 | 사건 | 영향 | 근거 |
 | --- | --- | --- | --- |
+| 2026-12-25 | 벤치마크 목록 보강 | 장기 도구 세션 Hard였던 `max`를 뺐다. Ramp SWE-Bench v2 `high`는 native harness 70.4%·$0.46으로 6.2 Sol 73.4%·$1.05에 가깝지만 bash harness에서는 60.6% 대 72.4%다. Codex에서의 비용 우선 코딩 후보로 한정한다 | [[AI/gpt/gpt-model-selection\|선택 가이드]] 3.14절 |
 | 2026-10-27 | 초판의 차단 출처를 `agent-browser` 일반 창으로 재조회 | GeekNews·Reddit 확인 범위 보강. 공식 차트는 500·Cloudflare로 미확보, Lobsters 관련 글 미확보. 수치·모델 권장 변경 없음 | [GeekNews](https://news.hada.io/topic?id=36059), [Reddit](https://www.reddit.com/r/codex/comments/1xg4eqq/introducing_gpt61_terra/), 9·11·12절 |
 | 2026-10-27 | Browser Use Chrome 확장으로 공식 차트 6종·Lobsters 재조회 | 143개 점수·비용 표시값, 공식 모델군·Terra 단독 12개 단위 계산. 검증 가능한 computer use Terra `medium` → `high`, 과학 승격에 Terra `max` 추가 | 2·10절, [[AI/gpt/gpt-model-selection\|선택 가이드]] 3.7절 |
 | 2026-10-28 | HN 모델 선택 설명·후속 답글 보강 | 모델 크기·effort·multi-agent 수 구분, API·구독 관점과 기술 문서 권고 유보를 추가. 벤치마크 수치·목적별 모델/effort 권장 변경 없음 | [원 댓글](https://news.ycombinator.com/item?id=50249160), [기술 문서 답글](https://news.ycombinator.com/item?id=50250664), [일반화 한계](https://news.ycombinator.com/item?id=50252944) |
 | 2026-11-10 | D+15 갱신, 12절 전 행 재조회 | Macroscope 직접 리뷰 `medium` 추가, ToneBench 대본 초안 `medium` → `low`. AA v5.0.1은 초판 v4.3.2와 분리. Codex·Fast·구독·지역 조건 보강. 범용 Sol·computer use `high` 유지 | 14절, [MacroscopeBench](https://macroscope.com/benchmark), [ToneBench](https://benchmark.towardsai.com/thinking/codex-gpt-6-1-terra.html), [VulcanBench](https://vulcanbench.com/benchmarks/swe-v4-gpt61-terra-v329.html) |
 | 2026-11-10 | Bug Hunt Bench와 Macroscope SNR를 반영한 리뷰 재검토 | Terra medium의 역할을 한정 diff 비용 실험으로 축소. 범용 리뷰는 Sol high, Terra max는 전체 탐색·수정의 별도 자체 평가 후보 | 14절 Bug Hunt, [[AI/gpt/gpt-model-selection\|선택 가이드]] 3.8절 |
+| 2026-12-25 | GPT-6.3 갱신에 맞춘 재계산. Frontier Review, AA v5.1.1, tbench·ARC 재확인 | 코드 리뷰를 비용 실험에서 모델군 Daily `high`로 올렸다. Frontier Review에서 PR당 2.78개(95% CI 2.32–3.27)·$0.16으로 6.1 Sol `high` 1.75개(1.42–2.08)·$0.32보다 많이 찾는다. 긴 PDF Daily는 `medium`이다(GDP.pdf v1.1 41.8%·$0.037). Zapier 1.5.3 pass^5는 `max` 24%·$0.19로 낮아 자동화 기본값으로 쓰지 않는다. ARC 결과와 OSWorld 독립 결과는 없다 | [Frontier Review](https://capy.ai/research/frontier-review), [[AI/gpt/gpt-model-selection\|선택 가이드]] 3.13절 |
 
 ## 14. 2026-11-10 갱신 근거
 

@@ -15,9 +15,9 @@ aliases:
 > [!abstract] TLDR
 >
 > - **출처:** [OpenAI 출시 발표](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [API 모델 문서](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6.2 system card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol), [Artificial Analysis Sol](https://artificialanalysis.ai/models/gpt-6-2-sol), [Zapier AutomationBench 1.0.6](https://zapier.com/benchmarks), [Vals AI](https://www.vals.ai/benchmarks/vals_index), [ARC Prize Sol](https://arcprize.org/results/openai-gpt-6-2-sol), [Hacker News 출시 토론](https://news.ycombinator.com/item?id=50535230), [Cognition FrontierCode](https://cognition.com/frontiercode), [AA 출시 분석](https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol/), [Plotly 평가](https://plotly.com/blog/gpt-6-2-sol-plotly-data-analytics-bench/), [X 사용자 후기](https://x.com/asindexai/status/2123052113370681693), [X 지시 준수 퇴행 주장](https://x.com/Howaboua/status/2124154099264348534), [Bug Hunt 실행 기록](https://github.com/phuryn/bug-hunt-bench/blob/main/results/run-notes.md#gpt-62-sol-max-effort---mean-of-3)
-> - **원문 기준:** 2026-11-17 출시, 2026-11-18 KST 초판 및 추가 확인(D+1, 달력일). AA Intelligence Index v5.0.1, Zapier AutomationBench 1.0.6, Vals Index v2.2, ARC-AGI-2·3.
+> - **원문 기준:** 2026-11-17 출시, 2026-11-18 KST 초판 및 추가 확인(D+1, 달력일). AA Intelligence Index v5.0.1, Zapier AutomationBench 1.0.6, Vals Index v2.2, ARC-AGI-2·3. 2026-12-25 갱신(D+38, 권장 D+7~14보다 늦음). 갱신값은 13절에 따로 둔다.
 > - **주제:** GPT-6.2 Sol의 API·구독 운영, 공식·독립 평가, effort별 비용과 승격 기준
-> - **핵심 결론:** 범용 시작은 Sol `medium`, 검증 실패 시 `high`를 비교한다. Cognition에서 추가 코딩 품질이 필요하면 Sol `max`를 비교한다. 저장소 Q&A·장기 코딩은 CAI의 성능 하락을 고려해 직전 모델도 비교한다.
+> - **핵심 결론:** 범용 시작은 Sol `medium`, 검증 실패 시 `high`를 비교한다. Cognition에서 추가 코딩 품질이 필요하면 Sol `max`를 비교한다. 장기 코딩도 `medium`에서 시작하고, 코드베이스 질의응답이 중심일 때만 직전 모델과 비교한다. 터미널은 `high`, 글쓰기는 `low`에서 시작한다.
 > - **적용 조건:** API Standard 비용, 벤치마크별 harness·fallback·표본 조건을 확인한다. Work·Codex의 기본 effort와 최종 산출물 검증은 별도로 적용한다.
 
 ## 결론
@@ -68,10 +68,10 @@ Standard, 요청 입력 272K 이하, 100만 토큰당 USD. 캐시 쓰기는 30�
 | FrontierCode 2.0 | OpenAI 본문은 두 모델 `max`가 0.5%p 차이·약 1/5 비용이라고 발표했다 | Cognition의 현재 표는 0.4%p 차이·48.2% 동률 통과율이다. 5절 참조 |
 | Agents’ Last Exam | Astra는 GPT-6 Astra 대비 +5.2%p·1/3 미만 비용, Fable 5.2 대비 +5.5%p·약 5% 비용 | 장기 전문 업무. 발표의 Fable 결과는 fallback이 실행된 9과제 제외 |
 | GDPval v2 | Astra +6.2%p 및 출력 토큰 22% 감소. Sol +5.3%p | 각 직전 모델 대비. OpenAI 내부 지표 |
-| LifeVal | Sol이 GPT-6 Astra보다 높은 점수, 비용 약 1/7 | 일상 과제 평가. effort별 값 미확보 |
+| LifeVal | Sol이 GPT-6 Astra보다 높은 점수, 비용 약 1/7 | 일상 과제 평가. effort별 값은 13절 |
 | Terminal-Bench-Science 0.1 | Astra가 GPT-6 Astra 대비 +9%p, 비용 1/3 미만 | OpenAI chart 기준. Vals·AA의 별도 harness 결과와 분리 |
 | Harvey LAB-AA v1.1 | Astra가 Claude Fable 5.2 대비 완전 통과율 2배 초과, 비용 약 1/6 | 중대한 환각 없이 모든 채점 기준을 충족하는 비율 |
-| AA-3D | Astra 1,318 · Fable 5.2 1,271 · Sol 1,259 Elo | AA-3D v1.0, 오프라인 Stirrup·55과제·사람의 블라인드 선호 투표. 95% 구간은 Astra [1286, 1349], Sol [1231, 1288]로 겹친다. [AA 원표](https://artificialanalysis.ai/evaluations/aa-3d) |
+| AA-3D(출시 시점) | Astra 1,318 · Fable 5.2 1,271 · Sol 1,259 Elo | 12월 25일 현재 Fable 5.2 1,208 · Sol 1,281이고 6.2 Astra 행은 없다. AA-3D v1.0, 오프라인 Stirrup·55과제·사람의 블라인드 선호 투표. 95% 구간은 Astra [1286, 1349], Sol [1231, 1288]로 겹친다. [AA 원표](https://artificialanalysis.ai/evaluations/aa-3d) |
 | AA-AnalystAgent | Astra 62.5% | OpenAI 본문 단일 사례의 5회 모두 맞힌 문항 비율 |
 
 [OpenAI 출시 발표](https://openai.com/index/introducing-gpt-6-2-astra-sol/)의 설명과 [LifeVal 평가 소개](https://openai.com/index/lifeval/)를 확인했다. OpenAI 출시 차트의 절대 점수·작업당 비용은 접근 확인 화면에서 확보하지 못했다. Cognition과 AA 원표를 확인한 항목은 4~6절에 반영했다. 본문에 없는 effort·harness·예산·CI는 확인하지 못했다. 공개 ALE 리더보드는 v1.1이며 두 6.2 모델의 행을 확보하지 못했다. 원문에 인용된 Fable 결과를 공개 v1.1 행과 합산하지 않았다.
@@ -262,11 +262,16 @@ Reddit에서는 Codex 재시작 뒤 두 모델이 나타났다는 초기 사용 
 | --- | --- | --- | --- |
 | 일반 코딩·디버깅·리팩터링 | `medium` | 동일 입력에서 테스트·요구사항 실패 시 `high`를 비교하고, 실패가 계속되면 `max` | Cognition의 Daily=Hard는 `medium`, 최후는 `max`. `high`는 벤더 권장 용도와 고정 `max` 대비 비용을 고려한 중간 실험 |
 | 업무 자동화·도구 사용 | `medium` | 단계 실패 원인을 확인한 뒤 `high` 비교. 최종 assertion 미충족이 반복되면 Astra `high` | Zapier 단독 Daily=Hard `medium`. `high`는 1.07%p 차이로 동급 기준 안의 조건부 실험 |
-| 터미널·환경 구축 | `xhigh` 비교 | 환경과 시간 예산이 충분하고 verifier 실패가 남으면 `max` | Vals 직접 근거는 `max`만. 시작점은 직전 모델의 운영안을 인접 근거로 사용 |
+| 터미널·환경 구축 | `high` | verifier 실패가 남으면 6.3 Astra `high`. Sol에 머물러야 하면 `max` | AA TB 4.1 단독 Daily=Hard `high`. `max` 60.1%·$1.29는 6.3 Astra `medium` 60.6%·$1.26에 지배당한다 |
+| 장기 자율 코딩·대규모 저장소 | `medium` | 테스트·요구사항 실패 시 `xhigh`, 이후 6.3 Astra `high` | VulcanBench `medium`이 6.1 Sol보다 높고 싸고 빠르다. 코드베이스 질의응답이 중심이면 6.1 Sol과 비교한다 |
+| 글쓰기 | `low` | 반려되면 effort 대신 6.3 Astra `medium` | ToneBench에서 `low`가 가장 높고 싸다 |
+| 긴 문서·다수 PDF 종합 | `xhigh`(Terra `medium` 실패 후) | — | GDP.pdf v1.1 단독 Daily=Hard `xhigh` 45.2%·$0.12 |
 | 복합 추론·설계 | `medium` | 증거·테스트 실패 시 `high`, 이후 `max`를 실패 과제에서 비교 | AA 단독 참고 Daily `medium`·Hard `high`·최후 `max`. ARC Standard는 별도 확인 |
 | 대량·단순·자동 검증 처리 | `low` 비용 실험, 일반 승격 `medium` | Terra `medium`에서 검증 실패한 과제로 `low`의 형식·내용 통과를 비교 | AA 지수 41·$0.18 대 Terra `medium` 38·$0.17. Zapier에서 `low`는 `medium`보다 8.98%p 낮아 자동화 Daily는 `medium` |
 | 저장소 전체 결함 탐색·수정 | `xhigh`(기존 Sol 경로와 같은 저장소에서 비교) | 확인된 결함이 남으면 `max` 비교 | Bug Hunt 단독 규칙 참고값은 `max`이나 두 설정만 측정했다. 저비용 시작은 `xhigh`, 일반 diff 리뷰는 직접 근거 부족 |
-| 주어진 diff 리뷰·긴 문서·computer use·장기 도구 세션·글쓰기·사실성 | 근거 부족 | 직접 평가나 자체 holdout 과제 확보 시 비교 | 출시 본문·지수의 작업 범위 차이 |
+| 주어진 diff 리뷰 | `high`(Terra를 쓰지 않을 때) | 미탐지가 확인되면 6.2 Astra `high` | Frontier Review 2.57개·$0.34는 Terra `high` 2.78개·$0.16과 구간이 겹치고 더 비싸다 |
+| 문서 산출물 | `high` | 근거·인용 누락 시 `xhigh`, 이후 6.3 Astra `high`. 단일 산출물·데이터 분석은 6.1 Sol `high`와 비교 | Briefcase 전 effort와 GDPval v2 `high` 이상에서 6.1 Sol보다 높다. GDPval-AA `max`는 6.1이 높다 |
+| computer use·장기 도구 세션·사실성 | 기본으로 쓰지 않음 | 장기 도구 세션은 6.3 Astra `medium`, 사실성은 6.1 Sol `high` | Agent Arena `max` 12.2·$1.06이 6.3 Astra `medium` 21.1·$0.79에 지배당함. Omniscience 환각률이 6.1보다 높음. OSWorld 미등재 |
 
 ### 운영 규칙
 
@@ -277,7 +282,7 @@ Reddit에서는 Codex 재시작 뒤 두 모델이 나타났다는 초기 사용 
 
 ## 11. 해석상 한계
 
-- 공식 출시 차트의 일부 절대값과 독립 computer use effort sweep이 빠졌다. Cognition은 공개 행의 Codex 버전·CI가 미확인이고, AA CAI와 구성 평가의 완전한 비용 원표는 추가 확인이 필요하다.
+- 독립 computer use effort sweep이 빠졌다. 공식 출시 차트의 절대값은 12월 25일에 확보했다. Cognition은 공개 행의 Codex 버전·CI가 미확인이고, AA CAI와 구성 평가의 완전한 비용 원표는 추가 확인이 필요하다.
 - Zapier strict pass, Vals avg@3, AA 지수, ARC harness별 점수와 Elo는 각각 다른 척도다. USD/과제와 포함 사용량 배수도 서로 다른 단위다.
 - 11월 18일 공개 페이지 snapshot이다. 벤더가 선정한 사례, HN 댓글, X 인기·최신 검색에서 고른 게시물로 전체 사용자의 실패율을 추정하기 어렵다.
 
@@ -285,23 +290,57 @@ Reddit에서는 Codex 재시작 뒤 두 모델이 나타났다는 초기 사용 
 
 | 자료 | 작업 유형 | 상태 | 확인일 |
 | --- | --- | --- | --- |
-| OpenAI 차트·Cognition FrontierCode 2.0·CursorBench 4.0 | 일반 코딩·업무 자동화·도메인 | Cognition 두 모델의 전 effort 확보. OpenAI 절대값 차트와 CursorBench 동일 조건 원표 대기 | 2026-11-18 |
-| DeepSWE·VulcanBench·SlopCodeBench·AA Coding Agent Index·Terminal-Bench 4.1 | 장기 자율 코딩·터미널 | CAI v2.1 공개 화면과 출시 분석 확인. 동일 Codex 버전의 전 effort 비용·구성 평가 원표 대기 | 2026-11-18 |
-| MacroscopeBench·Bug Hunt Bench | diff 리뷰·저장소 전체 탐색·수정 | Bug Hunt의 6.2 두 모델 `xhigh`·`max` 실행 기록 확인. 직접 diff 리뷰의 탐지·오탐·검토 부담과 같은 조건의 직전 모델 비교 대기 | 2026-11-18 |
-| AA v5.0.1·구성 평가·Epoch | 복합 추론·문서·PDF·사실성 | AA 전 effort 지수·비용 및 AA 출시 분석의 max 환각률 확보. Briefcase·GDP.pdf 등 구성 평가별 원표와 사실성의 정확도·비용 대기 | 2026-11-18 |
-| OSWorld·Agents’ Last Exam·Agent Arena·ToneBench | computer use·장기 세션·글쓰기 | ALE·ToneBench와 확인한 Arena 종합 표에서 6.2 결과 미확인. OSWorld 동일 조건 원표 대기 | 2026-11-18 |
-| X·Reddit·GeekNews·Lobsters | 초기 반응·구독 체감 | HN·Reddit·X 공개 후기 확인. GeekNews·Lobsters와 검증 가능한 사용량·장기 재현 자료 대기 | 2026-11-18 |
+| OpenAI 차트·CursorBench | 일반 코딩·도메인 | CursorBench 4.1과 OpenAI 출시 차트의 effort별 값 확보(13절) | 2026-12-25 |
+| VulcanBench·tbench.ai 4.1·AA Coding Agent Index | 장기 자율 코딩·터미널 | 확보(13절). tbench.ai는 `max`만 | 2026-12-25 |
+| DeepSWE·SlopCodeBench·FrontierSWE | 장기 자율 코딩 | 확인한 전체 목록에서 미등재 | 2026-12-25 |
+| MacroscopeBench·Frontier Review·Bug Hunt Bench | 코드 리뷰·저장소 전체 수정 | 확보(13절). Macroscope는 `low`~`high`만 | 2026-12-25 |
+| AA 구성 평가·Epoch | 복합 추론·문서·PDF·사실성 | v5.1.1 전 effort 점수·비용 확보. GDPval-AA는 `max`만, AA-LCR는 미등재 | 2026-12-25 |
+| ToneBench·Agents’ Last Exam | 글쓰기·장기 세션 | 확보(전 effort) | 2026-12-25 |
+| Zapier 1.5.3·OSWorld·Agent Arena `max` 외 effort | 업무 자동화·computer use·장기 세션 | Zapier·OSWorld 미등재. Agent Arena는 [Arena 공식 dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)으로 재확인했으며 `max`만 있음 | 2026-12-25 |
+| Reddit·GeekNews·Lobsters | 사용자 반응 | 이번에도 본문 미확인(차단) | 2026-12-25 |
 
-다음 재확인 권장일은 2026-11-24~12-01(D+7~14, 발표일 기준)이다.
+정기 갱신은 끝났다. 다음 실행은 위 미등재 결과의 게시나 가격 변경 때의 **재계산**이다.
 
 ## 13. 이후 변경
 
 | 날짜 | 사건 | 영향 | 근거 |
 | --- | --- | --- | --- |
-| — | — | — | — |
+| 2026-12-25 | 벤치마크 목록 보강 | 문서 산출물을 비교 후보에서 모델군 Daily `high`·Hard `xhigh`로 올렸다. 문서·일상 과제에는 `low`를 쓰지 않는다 | 아래 갱신 근거, [[AI/gpt/gpt-model-selection\|선택 가이드]] 3.14절 |
+| 2026-12-25 | D+38 늦은 갱신 | 장기 코딩 Daily를 6.1 Sol에서 6.2 Sol `medium`으로, 터미널 시작을 `high`로, 글쓰기 시작을 `low`로, 긴 PDF 승격을 `xhigh`로 정했다. 저장소 전체 결함 수정은 `xhigh`부터 쓴다 | 아래 갱신 근거, [[AI/gpt/gpt-model-selection\|선택 가이드]] 3.13절 |
+| 2026-11-26 | 구독 한도 정정 | 출시 때의 과금 실수를 고친 뒤 한도에 25% 더 빨리 도달한다. 11월 17~25일의 사용량 후기는 현재 근거로 쓰지 않는다 | [직원 게시물](https://x.com/thsottiaux/status/2125784147889393806) |
+
+### 2026-12-25 갱신 근거
+
+AA는 v5.1.1이라 본문의 v5.0.1과 점수를 빼지 않는다. AA 구성 평가 비용은 과제당 반복 전체의 합이다. 각 칸은 점수 / 비용이다.
+
+| 평가 | `low` | `medium` | `high` | `xhigh` | `max` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AA Intelligence Index v5.1.1 | 35.9 / $0.22 | 47.9 / $0.47 | 51.1 / $0.65 | 51.8 / $0.73 | 53.8 / $1.14 |
+| AA CAI v2.1 (Codex 0.166.0) | 37.2 / $0.33 | 45.4 / $0.57 | 47.5 / $0.76 | 49.8 / $0.90 | 48.6 / $1.22 |
+| AA Terminal-Bench 4.1 | 37.9 / $0.35 | 53.5 / $0.68 | 58.1 / $0.77 | 55.1 / $0.93 | 60.1 / $1.29 |
+| AA-Briefcase Elo | 1229 / $0.18 | 1491 / $0.52 | 1539 / $0.79 | 1571 / $1.01 | 1607 / $1.57 |
+| GDP.pdf v1.1 All-pass | 40.0 / $0.03 | 41.2 / $0.06 | 42.8 / $0.09 | 45.2 / $0.12 | 44.8 / $0.16 |
+| VulcanBench v4 | 88.44 / $0.23 | 88.94 / $0.33 | 88.86 / $0.41 | 89.01 / $0.46 | 88.74 / $0.55 |
+| Frontier Review(PR당 버그) | 1.40 / $0.10 | 2.32 / $0.23 | 2.57 / $0.34 | 2.70 / $0.42 | — |
+| Bug Hunt(105개 중 수정) | 36.0 / $1.96 | 45.7 / $3.22 | 49.7 / $4.14 | 49.0 / $3.89 | 54.7 / $7.00 |
+| ToneBench Elo | 1,994 / $0.053 | 1,961 / $0.057 | 1,948 / $0.073 | 1,935 / $0.099 | 1,930 / $0.27 |
+
+- **6.1 Sol 대비:** VulcanBench `medium`에서 6.1 Sol은 86.44·22/23·$0.40·10.6분이고 6.2 Sol은 23/23·4.4분이다. [tbench.ai](https://www.tbench.ai/?version=4.1) `max`는 61.5% ±2.8 대 60.9% ±3.0으로 동급이고 비용은 $1.06 대 $1.92다.
+- **6.1 Sol이 나은 영역:** CAI의 코드베이스 질의응답(SWE-Atlas) `max`는 46.24 대 59.95다. GDPval-AA `max`는 1552 대 1613, Omniscience `high` 환각률은 60.0% 대 49.0%다.
+- **글쓰기:** effort를 올려도 ToneBench 점수가 오르지 않는다. 창작 선호 투표인 Arena Creative Writing에서는 `max` 1389로 6.1 Sol 1420보다 낮다.
+- **OpenAI 출시 차트의 effort별 값(내부 측정, CI 없음):**
+
+| 평가 | `low` | `medium` | `high` | `xhigh` | `max` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GDPval v2 / 출력 토큰 | 23.1 / 2.0k | 34.8 / 4.7k | 42.7 / 12.4k | 45.0 / 18.8k | 46.9 / 33.4k |
+| 6.1 Sol GDPval v2 / 출력 토큰 | 28.8 / 4.7k | 35.1 / 10.9k | 40.2 / 19.7k | 40.0 / 24.4k | 41.5 / 40.4k |
+| LifeVal / 비용 | 25.3 / $0.09 | 70.3 / $0.38 | 80.8 / $0.65 | 82.6 / $0.88 | 83.8 / $1.27 |
+| 6.1 Sol LifeVal / 비용 | 66.8 / $0.52 | 75.5 / $0.73 | 77.1 / $0.88 | 77.8 / $0.96 | 79.5 / $1.27 |
+
+- **실제 저장소 코딩:** [Ramp SWE-Bench v2](https://labs.ramp.com/swebench/v2) `high`는 native harness 73.4%·$1.05, 6.1 Sol 59.6%·$0.74다. 500과제 1회다.
 
 ## 최종 평가
 
-**검증 가능한 일반 코딩·업무 자동화는 `medium`에서 시작하고, 누락이나 테스트 실패가 남으면 `high`를 비교한다.** 터미널과 복합 추론의 `max`는 과제별 측정 근거가 있다. 신규 직접 리뷰·글쓰기·PDF 결과를 확보하기 전에는 해당 작업의 기존 경로와 같은 입력으로 비교한다.
+**검증 가능한 일반 코딩·업무 자동화는 `medium`에서 시작하고, 누락이나 테스트 실패가 남으면 `high`를 비교한다.** 장기 코딩은 `medium`, 터미널은 `high`, 글쓰기는 `low`에서 시작한다. 문서 산출물은 `high`에서 시작한다. 코드베이스 질의응답, 단일 산출물·데이터 분석, 사실 질의는 6.1 Sol이 나은 평가가 있어 같은 입력으로 비교한다.
 
 관련 문서 [[AI/gpt/gpt-model-selection|ChatGPT 모델·effort 선택 가이드]], [[AI/gpt/gpt-6-1-sol|GPT-6.1 Sol]], [[AI/gpt/gpt-6-2-astra|GPT-6.2 Astra]], [[AI/ai-benchmarks|AI Benchmarks]]

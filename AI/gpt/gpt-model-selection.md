@@ -14,33 +14,33 @@ aliases:
 
 > [!abstract] TLDR
 >
-> - **출처:** [[AI/gpt/gpt-6-2-sol|GPT-6.2 Sol 보고서]], [[AI/gpt/gpt-6-2-astra|GPT-6.2 Astra 보고서]], [[AI/gpt/gpt-6-1-terra|GPT-6.1 Terra 보고서]], [[AI/gpt/gpt-6-1-sol|GPT-6.1 Sol 보고서]], [[AI/gpt/gpt-6-sol-luna|GPT-6 Sol·Luna 보고서]], [[AI/gpt/gpt-6-astra|GPT-6 Astra 보고서]], [OpenAI 출시 발표](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [AA Astra](https://artificialanalysis.ai/models/gpt-6-2-astra)·[Sol](https://artificialanalysis.ai/models/gpt-6-2-sol), [Zapier](https://zapier.com/benchmarks), [Vals AI](https://www.vals.ai/benchmarks/vals_index), [Cognition](https://cognition.com/frontiercode). 앞선 측정의 개별 출처는 3절에 남겨 둔다.
-> - **원문 기준:** 2026-11-18 GPT-6.2 출시 초판 및 조기 갱신(D+1). 현재 모델군 GPT-6.2 Astra·GPT-6.2 Sol·GPT-6.1 Terra·GPT-6 Luna. 시점별 출처는 3절, 가격은 2026-11-18 확인.
+> - **출처:** [[AI/gpt/gpt-6-3-astra|GPT-6.3 Astra 보고서]], [[AI/gpt/gpt-6-2-sol|GPT-6.2 Sol 보고서]], [[AI/gpt/gpt-6-2-astra|GPT-6.2 Astra 보고서]], [[AI/gpt/gpt-6-1-terra|GPT-6.1 Terra 보고서]], [[AI/gpt/gpt-6-1-sol|GPT-6.1 Sol 보고서]], [[AI/gpt/gpt-6-sol-luna|GPT-6 Sol·Luna 보고서]], [[AI/gpt/gpt-6-astra|GPT-6 Astra 보고서]], [GPT-6.3 Astra 출시 발표](https://openai.com/ko-KR/index/introducing-gpt-6-3-astra/), [GPT-6.2 출시 발표](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [CursorBench](https://cursor.com/cursorbench), [AA Codex CAI](https://artificialanalysis.ai/agents/coding-agents/codex), [AA Astra](https://artificialanalysis.ai/models/gpt-6-2-astra)·[Sol](https://artificialanalysis.ai/models/gpt-6-2-sol), [Zapier](https://zapier.com/benchmarks), [Vals AI](https://www.vals.ai/benchmarks/vals_index), [Cognition](https://cognition.com/frontiercode). 앞선 측정의 개별 출처는 3절에 남겨 둔다.
+> - **원문 기준:** 2026-12-25 갱신(GPT-6.3 Astra D+14, GPT-6.2 Astra·Sol D+38). 현재 모델군 GPT-6.3 Astra·GPT-6.2 Sol·GPT-6.1 Terra·GPT-6 Luna. 직접 평가가 남은 작업에만 GPT-6.1 Sol·GPT-6.2 Astra·GPT-6 Astra를 쓴다. 시점별 출처는 3절, 가격은 2026-12-25 확인(변경 없음).
 > - **주제:** 작업 유형별 OpenAI GPT 모델·effort 선택
-> - **핵심 결론:** 범용 Daily·Hard는 GPT-6.2 Sol `medium`·`high`로 바꾼다. Zapier 업무 자동화는 Sol `medium`에서 시작하고 어려운 과제에 Astra `high` → `max`를 비교한다. 터미널은 6.2 Sol `max`를 Hard로, 6.2 Astra `max`를 최후 승격으로 둔다. 코드 리뷰·computer use·글쓰기의 기존 Daily와 대량 처리 Luna `medium`은 근거 확보 범위에 따라 유지한다.
-> - **적용 조건:** API 작업당 비용과 공개 벤치마크 기준이다. 최신 판단은 3.9~3.11절, 유지된 설정은 해당 행의 기존 평가를 따른다. 실제 도입은 동일 입력의 완전 해결률·성공 건당 비용·사람의 수정 부담을 확인한다.
+> - **핵심 결론:** 범용 Daily·Hard는 GPT-6.2 Sol `medium`·`high`를 유지한다. 장기 코딩과 터미널의 시작점도 6.2 Sol(`medium`, `high`)로 옮기고, 품질 승격은 GPT-6.3 Astra `high` → `xhigh`로 쓴다. 코드 리뷰는 GPT-6.1 Terra `high`, 긴 PDF는 Terra `medium`, 글쓰기는 6.2 Sol `low`에서 시작한다. 문서 산출물은 6.2 Sol `high`로, 장기 도구 세션은 6.3 Astra `medium`으로 바꾼다. 사실 질의는 GPT-6.1 Sol `high`를 유지한다. 대량 처리는 GPT-6 Luna `medium`이다. persistent 모드는 effort 단계가 아닌 장시간 목표용 별도 실험이다.
+> - **적용 조건:** API 작업당 비용과 공개 벤치마크 기준이다. 최신 판단은 3.13·3.14절, 유지된 설정은 해당 행의 기존 평가를 따른다. 실제 도입은 동일 입력의 완전 해결률·성공 건당 비용·사람의 수정 부담을 확인한다.
 
 ## 1. 현재 권장안
 
 ### 1.1 작업 유형별 선택
 
-2026-11-18 출시 비교는 3.9절, 추가 원표와 재계산은 3.10절에 둔다. 6.2 직접 비교가 부족한 행은 3.1~3.8절의 비교 단위와 설정을 따른다.
+2026-12-25 갱신과 현 모델군 재계산은 3.13절, 같은 날 벤치마크를 보강해 문서 산출물과 장기 도구 세션을 바꾼 근거는 3.14절, 2026-12-13 GPT-6.3 Astra 출시 비교는 3.12절에 둔다. 2026-11-18 출시 비교는 3.9절, 추가 원표와 재계산은 3.10절이다. 직접 비교가 부족한 행은 3.1~3.8절의 비교 단위와 설정을 따른다.
 
 | 그룹 | 작업 유형 | Daily | Hard | 최후 승격 | 규칙 참고값 | 근거 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 코딩 | 일반 코딩·디버깅·리팩터링 | GPT-6.2 Sol `medium` | GPT-6.2 Sol `high`(검증 실패 시 비교) | GPT-6.2 Sol `max` | Cognition FrontierCode 2.0: 현 모델군·Sol 단독 Daily=Hard Sol `medium`, 최후 Sol `max` | 벤더 가이드·비용 외 제약. Sol `high`는 `medium`보다 +1.4%p로 동급 기준 안이어서 실패 과제에서만 시험한다. `xhigh` 통과율은 `high`와 같다. Sol `max`와 Astra `max`는 통과율 48.2%로 같고 $1.29 대 $5.97이라 자동 Astra 승격은 제외한다(3.10절) |
-| 코딩 | 장기 자율 코딩·대규모 저장소 | GPT-6.1 Sol `medium` | GPT-6.1 Sol `high` | GPT-6.1 Sol `xhigh` | DeepSWE·VulcanBench: 기존 참고값 유지 / AA CAI v1.5: 과거 기록 / CAI v2.0 Terra 단독: Daily=Hard `high`(모델군 공통 버전 근거 부족) | 표본 한계·harness 차이: DeepSWE·VulcanBench의 기존 Sol 권장을 유지한다. 새 CAI v2.0은 Terra Codex 0.163.0, Sol 0.154.0, Astra 0.151.0~0.153.4로 동일 버전 모델군 비교가 아니다. Terra 단독 `high` 46.28·$0.5440, `xhigh` 48.22·$0.6908, `max` 48.10·$1.2404이며, v1.5 점수와 증감을 계산하지 않는다. 대규모 저장소의 Sol 대체 근거는 부족하다. AA CAI v2.1 출시 분석에서 6.2 Sol `max`가 직전 Sol보다 3점 낮고 SWE-Atlas-QnA-AA는 14점 낮았다. 코드 변경 점수 개선만으로 저장소 이해·장기 운영까지 바꾸기 어려워 기존 경로를 유지한다(3.10절) |
-| 코딩 | 터미널·환경 구축 | GPT-6.1 Sol `xhigh` | GPT-6.2 Sol `max` | GPT-6.2 Astra `max` | Vals TB 4.0 모델군 Daily=Hard 6.2 Sol `max`, 최후 6.2 Astra `max` | 표본 한계·비용 외 제약. Vals는 max 비교만 있어 시작점은 직전 AA·Codex의 xhigh 근거를 유지. Vals 6.2 Sol이 6.1 Sol max 대비 +5.56%p·$1.13 vs $1.72. Astra 6.2 max는 +2.52%p·$4.69라 Sol을 먼저 비교한다. 시간 예산 8시간을 일반 실행의 timeout으로 이전하지 않는다 |
-| 코딩 | 코드 리뷰 | GPT-6.1 Sol `high` | Sol `xhigh`(저장소 전체 탐색·수정) | Sol `max`(검증된 미탐지 재검토) | Macroscope F1/비용: family Terra `medium`, Sol 단독 `high` / Bug Hunt 3회 부분집합: Terra `medium`·`max`·최후 Sol `max`; Sol 2회 단독 `high` / Bug Hunt 6.2 단독 둘 다 Daily=Hard `max`(각 두 설정) | 작업 범위 충돌·행동 문제·검토 부담·표본 한계: Macroscope에서 Terra medium 81.2·$0.35가 유리하지만 SNR는 Sol high 6.93 대 Terra medium 3.69다. Bug Hunt는 전체 105버그 수정 수로 Sol high 36.5(2회)·xhigh 42.7(3회), Terra medium 7.3·max 40.7(각3회)이며 낮은 Terra effort는 조기 종료했다. 범용은 Sol high, 전수 탐색·수정은 xhigh 비교. max의 +1.6개와 관측 범위 겹침 때문에 자동 승격하지 않는다. Terra medium은 한정 diff 비용 실험이며 두 평가의 점수·비용 단위를 합치지 않는다(3.8절). 6.2는 Bug Hunt의 조건부 비교 후보로 추가한다. 저장소 전체 탐색은 6.2 Sol `xhigh` → `max`를 시험하고, 검증된 미탐지·미수정이 남으면 6.2 Astra `xhigh`를 비교한다. 기존 diff 리뷰와 기본 승격의 교체는 같은 조건의 평가가 나올 때 재검토한다(3.11절) |
-| 지식작업·글쓰기 | 문서·리서치·보고서 산출물 | GPT-6.1 Sol `high` | GPT-6.1 Sol `xhigh` | GPT-6.1 Sol `max` 또는 GPT-6.2 Astra `high`·`xhigh`(템플릿·근거 검증 실패 시 비교) | AA-Briefcase: Daily Sol `high`, Hard `xhigh`, 최후 `max` / GDPval-AA: Daily=Hard Sol `xhigh`, 최후 `max` | 벤치마크 충돌: 2026-10-27 재계산의 Daily 참고값이 Briefcase `high`와 GDPval `xhigh`로 달라 비용이 낮은 `high`를 유지한다. Sol `high`는 GDPval 1,520.91·$0.4277, Briefcase 1,465.73·$0.8369다. Terra 전 effort는 GDPval에서 더 싼 다른 모델에 지배당하며, Briefcase 최고 1,401.68도 Sol `high` 품질 하한보다 낮다. 문서 초안에 Terra `medium`을 별도 비교하되 기본값은 유지한다 6.2 Astra는 GDPval v2·ALE 출시 발표를 근거로 검증 과제에만 추가한다. 동일 AA-Briefcase effort 비용은 미확보다 |
-| 지식작업·글쓰기 | 긴 문서·다수 PDF 종합 | GPT-6.1 Sol `high` | — | — | GDP.pdf: Daily = Hard GPT-6.1 Sol `high` / AA-LCR: Daily = Hard Luna `max`(하한 GPT-6.1 Sol `high` 82.3%가 지배당함) | 참고값을 따른다. GDP.pdf Sol `high` 32.0%·$0.3494와 Terra `medium` 28.4%·$0.1667은 3.6%p 차이라 품질 하한을 유지한다. 텍스트만 다루는 AA-LCR는 Luna `max` 83.33%·$0.0102가 여전히 경제적이다. Terra의 PDF와 LCR 결과를 같은 성공률로 합치지 않는다. 6.2 대체 근거 부족(3.9절) |
-| 지식작업·글쓰기 | 사실 정확성이 중요한 질의 | GPT-6.1 Sol `high` | GPT-6 Astra `high` | — | AA-Omniscience v1.1: Daily Sol `xhigh`, Hard Astra `high`; 최종 Daily는 비용·동급 차이로 Sol `high` 유지 | 벤치마크 충돌·비용 외 제약: 새 Omniscience v1.1에서 Sol `high` 지수 41.0·$0.004933 → `xhigh` 42.3667·$0.009176은 동급 기준 안의 +1.3667점에 비용 약 1.86배라 `high`를 유지한다. 사실 누락이 검증된 경우만 `xhigh` 또는 Astra `high`를 비교하고 정확도·환각률을 따로 확인한다. Terra의 낮은 환각률이나 OpenAI 오류 유도 평가의 경제성만으로 일반 지식 회수를 대체하지 않는다(3.8절). 6.2 대체 근거 부족(3.9절) |
-| 지식작업·글쓰기 | 글쓰기 | GPT-6 Sol `medium` | GPT-6 Sol `max`(원고 품질 필요 시) | — | ToneBench 현 세대: Sol 6.1 `low`/`xhigh`; 기존 글쓰기 예외 GPT-6 Sol 포함: Daily=Hard `medium`, 최후 `max` | 참고값·비용 외 제약·표본 한계: GPT-6 Sol `medium` 2169·$0.056은 기존 Sol 6.1 `low` 2032·$0.052보다 137 Elo 높고 비용은 약 7.7% 높다. 원고 완성도가 필요할 때만 GPT-6 Sol `max` 2325·$0.126을 Hard로 둔다(규칙은 최후 승격). 현 세대만 허용하면 Sol 6.1 `low`/`xhigh`를 비교한다. 10개 YouTube 원고×5 draft·4 judge의 새 board이며 일반 기술 문서·한국어로 확대하지 않는다(3.8절). 6.2 대체 근거 부족(3.9절) |
-| 에이전트 운영 | 업무 자동화·도구 사용 | GPT-6.2 Sol `medium` | GPT-6.2 Astra `high` | GPT-6.2 Astra `max` | Zapier 모델군 Luna `high` / Astra `high` / Astra `max`. Sol 단독 Daily=Hard `medium` | 표본 한계·벤치마크 충돌. Luna 14.46%는 기존 업무의 완전 통과율을 대체하기에 낮다. Sol medium 40.18%·$0.18에서 시작해 high 41.25%·$0.21은 실패 과제에서 선택한다. Astra high 47.95%·$0.67 이후 max 52.36%·$0.83. 기존 AutomationBench-AA와 ALE의 과제·harness가 달라 비용을 합치지 않는다 |
-| 에이전트 운영 | computer use | GPT-6.1 Terra `high`(결과 검증 가능한 작업) | GPT-6.1 Sol `max` | GPT-6 Astra `max` | OSWorld 2.1: Daily Terra `high`, 중간 Terra `xhigh`·Sol `medium`·`high`, Hard Sol `max`, 최후 Astra `max` / ALE 단독 Terra: Daily=Hard `medium` | 벤더 측정·작업별 구분: 화면 조작은 OSWorld 참고값을 따라 Terra `high`(68.7%·$0.51)로 변경한다. `medium`(66.7%·$0.50)보다 $0.01에 +2.0%p다. 어려운 과제는 Sol `medium`(73.5%·$0.65)·`high`를 거쳐 `max`(78.0%·$1.15)를 비교한다. Terra `max`(74.2%·$1.19)는 Sol `max`에 지배당한다. 복잡하거나 검증이 어려운 과제는 여전히 Sol `medium`부터 시작한다. 2026-11-10 재확인에서도 동일 버전·effort별 독립 OSWorld 비용과 CI는 미확보(3.8절·Terra 보고서 12절). 6.2 대체 근거 부족(3.9절) |
-| 에이전트 운영 | 장기 도구 세션·역할 분리 | GPT-6.1 Sol `medium` | GPT-6.1 Sol `max` | GPT-6 Astra `max` | Agent Arena 11월 8일: 모델군 Daily=Hard Sol `max`; lower effort 직접 측정 공백 | 표본 한계·인접 결과: Agent Arena Sol `max` NI 12.53±1.12%·P50 $1.03은 Terra `max` 12.10±1.36%·$0.82 및 Astra `max` 14.24±2.03%·$6.09와 CI가 겹친다. 과제분포가 통제되지 않은 관찰 자료·단일 effort라 범용 Daily를 max로 바꾸지 않는다. 기존 Cafe Bench·장기 코딩의 인접 근거로 medium 시작을 유지하고 Terra max는 비용 실험 후보다. Net Improvement는 성공률이 아니며 P50을 평균 비용으로 쓰지 않는다(3.8절). 6.2 대체 근거 부족(3.9절) |
-| 추론·대량 처리 | 복합 추론·설계 | GPT-6.2 Sol `medium` | GPT-6.2 Sol `high` → Astra `high` 비교 | GPT-6.2 Astra `xhigh`·Sol `max`(실패 과제 비교) | AA v5.0.1 현 모델군 Daily Sol `medium`, Hard Astra `xhigh`. Sol 단독 `medium` / `high` / 최후 `max` | 비용 외 제약·벤더 가이드. 종합 지수에서 Sol `medium` 53점·$0.41 → `high` 55점·$0.56이다. 급히 확인할 실패 건에서는 두 모델의 `high`를 먼저 비교한다. Astra `xhigh`는 `max`와 표시 62점이 같고 $2.52 대 $4.00이다. ARC Standard·Adapter의 고난도 결과는 별도로 적용한다(3.10절) |
-| 추론·대량 처리 | 대량·단순·자동 검증 처리 | GPT-6 Luna `medium` | GPT-6.1 Terra `medium` | GPT-6.1 Sol `medium`(품질 실패 후) | AA v5.0.1(하한 Luna `medium`): Daily Terra `low`, Hard Astra `xhigh` | 비용 외 제약·벤더 가이드. 절대 비용과 자동 검증을 우선해 Luna `medium` → Terra `medium`을 유지한다. 6.2 Sol `low`는 Terra `medium` 대비 41 대 38점·$0.18 대 $0.17이라 Terra 실패 건의 비용 실험 후보다. 작업별 통과율을 확인하기 전에는 직전 Sol `medium` 품질 승격을 유지한다(3.10절) |
+| 코딩 | 일반 코딩·디버깅·리팩터링 | GPT-6.2 Sol `medium` | GPT-6.2 Sol `high`(검증 실패 시 비교) | GPT-6.2 Sol `max` → GPT-6.3 Astra `xhigh` | Cognition FrontierCode 2.0 모델군: Daily=Hard Sol `medium`, 최후 Sol `max`(6.3 Astra `max`는 6.2 Astra `xhigh`에 지배당함) / CursorBench 4.1 모델군: Daily Sol `medium`, 단계 Sol `high`·`max`·6.3 Astra `high`, Hard 6.3 Astra `xhigh`, 최후 6.3 Astra `max` | 벤치마크 충돌·벤더 가이드. 두 평가 모두 Daily는 Sol `medium`이다. Cognition에서는 Sol `max` 48.2%와 6.3 Astra `max` 48.4%의 통과율이 같아 Astra 이득이 없다. Cursor에서는 6.3 Astra `xhigh` 64.4%·$6.49가 Sol `max` 57.3%·$1.67보다 +7.1%p다. Sol `max`에서 테스트·요구사항 실패가 반복될 때만 6.3 Astra `xhigh`를 비교한다. 6.3 Astra `medium`·`high`는 Cognition에서 Sol `max`보다 낮아 승격용으로 쓰지 않는다(3.12절) 2026-12-25 FrontierCode-AA 2.0에서도 Daily는 6.2 Sol `medium` 41.4%·$0.46이다. 6.3 Astra `medium` 44.8%·$1.19가 Hard 참고값이지만 Cognition에서는 Sol `max`보다 낮아 승격 순서를 유지한다(3.13절) Ramp SWE-Bench v2(비공개 500과제, `high`, native harness)도 6.2 Sol 73.4%·$1.05로 6.1 Sol 59.6%·$0.74보다 높고, 6.3 Astra 76.4%·$3.49와는 3%p 차이라 이 순서를 뒷받침한다. Terra 70.4%·$0.46은 Codex에서의 비용 우선 후보다(3.14절) |
+| 코딩 | 장기 자율 코딩·대규모 저장소 | GPT-6.2 Sol `medium`. 코드베이스 질의응답이 중심이면 GPT-6.1 Sol과 비교 | GPT-6.2 Sol `xhigh` | GPT-6.3 Astra `high` | VulcanBench v4(하한 6.1 Sol `medium` 86.44): Daily=Hard 6.2 Sol `low` / AA CAI v2.1(하한 없음, 6.1 Sol은 `max`만 측정): Daily 6.2 Sol `low`, 단계 `medium`·`high`·`xhigh`, Hard 6.3 Astra `high` | 벤치마크 충돌·행동 문제: 같은 judge 쌍의 VulcanBench에서 6.2 Sol `medium` 88.94·23/23·$0.33·4.4분은 6.1 Sol `medium` 86.44·22/23·$0.40·10.6분보다 높고 싸고 빠르다. 반대로 CAI `max`는 6.1 Sol 52.16·$1.51이 6.2 Sol 48.62·$1.22보다 높다. 차이는 코드베이스 질의응답인 SWE-Atlas(59.95 대 46.24)에서 나오고, Terminal-Bench는 6.2가 높다(58.08 대 54.04). 구현·수정 작업은 6.2로 바꾸고 질의응답 중심 작업만 6.1을 비교한다. VulcanBench는 6.2 전 effort가 23/23으로 포화돼 `low`를 고를 근거로 쓰지 않는다. CAI에서 6.2 Sol `low`는 37.16으로 `medium` 45.35보다 크게 낮다. Hard는 `high`보다 2.3점 높은 `xhigh` 49.79·$0.90, 최후는 6.3 Astra `high` 53.58·$2.15다. `max` 55.29·$6.20은 +1.7점이라 자동 승격하지 않는다(3.13절) |
+| 코딩 | 터미널·환경 구축 | GPT-6.2 Sol `high` | GPT-6.3 Astra `high` | GPT-6.3 Astra `xhigh` | AA TB 4.1 6.2 Sol 단독: Daily=Hard `high`, 최후 `max` / 6.3 단독: Daily `medium`, 단계 `high`, Hard `xhigh`(`max` 지배당함) / 모델군(하한 없음): Daily Terra `low`, Hard 6.3 Astra `xhigh` | 표본 한계·품질 하한: 모델군 Daily Terra `low`는 15.2%라 쓰지 않는다. AA에서 6.2 Sol `high` 58.1%·$0.77은 기존 Daily 6.1 Sol `xhigh` 53.5%보다 높다. 공식 tbench.ai `max`에서도 6.2 Sol 61.5% ±2.8·$1.06이 6.1 Sol 60.9% ±3.0·$1.92와 동급이면서 싸다. 6.2 Sol `max` 60.1%·$1.29는 6.3 Astra `medium` 60.6%·$1.26에 지배당하므로 Hard에서 뺀다. 6.3 Astra `high` 64.1%·$2.39 → `xhigh` 66.7%·$3.10이 다음 단계이고 `max` 66.2%·$5.67은 이득이 없다. AA 비용은 과제당 3회 합계다(3.13절) |
+| 코딩 | 코드 리뷰 | GPT-6.1 Terra `high`. 잡음 최소화가 우선이면 GPT-6.1 Sol `high` | GPT-6.2 Astra `high` | 저장소 전체 탐색·수정: GPT-6.2 Sol `xhigh` → `max` → GPT-6.3 Astra `xhigh` | Macroscope F1(하한 6.1 Sol `high`): Daily Terra `medium`, Hard 6.2 Astra `high` / Frontier Review(같은 하한): Daily Terra `high`, 단계 Terra `xhigh`, Hard 6.2 Astra `high` / Bug Hunt 3회·같은 judge: Daily 6.2 Sol `medium`, 단계 `xhigh`·`max`, Hard 6.3 Astra `xhigh` | 두 직접 리뷰 평가가 모두 Terra를 가리켜 Daily를 바꾼다. Frontier Review에서 Terra `high`는 PR당 2.78개(95% CI 2.32–3.27)·$0.16, 6.1 Sol `high`는 1.75개(1.42–2.08)·$0.32로 구간이 겹치지 않고 precision도 81% 대 80%로 비슷하다. Macroscope critical recall도 54.8% 대 35.7%다. `medium`과 `high`는 동급이지만 추가 비용이 $0.04~0.22라 critical recall이 높은 `high`를 쓴다. 6.1 Sol의 장점은 Macroscope SNR 6.93 대 3.45다. Hard의 6.2 Astra `high`는 3.83개·$1.12, F1 83.2로 6.3 Astra `high`(2.98개, 81.6)보다 많이 찾지만 SNR은 2.65로 낮아 게시 전 검증을 둔다. 저장소 전체 수정에서 6.2 Sol `xhigh` 49.0/105·$3.89는 6.1 Sol `xhigh` 42.7·$4.35보다 많이 고치고 관측 범위가 겹치지 않는다. 주어진 diff 리뷰와 전체 탐색의 점수·비용은 합치지 않는다. 평가 운영사는 모두 리뷰 제품을 판매한다(3.13절) |
+| 지식작업·글쓰기 | 문서·리서치·보고서 산출물 | GPT-6.2 Sol `high`. 단일 산출물과 데이터 분석은 GPT-6.1 Sol `high`와 비교 | GPT-6.2 Sol `xhigh` | GPT-6.3 Astra `high` → `xhigh`(템플릿·근거 검증 실패 시) | AA-Briefcase v1.1(2026-12-25): Daily 6.2 Sol `medium`, Hard 6.3 Astra `xhigh`, 최후 6.3 Astra `max` / GDPval-AA: 6.2 Sol은 `max`만 있어 새로 계산하지 않음 | 벤치마크 충돌: 근거가 많은 쪽을 따라 6.1 Sol에서 바꾼다. Briefcase에서 6.2 Sol은 모든 effort에서 6.1 Sol보다 높다(`high` 1539 대 1470). OpenAI 내부 GDPval v2도 `high` 42.7% 대 40.2%, `xhigh` 45.0% 대 40.0%이고 출력 토큰은 더 적다. `max`끼리는 APEX-Agents 66.6% 대 60.0%, GDP.xlsx 32.7% 대 26.1%다. 반대로 GDPval-AA는 6.2 Sol `max` 1552가 6.1 Sol `max` 1613보다 낮고 6.1 `high` 1533과 동급이며, Plotly도 40/43 대 43/43이라 해당 유형은 6.1과 비교한다. `medium`은 GDPval v2에서 34.8%로 `high`보다 7.9%p 낮아 시작점으로 쓰지 않는다. `xhigh` 1571·$1.01은 `high` 1539·$0.79와 CI가 분리된다. 6.3 Astra는 `high` 1645·$3.91, `xhigh` 1687·$5.88이고 `max`는 $14.43이라 자동 승격하지 않는다(3.13·3.14절) |
+| 지식작업·글쓰기 | 긴 문서·다수 PDF 종합 | GPT-6.1 Terra `medium` | GPT-6.2 Sol `xhigh` | — | GDP.pdf v1.1(하한 없음, 6.1 Sol 미측정): Daily Luna `medium`, 단계 Luna `high`~`max`·Terra `medium`, Hard 6.2 Sol `xhigh`, 최후 6.3 Astra `max` / AA-LCR(과거 기록): Daily=Hard Luna `max` | 품질 하한·버전 변경: v1.1은 생성·채점 방식이 바뀌어 기존 Daily 6.1 Sol의 32.0%와 연결할 수 없고 6.1 Sol 결과도 없다. Luna `medium` 26.6%는 완전 통과율이 낮아 Daily로 쓰지 않는다. Terra `medium` 41.8%·$0.037은 6.2 Sol `medium` 41.2%·$0.063보다 싸고 동급이다. 6.2 Sol `xhigh` 45.2%·$0.12가 다음 단계다. 6.3 Astra `max` 47.6%·$0.80은 +2.4%p에 6.7배 비용이라 기본 경로에서 뺀다. 완전 통과율이 절반 미만이므로 원문 분할과 인용 검사를 먼저 둔다. 텍스트만 다루는 AA-LCR에는 6.2·6.3 결과가 없다(3.13절) |
+| 지식작업·글쓰기 | 사실 정확성이 중요한 질의 | GPT-6.1 Sol `high` | GPT-6 Astra `high` | — | AA-Omniscience v1.1: Daily Sol `xhigh`, Hard Astra `high`; 최종 Daily는 비용·동급 차이로 Sol `high` 유지 | 벤치마크 충돌·비용 외 제약: 새 Omniscience v1.1에서 Sol `high` 지수 41.0·$0.004933 → `xhigh` 42.3667·$0.009176은 동급 기준 안의 +1.3667점에 비용 약 1.86배라 `high`를 유지한다. 사실 누락이 검증된 경우만 `xhigh` 또는 Astra `high`를 비교하고 정확도·환각률을 따로 확인한다. Terra의 낮은 환각률이나 OpenAI 오류 유도 평가의 경제성만으로 일반 지식 회수를 대체하지 않는다(3.8절). 6.2 대체 근거 부족(3.9절) 6.3 Astra는 Omniscience 지수가 모든 effort에서 6.2 Astra보다 낮고(`max` 43.2 대 50.0) `max` 환각률이 64%라 승격 후보에서 뺀다(3.12절) 2026-12-25 재확인에서 `high`의 지수·환각률은 6.1 Sol 41.0·49.0%, 6.2 Sol 38.3·60.0%, 6.3 Astra 43.1·53.0%라 Daily를 유지한다(3.13절) Epoch SimpleQA Verified `max`도 6.1 Sol 73.9%가 6.2 Sol 70.8%보다 높다(3.14절) |
+| 지식작업·글쓰기 | 글쓰기 | GPT-6.2 Sol `low` | GPT-6.3 Astra `medium`(원고 품질 필요 시) | — | ToneBench 12월 22일 board: Daily 6.2 Sol `low`, Hard 6.3 Astra `medium` | 참고값을 따른다. 6.2 Sol `low` 1,994(95% 1,958–2,031)·$0.053은 기존 Daily GPT-6 Sol `medium` 1,820·$0.057과 기존 Hard `max` 1,888·$0.124보다 높고 싸다. 6.2 Sol은 effort를 올려도 점수가 오르지 않는다. 6.3 Astra `medium` 2,195(2,154–2,238)·$0.23은 `max` 2,194·$0.70과 같다. 11월 9일 board의 Elo와는 비교하지 않는다. 표본 한계: 영어 영상 원고 10개이며 기술 문서·한국어로 확대하지 않는다(3.13절) 창작 선호 투표인 Arena Creative Writing에서도 6.3 Astra `max`가 1550으로 GPT 중 1위다. 반면 6.2 Sol `max`는 1389로 6.1 Sol 1420보다 낮으므로 창작은 6.3 Astra부터 비교한다(3.14절) |
+| 에이전트 운영 | 업무 자동화·도구 사용 | GPT-6.2 Sol `medium` | GPT-6.3 Astra `high` | GPT-6.3 Astra `xhigh` | Zapier 1.5.3 pass^5 모델군(6.2 미등재): Daily Terra `max`, 단계 6.3 Astra `medium`·`high`, Hard 6.3 Astra `xhigh`(`max` 지배당함) / Zapier 1.0.6(2026-11-18): Daily Sol `medium`, Hard 6.2 Astra `high`, 최후 6.2 Astra `max` | 버전 차이·표본 한계: 1.5.3에 6.2 Sol·Astra가 없어 Daily는 1.0.6 근거의 Sol `medium`을 유지한다. Terra `max` 24%는 완전 통과율이 낮아 시작점으로 쓰지 않는다. 승격은 같은 단가의 6.3 Astra로 바꾸고, 1.5.3에서 `max` 45.0%·$1.18이 `xhigh` 45.0%·$0.89에 지배당해 최후를 `xhigh`로 낮춘다. AutomationBench-AA(부분 점수)에서 6.3은 6.2 Astra보다 0.5~3.8점 낮아 실제 업무의 최종 상태로 확인한다(3.12절) 2026-12-25 AutomationBench-AA 1.5(부분 점수)에서는 `medium` 이상의 6.3 Astra가 6.2 Astra보다 높아 위 역전은 1.0.6에 한정된다. 새 버전의 참고값은 Daily 6.2 Sol `high` 67.4%·$0.23(`medium` 64.7%·$0.20)이다. Zapier 1.5.3에 6.2가 여전히 없어 완전 통과율로 확인할 수 없으므로 `medium`을 유지하고 `high`를 첫 비교 설정으로 둔다(3.13절) |
+| 에이전트 운영 | computer use | GPT-6.1 Terra `high`(결과 검증 가능한 작업) | GPT-6.1 Sol `max` | GPT-6 Astra `max` | OSWorld 2.1: Daily Terra `high`, 중간 Terra `xhigh`·Sol `medium`·`high`, Hard Sol `max`, 최후 Astra `max` / ALE 단독 Terra: Daily=Hard `medium` | 벤더 측정·작업별 구분: 화면 조작은 OSWorld 참고값을 따라 Terra `high`(68.7%·$0.51)로 변경한다. `medium`(66.7%·$0.50)보다 $0.01에 +2.0%p다. 어려운 과제는 Sol `medium`(73.5%·$0.65)·`high`를 거쳐 `max`(78.0%·$1.15)를 비교한다. Terra `max`(74.2%·$1.19)는 Sol `max`에 지배당한다. 복잡하거나 검증이 어려운 과제는 여전히 Sol `medium`부터 시작한다. 2026-11-10 재확인에서도 동일 버전·effort별 독립 OSWorld 비용과 CI는 미확보(3.8절·Terra 보고서 12절). 6.2 대체 근거 부족(3.9절) 2026-12-25에도 OSWorld에 6.2·6.3 독립 결과가 없다(3.13절) |
+| 에이전트 운영 | 장기 도구 세션·역할 분리 | GPT-6.3 Astra `medium`. 비용 우선은 GPT-6.1 Sol `medium` | —(`high`는 미측정) | GPT-6.3 Astra `max` | Agent Arena 2026-12-23 Overall IPS(하한 6.1 Sol `medium` 10.4): Daily=Hard 6.3 Astra `medium`, 최후 6.3 Astra `max` | 참고값을 따른다. 6.3 Astra `medium` 21.1(95% CI 18.7–23.5)·P50 $0.79는 이전 Daily 6.1 Sol `medium` 10.4(9.2–11.5)·$0.43보다 뚜렷이 높고, 이전 Hard Terra `max` 13.6(12.5–14.7)·$0.97을 더 싸게 앞선다. 6.2 Sol `max` 12.2·$1.06과 6.2 Astra `max` 14.7·$3.60도 지배한다. `max` 29.5·$3.95는 비용이 5배라 실패한 세션에만 쓴다. Vending-Bench 3에서도 6.3 Astra `max`는 평균 $73.6k로 6.2 Sol $12.4k, Terra $11.4k보다 높다. 과제 배정이 통제되지 않은 관찰 자료이므로 자체 세션의 완료율로 확인한다. persistent는 장시간 목표의 별도 실험이다(3.12·3.14절) |
+| 추론·대량 처리 | 복합 추론·설계 | GPT-6.2 Sol `medium` | GPT-6.2 Sol `high` → GPT-6.3 Astra `high` 비교 | GPT-6.3 Astra `xhigh` → `max`(실패 과제) | AA v5.0.2 모델군(하한 Sol `medium` 52.4): Daily Sol `medium`, 단계 Sol `high`·`max`, Hard 6.3 Astra `high`, 최후 6.3 Astra `max` / Vals Index v2.3 6.3 단독: Daily `medium`, Hard `xhigh`, 최후 `max` | 참고값을 따르되 비용 외 제약: 6.3 Astra `high` 61.1·$1.95는 6.2 Astra `high`를 지배하고, `xhigh` 62.2·$2.74는 6.2 Astra `max`를 지배한다. `max` 64.0은 `xhigh`보다 +1.8점(동급 기준 안)에 비용 2.2배라 실패 과제에만 쓴다. 6.3 Astra `medium` 57.2·$1.01은 Sol `max` 57.3·$1.01에 지배당한다. persistent 63.0·$18.53은 `max`에 지배당한다(3.12절) 2026-12-25 v5.1.1에서도 같은 순서다. 6.2 Sol `medium` 47.9·$0.47 → `high` 51.1·$0.65, 6.3 Astra `high` 57.6·$2.39 → `xhigh` 58.9·$3.38 → `max` 61.5·$8.71이며 persistent 60.8·$30.53은 `max`에 지배당한다(3.13절) 연구 수학 ArXivMath 11월에서도 6.2 Sol 85.7%·$1.31 → 6.3 Astra 95.9%·$7.03 순서다(`max`, 3.14절) |
+| 추론·대량 처리 | 대량·단순·자동 검증 처리 | GPT-6 Luna `medium` | GPT-6.1 Terra `medium` | GPT-6.2 Sol `medium`(품질 실패 후) | AA v5.1.1(하한 Luna `medium` 16.28): Daily Terra `low`, 이후 단계는 3.13절 | 비용 외 제약: 절대 비용과 자동 검증을 우선해 Luna `medium` 16.3점·$0.05를 유지한다. 지수 비용은 Terra `low` 25.0점·$0.08과 가깝지만 도구 작업에서는 $0.016 대 $0.098로 벌어진다(AutomationBench-AA). 검증 실패가 잦으면 Terra `medium` 33.7점·$0.20으로 바꾼다. 최후는 v5.1.1에서 집계가 끝난 6.1 Sol 대신 같은 단가의 6.2 Sol `medium` 47.9점·$0.47로 바꾼다. 6.2 Sol `low` 35.9점·$0.22는 Terra `medium`과 큰 차이가 없다(3.13절) |
 
 ### 1.2 가장 단순한 운영안
 
@@ -48,16 +48,22 @@ aliases:
 | --- | --- |
 | 범용 Daily | GPT-6.2 Sol `medium` |
 | 범용 Hard | GPT-6.2 Sol `high` |
-| 품질 우선 승격 | GPT-6.2 Astra `high` → `xhigh`(복합 추론·전문 산출물 비교). Zapier형 자동화와 Vals형 터미널에는 각 행의 조건부 `max` 경로를 적용 |
-| 대량 처리 | GPT-6 Luna `medium` → GPT-6.1 Terra `medium` → GPT-6.1 Sol `medium`. 6.2 Sol `low`는 Terra 실패 과제의 비용 실험 |
+| 품질 우선 승격 | GPT-6.3 Astra `high` → `xhigh`(복합 추론·전문 산출물·자동화·터미널·장기 코딩). 일반 코딩은 Sol `max` 뒤 6.3 Astra `xhigh`. `max`는 같은 과제의 검증 실패에만 |
+| 대량 처리 | GPT-6 Luna `medium` → GPT-6.1 Terra `medium` → GPT-6.2 Sol `medium` |
+| 문서 산출물 | GPT-6.2 Sol `high` → `xhigh` → GPT-6.3 Astra `high` |
+| 장기 도구 세션 | GPT-6.3 Astra `medium` → `max` |
+| 긴 PDF 종합 | GPT-6.1 Terra `medium` → GPT-6.2 Sol `xhigh` |
+| 글쓰기 | GPT-6.2 Sol `low`, 높은 품질은 GPT-6.3 Astra `medium` |
 | 검증 가능한 화면 조작 | GPT-6.1 Terra `high` → GPT-6.1 Sol `max`를 비교. 6.2 전환은 결과 검증 후 |
-| 코드 리뷰 | GPT-6.1 Sol `high`로 시작. 전체 저장소 탐색·수정 및 검증된 미탐지의 승격은 1.1의 기준 적용 |
+| 코드 리뷰 | GPT-6.1 Terra `high`로 시작하고 미탐지가 확인되면 GPT-6.2 Astra `high`를 비교. 저장소 전체 탐색·수정은 GPT-6.2 Sol `xhigh`부터 |
 
 ### 1.3 승격 조건
 
 - 테스트·빌드가 실패하거나 요구사항이 빠지면 Sol `medium`에서 `high`를 비교한다. 같은 입력에서 여전히 검증 실패가 남으면 1.1의 작업별 승격을 적용한다.
-- 업무 자동화에서 최종 상태 assertion이 반복 실패하면 Astra `high`를 비교하고, 완전 통과율 차이가 운영에서 확인되면 `max`를 고려한다. 문서에서 인용 누락·템플릿 오류·검토자 반려는 Astra 비교 신호다.
+- 업무 자동화에서 최종 상태 assertion이 반복 실패하면 Astra `high`를 비교하고, 실패가 남으면 `xhigh`까지만 올린다. 문서에서 인용 누락·템플릿 오류·검토자 반려가 나오면 6.2 Sol `xhigh`, 그래도 남으면 6.3 Astra `high`를 비교한다. 장기 도구 세션이 미완료로 끝나면 6.3 Astra `max`를 비교한다.
+- 코드 리뷰에서 놓친 결함이 재현되면 Terra `high` → 6.2 Astra `high`를 비교한다. 반대로 채택되지 않는 댓글이 많으면 6.1 Sol `high`로 바꾼다. 글쓰기가 반려되면 6.2 Sol의 effort를 올리지 말고 6.3 Astra `medium`으로 바꾼다.
 - 터미널·computer use에서는 작업 예산·접근 권한과 최종 상태를 확인한다. API 출력이 잘리면 출력 한도와 컨텍스트를 먼저 확인한다. API의 새 대화는 effort를 명시하고 기존 대화는 prefix를 보존한다.
+- GPT-6.3 Astra persistent는 effort를 올리는 단계로 쓰지 않는다. 결과·제약·검증 기준을 적은 목표가 있고, `max`가 실패했으며, 몇 시간의 비용과 구독 사용량을 감수할 때만 시험한다. API에서는 `reasoning.effort` 대신 `reasoning.experimental.persistent.deadline: "24h"`와 `clock` 도구를 쓰고, `reasoning_deadline_exceeded`를 실패로 기록한다.
 - 실패 건만 재실행하는 정책은 실제 승격률과 조건부 비용을 포함해서 평가한다. 테스트 통과, 저장 결과, 근거 링크를 독립적으로 확인하고 제한·가용하지 않은 검증·fallback은 완료 보고에 기록한다.
 
 ### 1.4 모델 등급·effort·multi-agent 수를 따로 선택한다
@@ -68,7 +74,7 @@ aliases:
 | --- | --- |
 | 모델 등급·크기 | 기본 능력·신뢰도·희귀 사실 회수·토큰 단가. 최신 작은 모델이 특정 작업에서 이전 큰 모델을 앞설 수도 있다 |
 | reasoning effort | 같은 모델의 추론량과 추가 시간·토큰. 큰 모델로 바꾸는 것과 같은 조절이 아니다 |
-| multi-agent 수 | 작업을 여러 agent로 나누는 실행 구성. 모델 크기나 한 agent의 effort 증가와 구분한다 |
+| multi-agent 수 | 작업을 여러 agent로 나누는 실행 구성. 모델 크기나 한 agent의 effort 증가와 구분한다. 공개 결과로는 단독 실행이 기본값이다(3.14절) |
 
 Sanders는 Terra의 기술 커뮤니케이션·빠른 vision/computer use를 장점 후보로 들었다. API에서는 Sol보다 저렴하면서 Luna보다 높은 능력이 필요한 중간 선택지, 구독에서는 한도 여유·의사소통·속도 개선의 선택지라는 설명이다. 구독 배수나 모든 작업의 성능 동급을 보장한 발언은 아니다. 버전 번호도 출시 순서·모델군 관계·개선 폭을 함께 표현하므로 숫자만으로 우열을 정하지 않는다.
 
@@ -78,7 +84,8 @@ Sanders는 Terra의 기술 커뮤니케이션·빠른 vision/computer use를 장
 
 | 모델 | 포지션 | 입력 / 출력 (1M) | 캐시 읽기 | 컨텍스트 | effort (기본값) | 보고서 |
 | ---- | ------ | ---------------- | --------- | -------- | --------------- | ------ |
-| GPT-6.2 Astra (`gpt-6.2-astra`) | 전문 산출물·복합 추론의 최상위 | $8 / $40 | $0.40 | 1.05M | `low`~`max` (신규 통합 권장 `medium`, API 생략 시 기본값 미확인) | [[AI/gpt/gpt-6-2-astra\|GPT-6.2 Astra]] |
+| GPT-6.3 Astra (`gpt-6.3-astra`) | 전문 산출물·복합 추론·자동화·터미널의 품질 승격. 오디오·동영상 직접 이해 | $8 / $40 | $0.40 | 1.05M | `low`~`max`, persistent(effort 대신 24h deadline). API 생략 시 `medium`, Codex catalog `low` | [[AI/gpt/gpt-6-3-astra\|GPT-6.3 Astra]] |
+| GPT-6.2 Astra (`gpt-6.2-astra`) | 6.3 Astra와 같은 단가의 직전 Astra. Cognition 일반 코딩·회귀 비교 | $8 / $40 | $0.40 | 1.05M | `low`~`max` (신규 통합 권장 `medium`, API 생략 시 기본값 미확인) | [[AI/gpt/gpt-6-2-astra\|GPT-6.2 Astra]] |
 | GPT-6.2 Sol (`gpt-6.2-sol`) | 일상 기술·비기술 작업의 범용 기본 | $2 / $10 | $0.10 | 1.05M | `low`~`max` (신규 통합 권장 `medium`, API 생략 시 기본값 미확인) | [[AI/gpt/gpt-6-2-sol\|GPT-6.2 Sol]] |
 | GPT-6 Astra (`gpt-6-astra`) | 직전 Astra. 기존 평가·회귀 비교 | $10 / $50 | $1.00 | 1.05M | `low`~`max` (API 문서 미기재, Codex CLI `low`) | [[AI/gpt/gpt-6-astra\|GPT-6 Astra]] |
 | GPT-6.1 Sol (`gpt-6.1-sol`) | 직전 범용 Sol. 직접 평가가 남아 있는 작업·회귀 비교 | $2 / $10 | $0.10 | 1.05M | `low`~`max` (`medium`) | [[AI/gpt/gpt-6-1-sol\|GPT-6.1 Sol]] |
@@ -86,8 +93,11 @@ Sanders는 Terra의 기술 커뮤니케이션·빠른 vision/computer use를 장
 | GPT-6 Luna (`gpt-6-luna`) | 저비용·대량 처리 | $0.10 / $0.50 | $0.01 | 1.05M | `none`~`max` (`medium`) | [[AI/gpt/gpt-6-sol-luna\|GPT-6 Sol·Luna]] |
 | GPT-6 Sol (`gpt-6-sol`) | GPT-6.1 Sol로 대체됨 | $2 / $10 | $0.20 | 1.05M | `none`~`max` (`medium`) | [[AI/gpt/gpt-6-sol-luna\|GPT-6 Sol·Luna]] |
 
+- GPT-6.3 Astra는 최대 입력 922K·최대 출력 128K, cutoff 2026-05-18이다. 가격·272K 초과 구간·Batch·Fast는 6.2 Astra와 같다. Pro mode와 Ultrafast는 지원하지 않는다. 오디오는 초당 20 input tokens로 과금하고, 동영상은 `video_read` 도구의 frame·소리 토큰만 과금한다. Persistent reasoning(beta)은 별도 요율 없이 토큰을 더 쓴다. [모델 문서](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning)
 - GPT-6.2 Astra·Sol은 최대 입력 922K·최대 출력 128K다. 272K 이하 Standard 캐시 쓰기(30분/12시간)는 Astra $10/$20, Sol $2.50/$5다. 입력 272K를 넘으면 요청 전체의 입력·캐시 2배, 출력 1.5배가 적용된다.
 - 6.2 API Batch·Fast는 Standard의 0.5배·2배. Ultrafast는 태평양 시간 2027-02-28까지 3배, 2027-03-01부터 6배다. Standard·Fast·Batch는 US/EU, Ultrafast는 US residency를 지원한다. [Astra 모델 문서](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [Sol 모델 문서](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
+- **Background completion window(public beta):** Responses API에서 2시간 창은 30%, 8시간 창은 40% 할인된다. 6.3·6.2 Astra, 6.2 Sol, 6.1 Terra, 6 Luna가 대상이다. Standard tier만 되고 stream을 쓸 수 없으며 일반 요청과 cache를 공유하지 않는다. Batch 할인은 50%다. [Background 문서](https://developers.openai.com/api/docs/guides/background)(2026-12-25)
+- **모델군에 넣지 않은 신규 모델:** GPT-Ada는 [Voyager](https://openai.com/index/voyager) 파트너 신청제이고 공개 가격이 없다. [GPT-6.2 Cyber](https://openai.com/index/introducing-gpt-6-2-cyber)는 별도 승인이 필요하며 $40 / $200이다. 11월 23일 ChatGPT에 들어간 6.2 Sol 대화형 변형은 API `gpt-6.2-sol`과 다른 모델이다.
 
 기존 모델 사양과 당시 확인 기록을 아래에 둔다.
 
@@ -2092,17 +2102,1151 @@ X 인기·최신 검색에서 확인한 개별 후기는 [[AI/gpt/gpt-6-2-astra#
 | GPT-6.2 Astra `xhigh` | 57.14 | $23.53 | — | — |  |
 | GPT-6.2 Astra `max` | 59.68 | $28.35 | 0.5269 | — | Daily = Hard |
 
+### 3.12 GPT-6.3 Astra 출시 비교 (2026-12-13)
+
+2026-12-13 공개 화면에서 같은 조건의 effort별 점수·비용을 확인한 비교 단위를 계산했다. 모델군에는 GPT-6.3 Astra, 같은 단가의 GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna 중 해당 표에 실린 설정만 넣었다. 6.1 Sol은 새 표에 없다. 현재 Daily(6.2 Sol `medium`, 대량 처리 Luna `medium`)의 측정값이 같은 표에 있을 때만 품질 하한으로 썼다. 원자료와 조건은 [[AI/gpt/gpt-6-3-astra|GPT-6.3 Astra 보고서]] 4~6절에 있다.
+
+- **AA Intelligence Index v5.0.2:** [AA 제공자 표](https://artificialanalysis.ai/providers/openai)의 과제당 가중 평균 USD다. CI·반복은 미공개다. persistent 행도 넣었다. 대량 처리용 계산은 하한만 다르다.
+- **AA CAI v2.1 Codex:** 과제당 3회로 보이는 966회 시도의 지수와 과제당 USD다. Terra·Luna는 `max`만 있다.
+- **Cognition FrontierCode 2.0:** 기존 가이드와 같이 rubric score를 썼다. 6.1 Terra는 미등재다.
+- **CursorBench 4.1:** CI·반복은 미공개다.
+- **Vals TB 4.1:** `max`만 있고, 1 SE를 ci 열에 넣었다.
+- **Zapier AutomationBench 1.5.3:** pass^5를 썼다. 6.2 Astra·Sol은 미등재이고, Terra·Luna는 비용이 공개된 `max`만 넣었다. 1.0.6(3.9절)과 다른 비교 단위다.
+- **Vals Index v2.3:** 리더보드 `max` 행을 썼다. 6.3 effort 곡선은 전체 실행이고 다른 모델은 고정 부분집합이라 단독 표로만 계산했다.
+- **Bug Hunt:** judge가 다른 두 묶음으로 나눴고 점수는 105개 대비 %다. 두 설정만 있는 grok judge 묶음은 1.33%p 차이로 동급 기준 안이다.
+- **6.3 Astra 단독 표의 OpenAI TB 4.1:** 벤더 측정이다.
+- AA 구성 평가(Briefcase·Omniscience·GDP.pdf 등)는 평가별 비용이 없어 계산하지 않았다.
+
+#### 모델군
+
+##### AA-II-v5.0.2-family
+
+- 품질 하한: 현재 Daily GPT-6.2 Sol `medium` 52.4
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 9.7 | $0.01 | — | — |  |
+| GPT-6 Luna `medium` | 18.5 | $0.05 | 220 | — |  |
+| GPT-6.1 Terra `low` | 29.4 | $0.07 | 545 | 2.48 |  |
+| GPT-6.1 Terra `medium` | 38.1 | $0.17 | 87 | 0.16 |  |
+| GPT-6.2 Sol `low` | 40.6 | $0.18 | 250 | 2.87 |  |
+| GPT-6.1 Terra `high` | 42.5 | $0.26 | 23.75 | 0.09 |  |
+| GPT-6.3 Astra `low` | 43.2 | $0.39 | 5.385 | 0.23 |  |
+| GPT-6.1 Terra `xhigh` | 45.3 | $0.4 | 210 | 39.00 |  |
+| GPT-6.2 Sol `medium` | 52.4 | $0.41 | 710 | 3.38 | Daily |
+| GPT-6.2 Sol `high` | 54.8 | $0.56 | 16 | 0.02 | 승격 단계 |
+| GPT-6.2 Sol `xhigh` | 55.6 | $0.65 | 8.889 | 0.56 |  |
+| GPT-6.2 Sol `max` | 57.3 | $1.01 | 4.722 | 0.53 | 승격 단계 |
+| GPT-6.3 Astra `high` | 61.1 | $1.95 | 4.043 | 0.86 | Hard |
+| GPT-6.2 Astra `xhigh` | 61.8 | $2.52 | 1.228 | 0.30 |  |
+| GPT-6.3 Astra `xhigh` | 62.2 | $2.74 | 1.818 | 1.48 |  |
+| GPT-6.3 Astra `max` | 64 | $6.13 | 0.531 | 0.29 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6 Luna `high` (21.5, $0.08) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `none` (9.4, $0.1) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `xhigh` (23.5, $0.14) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `max` (27.9, $0.2) ← GPT-6.2 Sol `low`
+- GPT-6.1 Terra `none` (30.5, $0.23) ← GPT-6.2 Sol `low`
+- GPT-6.2 Astra `low` (45.7, $0.66) ← GPT-6.2 Sol `xhigh`
+- GPT-6.1 Terra `max` (51.4, $0.96) ← GPT-6.2 Sol `xhigh`
+- GPT-6.3 Astra `medium` (57.2, $1.01) ← GPT-6.2 Sol `max`
+- GPT-6.2 Astra `medium` (57.1, $1.62) ← GPT-6.2 Sol `max`
+- GPT-6.2 Astra `high` (60.3, $2.07) ← GPT-6.3 Astra `high`
+- GPT-6.2 Astra `max` (62.2, $4) ← GPT-6.3 Astra `xhigh`
+- GPT-6.3 Astra `persistent` (63, $18.53) ← GPT-6.3 Astra `max`
+
+##### AA-II-v5.0.2-bulk
+
+- 품질 하한: 현재 Daily GPT-6 Luna `medium` 18.5
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 9.7 | $0.01 | — | — |  |
+| GPT-6 Luna `medium` | 18.5 | $0.05 | 220 | — |  |
+| GPT-6.1 Terra `low` | 29.4 | $0.07 | 545 | 2.48 | Daily |
+| GPT-6.1 Terra `medium` | 38.1 | $0.17 | 87 | 0.16 | 승격 단계 |
+| GPT-6.2 Sol `low` | 40.6 | $0.18 | 250 | 2.87 | 승격 단계 |
+| GPT-6.1 Terra `high` | 42.5 | $0.26 | 23.75 | 0.09 |  |
+| GPT-6.3 Astra `low` | 43.2 | $0.39 | 5.385 | 0.23 | 승격 단계 |
+| GPT-6.1 Terra `xhigh` | 45.3 | $0.4 | 210 | 39.00 | 승격 단계 |
+| GPT-6.2 Sol `medium` | 52.4 | $0.41 | 710 | 3.38 | 승격 단계 |
+| GPT-6.2 Sol `high` | 54.8 | $0.56 | 16 | 0.02 | 승격 단계 |
+| GPT-6.2 Sol `xhigh` | 55.6 | $0.65 | 8.889 | 0.56 |  |
+| GPT-6.2 Sol `max` | 57.3 | $1.01 | 4.722 | 0.53 | 승격 단계 |
+| GPT-6.3 Astra `high` | 61.1 | $1.95 | 4.043 | 0.86 | Hard |
+| GPT-6.2 Astra `xhigh` | 61.8 | $2.52 | 1.228 | 0.30 |  |
+| GPT-6.3 Astra `xhigh` | 62.2 | $2.74 | 1.818 | 1.48 |  |
+| GPT-6.3 Astra `max` | 64 | $6.13 | 0.531 | 0.29 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6 Luna `high` (21.5, $0.08) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `none` (9.4, $0.1) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `xhigh` (23.5, $0.14) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `max` (27.9, $0.2) ← GPT-6.2 Sol `low`
+- GPT-6.1 Terra `none` (30.5, $0.23) ← GPT-6.2 Sol `low`
+- GPT-6.2 Astra `low` (45.7, $0.66) ← GPT-6.2 Sol `xhigh`
+- GPT-6.1 Terra `max` (51.4, $0.96) ← GPT-6.2 Sol `xhigh`
+- GPT-6.3 Astra `medium` (57.2, $1.01) ← GPT-6.2 Sol `max`
+- GPT-6.2 Astra `medium` (57.1, $1.62) ← GPT-6.2 Sol `max`
+- GPT-6.2 Astra `high` (60.3, $2.07) ← GPT-6.3 Astra `high`
+- GPT-6.2 Astra `max` (62.2, $4) ← GPT-6.3 Astra `xhigh`
+- GPT-6.3 Astra `persistent` (63, $18.53) ← GPT-6.3 Astra `max`
+
+##### AA-CAI-v2.1-Codex-family
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `max` | 25.9 | $0.19 | — | — |  |
+| GPT-6.2 Sol `low` | 37.2 | $0.33 | 80.71 | — | Daily |
+| GPT-6.2 Sol `medium` | 45.4 | $0.57 | 34.17 | 0.42 | 승격 단계 |
+| GPT-6.2 Sol `high` | 47.5 | $0.76 | 11.05 | 0.32 | 승격 단계 |
+| GPT-6.2 Sol `xhigh` | 49.8 | $0.9 | 16.43 | 1.49 | 승격 단계 |
+| GPT-6.3 Astra `medium` | 50 | $1.05 | 1.333 | 0.08 |  |
+| GPT-6.3 Astra `high` | 53.6 | $2.15 | 3.273 | 2.45 | Hard |
+| GPT-6.3 Astra `max` | 55.3 | $6.2 | 0.4198 | 0.13 |  |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `low` (34.4, $0.52) ← GPT-6.2 Sol `low`
+- GPT-6.2 Astra `low` (35.6, $0.7) ← GPT-6.2 Sol `medium`
+- GPT-6.2 Astra `medium` (49.1, $1.2) ← GPT-6.3 Astra `medium`
+- GPT-6.2 Sol `max` (48.6, $1.22) ← GPT-6.3 Astra `medium`
+- GPT-6.1 Terra `max` (48.6, $1.53) ← GPT-6.3 Astra `medium`
+- GPT-6.2 Astra `high` (52.3, $2.37) ← GPT-6.3 Astra `high`
+- GPT-6.2 Astra `xhigh` (53.1, $3.2) ← GPT-6.3 Astra `high`
+- GPT-6.3 Astra `xhigh` (53.6, $3.35) ← GPT-6.3 Astra `high`
+- GPT-6.2 Astra `max` (53.5, $5.12) ← GPT-6.3 Astra `high`
+
+##### FrontierCode2.0-Cognition-family
+
+- 품질 하한: 현재 Daily GPT-6.2 Sol `medium` 38.3
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 4.1 | $0.02 | — | — |  |
+| GPT-6 Luna `medium` | 16.1 | $0.09 | 171.4 | — |  |
+| GPT-6 Luna `high` | 16.5 | $0.12 | 13.33 | 0.08 |  |
+| GPT-6 Luna `xhigh` | 18.4 | $0.13 | 190 | 14.25 |  |
+| GPT-6 Luna `max` | 22.7 | $0.17 | 107.5 | 0.57 |  |
+| GPT-6.2 Sol `low` | 33.1 | $0.4 | 45.22 | 0.42 |  |
+| GPT-6.2 Sol `medium` | 38.3 | $0.69 | 17.93 | 0.40 | Daily = Hard |
+| GPT-6.2 Sol `high` | 39.7 | $0.88 | 7.368 | 0.41 |  |
+| GPT-6.2 Sol `xhigh` | 39.8 | $0.98 | 1 | 0.14 |  |
+| GPT-6.2 Sol `max` | 43.8 | $1.29 | 12.9 | 12.90 | 최후 승격 |
+| GPT-6.3 Astra `xhigh` | 43.9 | $2.89 | 0.0625 | 0.00 |  |
+| GPT-6.2 Astra `xhigh` | 44.1 | $4.29 | 0.1429 | 2.29 |  |
+| GPT-6.2 Astra `max` | 44.2 | $5.97 | 0.05952 | 0.42 |  |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `low` (18.3, $0.74) ← GPT-6.2 Sol `medium`
+- GPT-6.3 Astra `medium` (35.3, $1.34) ← GPT-6.2 Sol `max`
+- GPT-6.2 Astra `low` (38.1, $1.42) ← GPT-6.2 Sol `max`
+- GPT-6.3 Astra `high` (39.3, $2.22) ← GPT-6.2 Sol `max`
+- GPT-6.2 Astra `medium` (42.2, $2.47) ← GPT-6.2 Sol `max`
+- GPT-6.2 Astra `high` (43.6, $3.95) ← GPT-6.3 Astra `xhigh`
+- GPT-6.3 Astra `max` (44.1, $4.56) ← GPT-6.2 Astra `xhigh`
+
+##### CursorBench4.1-family
+
+- 품질 하한: 현재 Daily GPT-6.2 Sol `medium` 50.5
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 15.6 | $0.02 | — | — |  |
+| GPT-6 Luna `medium` | 25.5 | $0.07 | 198 | — |  |
+| GPT-6 Luna `high` | 28.9 | $0.1 | 113.3 | 0.57 |  |
+| GPT-6 Luna `xhigh` | 31 | $0.11 | 210 | 1.85 |  |
+| GPT-6 Luna `max` | 32.8 | $0.15 | 45 | 0.21 |  |
+| GPT-6.1 Terra `low` | 34.9 | $0.17 | 105 | 2.33 |  |
+| GPT-6.2 Sol `low` | 38.4 | $0.36 | 18.42 | 0.18 |  |
+| GPT-6.1 Terra `medium` | 43.6 | $0.37 | 520 | 28.23 |  |
+| GPT-6.1 Terra `high` | 46.7 | $0.55 | 17.22 | 0.03 |  |
+| GPT-6.1 Terra `xhigh` | 49.4 | $0.78 | 11.74 | 0.68 |  |
+| GPT-6.2 Sol `medium` | 50.5 | $0.79 | 110 | 9.37 | Daily |
+| GPT-6.2 Sol `high` | 53 | $1.06 | 9.259 | 0.08 | 승격 단계 |
+| GPT-6.2 Sol `xhigh` | 53.8 | $1.23 | 4.706 | 0.51 |  |
+| GPT-6.1 Terra `max` | 54.6 | $1.56 | 2.424 | 0.52 |  |
+| GPT-6.2 Sol `max` | 57.3 | $1.67 | 24.55 | 10.12 | 승격 단계 |
+| GPT-6.2 Astra `medium` | 58.8 | $3.17 | 1 | 0.04 |  |
+| GPT-6.3 Astra `high` | 62.1 | $4.27 | 3 | 3.00 | 승격 단계 |
+| GPT-6.2 Astra `high` | 62.8 | $5.36 | 0.6422 | 0.21 |  |
+| GPT-6.2 Astra `xhigh` | 63.1 | $6.44 | 0.2778 | 0.43 |  |
+| GPT-6.3 Astra `xhigh` | 64.4 | $6.49 | 26 | 93.60 | Hard |
+| GPT-6.2 Astra `max` | 65.2 | $8.12 | 0.4908 | 0.02 |  |
+| GPT-6.3 Astra `max` | 67.7 | $11.36 | 0.7716 | 1.57 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `low` (44.5, $0.71) ← GPT-6.1 Terra `high`
+- GPT-6.2 Astra `low` (45.7, $1.57) ← GPT-6.1 Terra `max`
+- GPT-6.3 Astra `medium` (56.5, $1.86) ← GPT-6.2 Sol `max`
+
+##### Vals-TB4.1-max-family
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.2 Sol `max` | 58.1 | $1.13 | — | — |  |
+| GPT-6.2 Astra `max` | 65.7 | $4.69 | 2.135 | — |  |
+| GPT-6.3 Astra `max` | 71.7 | $5.53 | 7.143 | 3.35 | Daily = Hard |
+
+지배당한 설정:
+
+- GPT-6.1 Terra `max` (51, $2.16) ← GPT-6.2 Sol `max`
+
+##### Zapier-AB1.5.3-pass5-family
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `max` | 5 | $0.03 | — | — |  |
+| GPT-6.1 Terra `max` | 24 | $0.19 | 118.8 | — | Daily |
+| GPT-6.3 Astra `medium` | 31 | $0.56 | 18.92 | 0.16 | 승격 단계 |
+| GPT-6.3 Astra `high` | 40 | $0.73 | 52.94 | 2.80 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 45 | $0.89 | 31.25 | 0.59 | Hard |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `low` (12, $0.46) ← GPT-6.1 Terra `max`
+- GPT-6.3 Astra `max` (45, $1.18) ← GPT-6.3 Astra `xhigh`
+
+##### Vals-Index-v2.3-leaderboard-family
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.1 Terra `max` | 59.84 | $2.93 | — | — |  |
+| GPT-6.2 Sol `max` | 65 | $3.17 | 21.5 | — | Daily = Hard |
+| GPT-6.2 Astra `max` | 66.91 | $10.66 | 0.255 | 0.01 |  |
+| GPT-6.3 Astra `max` | 71.74 | $19.7 | 0.5343 | 2.10 | 최후 승격 |
+
+#### GPT-6.3 Astra·6.2 Astra 단독
+
+##### AA-II-v5.0.2-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 43.2 | $0.39 | — | — |  |
+| GPT-6.3 Astra `medium` | 57.2 | $1.01 | 22.58 | — | Daily |
+| GPT-6.3 Astra `high` | 61.1 | $1.95 | 4.149 | 0.18 | Hard |
+| GPT-6.3 Astra `xhigh` | 62.2 | $2.74 | 1.392 | 0.34 |  |
+| GPT-6.3 Astra `max` | 64 | $6.13 | 0.531 | 0.38 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `persistent` (63, $18.53) ← GPT-6.3 Astra `max`
+
+
+##### AA-CAI-v2.1-Codex-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 34.4 | $0.52 | — | — |  |
+| GPT-6.3 Astra `medium` | 50 | $1.05 | 29.43 | — | Daily |
+| GPT-6.3 Astra `high` | 53.6 | $2.15 | 3.273 | 0.11 | Hard |
+| GPT-6.3 Astra `max` | 55.3 | $6.2 | 0.4198 | 0.13 |  |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `xhigh` (53.6, $3.35) ← GPT-6.3 Astra `high`
+
+##### FrontierCode2.0-Cognition-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 18.3 | $0.74 | — | — |  |
+| GPT-6.3 Astra `medium` | 35.3 | $1.34 | 28.33 | — | Daily |
+| GPT-6.3 Astra `high` | 39.3 | $2.22 | 4.545 | 0.16 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 43.9 | $2.89 | 6.866 | 1.51 | Hard |
+| GPT-6.3 Astra `max` | 44.1 | $4.56 | 0.1198 | 0.02 |  |
+
+##### CursorBench4.1-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 44.5 | $0.71 | — | — |  |
+| GPT-6.3 Astra `medium` | 56.5 | $1.86 | 10.43 | — | Daily |
+| GPT-6.3 Astra `high` | 62.1 | $4.27 | 2.324 | 0.22 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 64.4 | $6.49 | 1.036 | 0.45 | Hard |
+| GPT-6.3 Astra `max` | 67.7 | $11.36 | 0.6776 | 0.65 | 최후 승격 |
+
+##### Vals-TB4.1-max-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- frontier 구간이 2개 미만이라 급락을 판정하지 못한다
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `max` | 71.7 | $5.53 | — | — | Daily = Hard |
+
+##### Zapier-AB1.5.3-pass5-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 12 | $0.46 | — | — |  |
+| GPT-6.3 Astra `medium` | 31 | $0.56 | 190 | — | Daily |
+| GPT-6.3 Astra `high` | 40 | $0.73 | 52.94 | 0.28 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 45 | $0.89 | 31.25 | 0.59 | Hard |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `max` (45, $1.18) ← GPT-6.3 Astra `xhigh`
+
+##### Vals-Index-v2.3-leaderboard-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- frontier 구간이 2개 미만이라 급락을 판정하지 못한다
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `max` | 71.74 | $19.7 | — | — | Daily = Hard |
+
+##### OpenAI-TB4.1-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 49.7 | $0.68 | — | — |  |
+| GPT-6.3 Astra `medium` | 62.4 | $1.31 | 20.16 | — | Daily |
+| GPT-6.3 Astra `high` | 65.5 | $2.1 | 3.924 | 0.19 | Hard |
+| GPT-6.3 Astra `max` | 67.3 | $4.4 | 0.7826 | 0.20 |  |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `xhigh` (64.8, $2.72) ← GPT-6.3 Astra `high`
+
+##### OpenAI-TB4.1-astra62-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.2 Astra `low` | 51.8 | $1.4 | — | — |  |
+| GPT-6.2 Astra `medium` | 59.1 | $2.21 | 9.012 | — | Daily |
+| GPT-6.2 Astra `high` | 61.2 | $3.2 | 2.121 | 0.24 | Hard |
+| GPT-6.2 Astra `max` | 62.4 | $4.91 | 0.7018 | 0.33 |  |
+
+지배당한 설정:
+
+- GPT-6.2 Astra `xhigh` (60.9, $3.55) ← GPT-6.2 Astra `high`
+
+##### Vals-Index-v2.3-effort-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 56.28 | $1.68 | — | — |  |
+| GPT-6.3 Astra `medium` | 66.12 | $3.31 | 6.037 | — | Daily |
+| GPT-6.3 Astra `high` | 67.96 | $5.31 | 0.92 | 0.15 |  |
+| GPT-6.3 Astra `xhigh` | 69.18 | $7.66 | 0.5191 | 0.56 | Hard |
+| GPT-6.3 Astra `max` | 71.74 | $19.7 | 0.2126 | 0.41 | 최후 승격 |
+
+##### BugHunt-grok-judge-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- frontier 구간이 2개 미만이라 급락을 판정하지 못한다
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `xhigh` | 60.29 | $23.27 | — | — |  |
+| GPT-6.3 Astra `max` | 61.62 | $27.16 | 0.3419 | — | Daily = Hard |
+
+##### BugHunt-gemini-judge-astra63-only
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 47.9 | $8.23 | — | — |  |
+| GPT-6.3 Astra `medium` | 49.52 | $11.1 | 0.5645 | — |  |
+| GPT-6.3 Astra `high` | 56.86 | $19.32 | 0.8929 | 1.58 | Daily = Hard |
+
+
+#### Agent Arena (2026-12-13 Chrome 재조회)
+
+[Agent Arena](https://arena.ai/leaderboard/agent) 2026-12-12 기준 Overall(3,096,182 세션)과 [Coding Index](https://arena.ai/leaderboard/agent/code)(1,145,737 세션)이다. Task Size 50th percentile 화면의 지수와 최근 60일 P50 작업당 비용을 썼다. 95% CI는 차트에 표시된 상위 15개 행만 공개돼 반폭으로 입력했다. 실사용 Agent Mode 세션의 관찰 자료이며 11월 Net Improvement와 다른 지표다. 6.3 Astra는 `max` 한 행만 있고 시간 P50은 N/A다.
+
+##### AgentArena-20261212-overall-index-P50-family
+
+- 품질 하한: 현재 Daily GPT-6.1 Sol `medium` 1,196
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 1,009 | $0.01 | — | — |  |
+| GPT-6 Luna `medium` | 1,058 | $0.03 | 2,450 | — |  |
+| GPT-6 Luna `max` | 1,096 | $0.1 | 542.9 | 0.22 |  |
+| GPT-6.1 Terra `medium` | 1,158 | $0.18 | 775 | 1.43 |  |
+| GPT-6.1 Sol `medium` | 1,196 | $0.45 | 140.7 | 0.18 | Daily |
+| GPT-6.1 Terra `max` | 1,237 | $0.97 | 78.85 | 0.56 | Hard |
+| GPT-6.3 Astra `max` | 1,385 | $4 | 48.84 | 0.62 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.2 Sol `max` (1,168, $1.06) ← GPT-6.1 Terra `max`
+- GPT-6.1 Sol `max` (1,236, $1.16) ← GPT-6.1 Terra `max`
+- GPT-6.2 Astra `max` (1,231, $3.6) ← GPT-6.1 Terra `max`
+
+##### AgentArena-20261212-coding-index-P50-family
+
+- 품질 하한: 현재 Daily GPT-6.1 Sol `medium` 1,219
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 1,036 | $0.01 | — | — |  |
+| GPT-6.1 Terra `medium` | 1,189 | $0.27 | 588.5 | — |  |
+| GPT-6.1 Sol `medium` | 1,219 | $0.99 | 41.67 | 0.07 |  |
+| GPT-6.1 Terra `max` | 1,273 | $1.62 | 85.71 | 2.06 | Daily = Hard |
+| GPT-6.3 Astra `max` | 1,439 | $8.22 | 25.15 | 0.29 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.1 Sol `max` (1,242, $2.31) ← GPT-6.1 Terra `max`
+- GPT-6.2 Astra `max` (1,249, $6.05) ← GPT-6.1 Terra `max`
+
+### 3.13 갱신 재계산 — 2026-12-25
+
+GPT-6.3 Astra 갱신(D+14)과 GPT-6.2 Astra·Sol의 늦은 갱신(D+38)에 맞춰 다시 계산했다. 하한은 이번 갱신 **직전** Daily의 같은 비교 단위 점수다. 비교 조건은 다음과 같다.
+
+- **AA Intelligence Index v5.1.1:** 12월 18일 v5.1에서 구성 평가가 바뀌고 12월 23일 v5.1.1에서 Terminal-Bench 실행 방식이 바뀌었다. v5.0.2 이하 점수와 빼지 않는다. GPT-6.1 Sol과 GPT-6.2 Astra는 AA가 deprecated로 표시해 v5.1.1 지수와 비용이 없다.
+- **AA 구성 평가 비용:** 과제당 반복 전체의 합이다. 1회 비용은 FrontierCode-AA·Terminal-Bench·AutomationBench-AA가 3분의 1, GDP.pdf가 5분의 1이다. 시도 평균을 쓰는 Coding Agent Index 비용과 비교하지 않는다.
+- **AA-Briefcase 하한:** GPT-6.1 Sol `high`의 점수 1470은 현재 값이고 비용 $0.84는 11월 10일 기록이다. 현재 비용은 공개되지 않아 추정치로 본다.
+- **VulcanBench v4:** 23과제 각 1회, judge는 Muse Spark 1.3과 Grok 4.6이다. Codex는 6.2 Sol 0.166.0이고 6.1 Sol은 0.159.0이다.
+- **MacroscopeBench:** 공통 harness, 3회. 6.2·6.3은 `low`~`high`만 있다.
+- **Frontier Review:** Capy의 읽기 전용 harness, 60 PR 1회. 스크립트의 동급 기준(지수 2점)을 쓰기 위해 PR당 버그 수에 10을 곱해 0.2개 차이를 동급으로 보았다. 공개 95% CI는 1.1절에 적었다.
+- **Bug Hunt Bench:** 3회 평균이고 judge가 grok-4.7인 행만 넣었다. Codex 버전은 0.159.0(6.1), 0.166.0(6.2), 0.177.1(6.3)로 다르다.
+- **ToneBench:** 12월 22일 board, 영어 영상 원고 10개, judge 4개. 11월 9일 board와 Elo 척도가 다르다.
+
+**계산하지 않은 비교 단위.** AA CAI v2.1은 3.12절과 값이 같다. 다만 3.12절이 6.1 Sol을 미측정으로 적은 것은 맞지 않으며 `max` 52.16·$1.51(Codex 0.154.0) 한 행이 있다. Zapier 1.5.3에는 6.2 Astra·Sol이 없고 Terra 전 effort가 추가됐다(pass^5 `low` 11%·$0.09, `medium` 17%·$0.11, `high` 15%·$0.13, `xhigh` 18%·$0.14, `max` 24%·$0.19). OSWorld 12월 23일 갱신본에는 GPT-6.x 행이 없다. DeepSWE·SlopCodeBench·FrontierSWE에는 6.2·6.3이 없다.
+
+**공식 tbench.ai 4.1(`max`, 330회, 95% CI).** 비용은 평가 전체 비용을 330으로 나눈 값이다.
+
+| 설정 | 점수 | 시도당 비용 |
+| --- | ---: | ---: |
+| GPT-6.3 Astra `max` | 68.2% ±2.1 | $5.01 |
+| GPT-6.2 Sol `max` | 61.5% ±2.8 | $1.06 |
+| GPT-6.1 Sol `max` | 60.9% ±3.0 | $1.92 |
+
+**Agents’ Last Exam v1.1(122과제 1회).** 비용은 총액을 과제 수로 나눈 값이고 CI는 없다.
+
+| 설정 | pass | 부분 점수 | 과제당 비용 |
+| --- | ---: | ---: | ---: |
+| GPT-6.2 Sol `medium` | 38.5% | 70.3 | $0.61 |
+| GPT-6.3 Astra `low` | 40.2% | 71.4 | $0.53 |
+| GPT-6.3 Astra `medium` | 44.3% | 74.0 | $0.93 |
+| GPT-6.3 Astra `high` | 47.5% | 77.9 | $2.33 |
+| GPT-6.3 Astra `xhigh` | 50.8% | 79.1 | $3.83 |
+| GPT-6.3 Astra `max` | 50.0% | 79.9 | $10.15 |
+
+**코드 리뷰 보조 지표.** SNR과 critical recall은 Macroscope, 나머지는 Frontier Review 값이다.
+
+| 설정 | SNR | critical recall | PR당 버그(95% CI) | precision | PR당 비용 |
+| --- | ---: | ---: | --- | ---: | ---: |
+| GPT-6.1 Sol `high` | 6.93 | 35.7% | 1.75(1.42–2.08) | 80% | $0.32 |
+| GPT-6.1 Terra `medium` | 3.69 | 50.0% | 2.40(1.98–2.83) | 81% | $0.12 |
+| GPT-6.1 Terra `high` | 3.45 | 54.8% | 2.78(2.32–3.27) | 81% | $0.16 |
+| GPT-6.2 Sol `high` | 3.20 | 57.1% | 2.57(2.17–2.98) | 80% | $0.34 |
+| GPT-6.2 Astra `high` | 2.65 | 61.9% | 3.83(3.27–4.47) | 79% | $1.12 |
+| GPT-6.3 Astra `high` | 3.45 | 42.9% | 2.98(2.52–3.47) | 85% | $0.98 |
+
+#### AA Intelligence Index v5.1.1 · 모델군
+
+- 품질 하한: 현재 Daily GPT-6.2 Sol `medium` 47.89
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 8.925 | $0.004834 | — | — |  |
+| GPT-6 Luna `medium` | 16.28 | $0.05237 | 154.7 | — |  |
+| GPT-6.1 Terra `low` | 25.02 | $0.07827 | 337.7 | 2.18 |  |
+| GPT-6.1 Terra `medium` | 33.7 | $0.2037 | 69.17 | 0.20 |  |
+| GPT-6.2 Sol `low` | 35.91 | $0.2201 | 134.6 | 1.95 |  |
+| GPT-6.1 Terra `high` | 37.93 | $0.3121 | 21.95 | 0.16 |  |
+| GPT-6.3 Astra `low` | 38.63 | $0.4077 | 7.287 | 0.33 |  |
+| GPT-6.1 Terra `xhigh` | 41.07 | $0.4592 | 47.41 | 6.51 |  |
+| GPT-6.2 Sol `medium` | 47.89 | $0.4736 | 472.4 | 9.96 | Daily |
+| GPT-6.2 Sol `high` | 51.06 | $0.6483 | 18.12 | 0.04 | 승격 단계 |
+| GPT-6.2 Sol `xhigh` | 51.79 | $0.7326 | 8.716 | 0.48 |  |
+| GPT-6.2 Sol `max` | 53.81 | $1.142 | 4.92 | 0.56 | 승격 단계 |
+| GPT-6.3 Astra `high` | 57.64 | $2.393 | 3.062 | 0.62 | Hard |
+| GPT-6.3 Astra `xhigh` | 58.93 | $3.376 | 1.313 | 0.43 |  |
+| GPT-6.3 Astra `max` | 61.46 | $8.705 | 0.4745 | 0.36 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6 Luna `high` (18.77, $0.1059) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `xhigh` (20.57, $0.16) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `max` (24.39, $0.274) ← GPT-6.2 Sol `low`
+- GPT-6.1 Terra `max` (47.06, $1.077) ← GPT-6.2 Sol `xhigh`
+- GPT-6.3 Astra `medium` (53.68, $1.205) ← GPT-6.2 Sol `max`
+- GPT-6.3 Astra `persistent` (60.75, $30.53) ← GPT-6.3 Astra `max`
+
+#### AA Intelligence Index v5.1.1 · GPT-6.3 Astra 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 38.63 | $0.4077 | — | — |  |
+| GPT-6.3 Astra `medium` | 53.68 | $1.205 | 18.89 | — | Daily |
+| GPT-6.3 Astra `high` | 57.64 | $2.393 | 3.332 | 0.18 | Hard |
+| GPT-6.3 Astra `xhigh` | 58.93 | $3.376 | 1.313 | 0.39 |  |
+| GPT-6.3 Astra `max` | 61.46 | $8.705 | 0.4745 | 0.36 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `persistent` (60.75, $30.53) ← GPT-6.3 Astra `max`
+
+#### AA Intelligence Index v5.1.1 · GPT-6.2 Sol 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.2 Sol `low` | 35.91 | $0.2201 | — | — |  |
+| GPT-6.2 Sol `medium` | 47.89 | $0.4736 | 47.26 | — | Daily |
+| GPT-6.2 Sol `high` | 51.06 | $0.6483 | 18.12 | 0.38 | Hard |
+| GPT-6.2 Sol `xhigh` | 51.79 | $0.7326 | 8.716 | 0.48 |  |
+| GPT-6.2 Sol `max` | 53.81 | $1.142 | 4.92 | 0.56 | 최후 승격 |
+
+#### AA-Briefcase v1.1 (Elo) · 모델군
+
+- 품질 하한: 현재 Daily GPT-6.1 Sol `high` 1,470
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 744 | $0.006086 | — | — |  |
+| GPT-6 Luna `medium` | 1,096 | $0.03312 | 13,005 | — |  |
+| GPT-6 Luna `high` | 1,182 | $0.06221 | 2,981 | 0.23 |  |
+| GPT-6 Luna `xhigh` | 1,233 | $0.0825 | 2,499 | 0.84 |  |
+| GPT-6 Luna `max` | 1,334 | $0.1945 | 903.5 | 0.36 |  |
+| GPT-6.2 Sol `medium` | 1,491 | $0.5248 | 473.9 | 0.52 | Daily |
+| GPT-6.2 Sol `high` | 1,539 | $0.7931 | 180.5 | 0.38 | 승격 단계 |
+| GPT-6.2 Sol `xhigh` | 1,571 | $1.008 | 149.5 | 0.83 | 승격 단계 |
+| GPT-6.2 Sol `max` | 1,607 | $1.566 | 63.35 | 0.42 | 승격 단계 |
+| GPT-6.3 Astra `high` | 1,645 | $3.914 | 16.34 | 0.26 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 1,687 | $5.877 | 21.5 | 1.32 | Hard |
+| GPT-6.3 Astra `max` | 1,748 | $14.43 | 7.107 | 0.33 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.1 Terra `low` (1,031, $0.08483) ← GPT-6 Luna `xhigh`
+- GPT-6.2 Sol `low` (1,229, $0.1806) ← GPT-6 Luna `xhigh`
+- GPT-6.1 Terra `medium` (1,193, $0.1837) ← GPT-6 Luna `xhigh`
+- GPT-6.1 Terra `high` (1,265, $0.2756) ← GPT-6 Luna `max`
+- GPT-6.1 Terra `xhigh` (1,329, $0.4059) ← GPT-6 Luna `max`
+- GPT-6.3 Astra `low` (1,167, $0.4541) ← GPT-6 Luna `max`
+- GPT-6.1 Terra `max` (1,396, $0.8078) ← GPT-6.2 Sol `high`
+- GPT-6.1 Sol `high` (1,470, $0.84) ← GPT-6.2 Sol `high`
+- GPT-6.3 Astra `medium` (1,486, $1.506) ← GPT-6.2 Sol `xhigh`
+- GPT-6.3 Astra `persistent` (1,735, $16.32) ← GPT-6.3 Astra `max`
+
+#### AA-Briefcase v1.1 (Elo) · GPT-6.3 Astra 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 1,167 | $0.4541 | — | — |  |
+| GPT-6.3 Astra `medium` | 1,486 | $1.506 | 303.3 | — | Daily |
+| GPT-6.3 Astra `high` | 1,645 | $3.914 | 66.06 | 0.22 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 1,687 | $5.877 | 21.5 | 0.33 | Hard |
+| GPT-6.3 Astra `max` | 1,748 | $14.43 | 7.107 | 0.33 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `persistent` (1,735, $16.32) ← GPT-6.3 Astra `max`
+
+#### AA-Briefcase v1.1 (Elo) · GPT-6.2 Sol 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.2 Sol `low` | 1,229 | $0.1806 | — | — |  |
+| GPT-6.2 Sol `medium` | 1,491 | $0.5248 | 759.9 | — | Daily |
+| GPT-6.2 Sol `high` | 1,539 | $0.7931 | 180.5 | 0.24 | 승격 단계 |
+| GPT-6.2 Sol `xhigh` | 1,571 | $1.008 | 149.5 | 0.83 | Hard |
+| GPT-6.2 Sol `max` | 1,607 | $1.566 | 63.35 | 0.42 | 최후 승격 |
+
+#### AutomationBench-AA 1.5 · 모델군
+
+- 품질 하한: 현재 Daily GPT-6.2 Sol `medium` 64.73
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 14.03 | $0.006745 | — | — |  |
+| GPT-6 Luna `medium` | 35.41 | $0.0161 | 2,286 | — |  |
+| GPT-6 Luna `high` | 38.65 | $0.0195 | 953.3 | 0.42 |  |
+| GPT-6 Luna `xhigh` | 41.58 | $0.02279 | 890.7 | 0.93 |  |
+| GPT-6 Luna `max` | 45.9 | $0.03352 | 402.5 | 0.45 |  |
+| GPT-6.1 Terra `low` | 52.9 | $0.09753 | 109.5 | 0.27 |  |
+| GPT-6.1 Terra `medium` | 56.81 | $0.117 | 200.7 | 1.83 |  |
+| GPT-6.1 Terra `high` | 60.25 | $0.131 | 245.3 | 1.22 |  |
+| GPT-6.1 Terra `xhigh` | 62.46 | $0.1531 | 100.4 | 0.41 |  |
+| GPT-6.2 Sol `medium` | 64.73 | $0.1975 | 50.93 | 0.51 |  |
+| GPT-6.2 Sol `high` | 67.41 | $0.2253 | 96.51 | 1.89 | Daily |
+| GPT-6.2 Sol `xhigh` | 68.58 | $0.2534 | 41.56 | 0.43 |  |
+| GPT-6.2 Sol `max` | 68.87 | $0.286 | 8.882 | 0.21 |  |
+| GPT-6.3 Astra `medium` | 71.27 | $0.6394 | 6.789 | 0.76 | 승격 단계 |
+| GPT-6.3 Astra `high` | 77.68 | $0.8389 | 32.12 | 4.73 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 80.05 | $1.056 | 10.9 | 0.34 | 승격 단계 |
+| GPT-6.3 Astra `persistent` | 84.48 | $1.409 | 12.57 | 1.15 | Hard |
+
+지배당한 설정:
+
+- GPT-6.2 Sol `low` (52.83, $0.1379) ← GPT-6.1 Terra `high`
+- GPT-6.1 Terra `max` (63.96, $0.205) ← GPT-6.2 Sol `medium`
+- GPT-6.3 Astra `low` (60.96, $0.5239) ← GPT-6.2 Sol `max`
+- GPT-6.3 Astra `max` (82.38, $1.435) ← GPT-6.3 Astra `persistent`
+
+#### AutomationBench-AA 1.5 · GPT-6.3 Astra 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 60.96 | $0.5239 | — | — |  |
+| GPT-6.3 Astra `medium` | 71.27 | $0.6394 | 89.19 | — | Daily |
+| GPT-6.3 Astra `high` | 77.68 | $0.8389 | 32.12 | 0.36 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 80.05 | $1.056 | 10.9 | 0.34 | 승격 단계 |
+| GPT-6.3 Astra `persistent` | 84.48 | $1.409 | 12.57 | 1.15 | Hard |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `max` (82.38, $1.435) ← GPT-6.3 Astra `persistent`
+
+#### AutomationBench-AA 1.5 · GPT-6.2 Sol 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.2 Sol `low` | 52.83 | $0.1379 | — | — |  |
+| GPT-6.2 Sol `medium` | 64.73 | $0.1975 | 199.8 | — | Daily |
+| GPT-6.2 Sol `high` | 67.41 | $0.2253 | 96.51 | 0.48 | Hard |
+| GPT-6.2 Sol `xhigh` | 68.58 | $0.2534 | 41.56 | 0.43 |  |
+| GPT-6.2 Sol `max` | 68.87 | $0.286 | 8.882 | 0.21 |  |
+
+#### GDP.pdf v1.1 All-pass · 모델군
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 11.2 | $0.002298 | — | — |  |
+| GPT-6 Luna `medium` | 26.6 | $0.006047 | 4,108 | — | Daily |
+| GPT-6 Luna `high` | 29.8 | $0.009854 | 840.5 | 0.20 | 승격 단계 |
+| GPT-6 Luna `xhigh` | 35.2 | $0.01343 | 1,512 | 1.80 | 승격 단계 |
+| GPT-6.1 Terra `low` | 37 | $0.02263 | 195.6 | 0.13 |  |
+| GPT-6 Luna `max` | 39.4 | $0.02633 | 649 | 3.32 | 승격 단계 |
+| GPT-6.2 Sol `low` | 40 | $0.03325 | 86.62 | 0.13 |  |
+| GPT-6.1 Terra `medium` | 41.8 | $0.03662 | 534.7 | 6.17 | 승격 단계 |
+| GPT-6.1 Terra `high` | 42 | $0.0508 | 14.1 | 0.03 |  |
+| GPT-6.2 Sol `high` | 42.8 | $0.09008 | 20.37 | 1.44 |  |
+| GPT-6.2 Sol `xhigh` | 45.2 | $0.1194 | 81.89 | 4.02 | Hard |
+| GPT-6.3 Astra `high` | 45.8 | $0.3456 | 2.652 | 0.03 |  |
+| GPT-6.3 Astra `xhigh` | 47 | $0.5039 | 7.583 | 2.86 |  |
+| GPT-6.3 Astra `max` | 47.6 | $0.8024 | 2.01 | 0.27 | 최후 승격 |
+| GPT-6.3 Astra `persistent` | 47.8 | $1.08 | 0.7212 | 0.36 |  |
+
+지배당한 설정:
+
+- GPT-6.2 Sol `medium` (41.2, $0.06317) ← GPT-6.1 Terra `high`
+- GPT-6.1 Terra `xhigh` (41, $0.07655) ← GPT-6.1 Terra `high`
+- GPT-6.1 Terra `max` (42.6, $0.1391) ← GPT-6.2 Sol `xhigh`
+- GPT-6.3 Astra `low` (42.2, $0.1448) ← GPT-6.2 Sol `xhigh`
+- GPT-6.2 Sol `max` (44.8, $0.1552) ← GPT-6.2 Sol `xhigh`
+- GPT-6.3 Astra `medium` (45.2, $0.2043) ← GPT-6.2 Sol `xhigh`
+
+#### GDP.pdf v1.1 All-pass · GPT-6.3 Astra 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 42.2 | $0.1448 | — | — |  |
+| GPT-6.3 Astra `medium` | 45.2 | $0.2043 | 50.4 | — | Daily = Hard |
+| GPT-6.3 Astra `high` | 45.8 | $0.3456 | 4.247 | 0.08 |  |
+| GPT-6.3 Astra `xhigh` | 47 | $0.5039 | 7.583 | 1.79 |  |
+| GPT-6.3 Astra `max` | 47.6 | $0.8024 | 2.01 | 0.27 | 최후 승격 |
+| GPT-6.3 Astra `persistent` | 47.8 | $1.08 | 0.7212 | 0.36 |  |
+
+#### GDP.pdf v1.1 All-pass · GPT-6.2 Sol 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.2 Sol `low` | 40 | $0.03325 | — | — |  |
+| GPT-6.2 Sol `medium` | 41.2 | $0.06317 | 40.11 | — |  |
+| GPT-6.2 Sol `high` | 42.8 | $0.09008 | 59.46 | 1.48 |  |
+| GPT-6.2 Sol `xhigh` | 45.2 | $0.1194 | 81.89 | 1.38 | Daily = Hard |
+
+지배당한 설정:
+
+- GPT-6.2 Sol `max` (44.8, $0.1552) ← GPT-6.2 Sol `xhigh`
+
+#### FrontierCode-AA 2.0 · 모델군
+
+- 품질 하한: 현재 Daily GPT-6.2 Sol `medium` 41.4
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 2.195 | $0.00733 | — | — |  |
+| GPT-6 Luna `medium` | 12.77 | $0.05632 | 215.9 | — |  |
+| GPT-6 Luna `high` | 18.6 | $0.09167 | 165 | 0.76 |  |
+| GPT-6.1 Terra `low` | 24.49 | $0.1067 | 392.6 | 2.38 |  |
+| GPT-6.2 Sol `low` | 31.37 | $0.2236 | 58.88 | 0.15 |  |
+| GPT-6.1 Terra `medium` | 34.54 | $0.2575 | 93.39 | 1.59 |  |
+| GPT-6.1 Terra `high` | 37.46 | $0.3919 | 21.75 | 0.23 |  |
+| GPT-6.2 Sol `medium` | 41.4 | $0.4577 | 59.81 | 2.75 | Daily |
+| GPT-6.2 Sol `xhigh` | 42.75 | $0.8015 | 3.939 | 0.07 |  |
+| GPT-6.3 Astra `medium` | 44.78 | $1.186 | 5.261 | 1.34 | Hard |
+| GPT-6.3 Astra `high` | 44.95 | $2.557 | 0.1295 | 0.02 |  |
+| GPT-6.3 Astra `max` | 48.36 | $7.781 | 0.6525 | 5.04 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6 Luna `xhigh` (18.42, $0.1293) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `max` (25.17, $0.2241) ← GPT-6.2 Sol `low`
+- GPT-6.3 Astra `low` (23.25, $0.414) ← GPT-6.1 Terra `high`
+- GPT-6.1 Terra `xhigh` (36.86, $0.5702) ← GPT-6.2 Sol `medium`
+- GPT-6.2 Sol `high` (40.22, $0.6579) ← GPT-6.2 Sol `medium`
+- GPT-6.1 Terra `max` (42.08, $1.293) ← GPT-6.3 Astra `medium`
+- GPT-6.2 Sol `max` (44.38, $1.298) ← GPT-6.3 Astra `medium`
+- GPT-6.3 Astra `xhigh` (44.65, $3.751) ← GPT-6.3 Astra `high`
+- GPT-6.3 Astra `persistent` (48.05, $18.61) ← GPT-6.3 Astra `max`
+
+#### FrontierCode-AA 2.0 · GPT-6.3 Astra 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 23.25 | $0.414 | — | — |  |
+| GPT-6.3 Astra `medium` | 44.78 | $1.186 | 27.88 | — | Daily = Hard |
+| GPT-6.3 Astra `high` | 44.95 | $2.557 | 0.1295 | 0.00 |  |
+| GPT-6.3 Astra `max` | 48.36 | $7.781 | 0.6525 | 5.04 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `xhigh` (44.65, $3.751) ← GPT-6.3 Astra `high`
+- GPT-6.3 Astra `persistent` (48.05, $18.61) ← GPT-6.3 Astra `max`
+
+#### FrontierCode-AA 2.0 · GPT-6.2 Sol 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.2 Sol `low` | 31.37 | $0.2236 | — | — |  |
+| GPT-6.2 Sol `medium` | 41.4 | $0.4577 | 42.83 | — | Daily = Hard |
+| GPT-6.2 Sol `xhigh` | 42.75 | $0.8015 | 3.939 | 0.09 |  |
+| GPT-6.2 Sol `max` | 44.38 | $1.298 | 3.279 | 0.83 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.2 Sol `high` (40.22, $0.6579) ← GPT-6.2 Sol `medium`
+
+#### AA Terminal-Bench 4.1 · 모델군
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 0 | $0.005448 | — | — |  |
+| GPT-6 Luna `medium` | 2.525 | $0.07815 | 34.73 | — |  |
+| GPT-6.1 Terra `low` | 15.15 | $0.1066 | 443.8 | 12.78 | Daily |
+| GPT-6.1 Terra `medium` | 31.82 | $0.2757 | 98.59 | 0.22 | 승격 단계 |
+| GPT-6.2 Sol `low` | 37.88 | $0.35 | 81.48 | 0.83 | 승격 단계 |
+| GPT-6.1 Terra `high` | 42.93 | $0.4375 | 57.72 | 0.71 | 승격 단계 |
+| GPT-6.3 Astra `low` | 48.48 | $0.5506 | 49.14 | 0.85 | 승격 단계 |
+| GPT-6.2 Sol `medium` | 53.54 | $0.6775 | 39.8 | 0.81 | 승격 단계 |
+| GPT-6.2 Sol `high` | 58.08 | $0.7706 | 48.83 | 1.23 | 승격 단계 |
+| GPT-6.3 Astra `medium` | 60.61 | $1.257 | 5.196 | 0.11 | 승격 단계 |
+| GPT-6.3 Astra `high` | 64.14 | $2.39 | 3.12 | 0.60 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 66.67 | $3.096 | 3.574 | 1.15 | Hard |
+
+지배당한 설정:
+
+- GPT-6 Luna `high` (5.051, $0.1324) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `xhigh` (8.081, $0.2512) ← GPT-6.1 Terra `low`
+- GPT-6 Luna `max` (12.63, $0.3082) ← GPT-6.1 Terra `medium`
+- GPT-6.1 Terra `xhigh` (46.46, $0.657) ← GPT-6.3 Astra `low`
+- GPT-6.2 Sol `xhigh` (55.05, $0.9339) ← GPT-6.2 Sol `high`
+- GPT-6.2 Sol `max` (60.1, $1.294) ← GPT-6.3 Astra `medium`
+- GPT-6.1 Terra `max` (56.57, $1.485) ← GPT-6.3 Astra `medium`
+- GPT-6.3 Astra `max` (66.16, $5.667) ← GPT-6.3 Astra `xhigh`
+- GPT-6.3 Astra `persistent` (63.64, $26.26) ← GPT-6.3 Astra `xhigh`
+
+#### AA Terminal-Bench 4.1 · GPT-6.3 Astra 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.3 Astra `low` | 48.48 | $0.5506 | — | — |  |
+| GPT-6.3 Astra `medium` | 60.61 | $1.257 | 17.17 | — | Daily |
+| GPT-6.3 Astra `high` | 64.14 | $2.39 | 3.12 | 0.18 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 66.67 | $3.096 | 3.574 | 1.15 | Hard |
+
+지배당한 설정:
+
+- GPT-6.3 Astra `max` (66.16, $5.667) ← GPT-6.3 Astra `xhigh`
+- GPT-6.3 Astra `persistent` (63.64, $26.26) ← GPT-6.3 Astra `xhigh`
+
+#### AA Terminal-Bench 4.1 · GPT-6.2 Sol 단독
+
+- 품질 하한: 없음 (incumbent 미지정)
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.2 Sol `low` | 37.88 | $0.35 | — | — |  |
+| GPT-6.2 Sol `medium` | 53.54 | $0.6775 | 47.81 | — |  |
+| GPT-6.2 Sol `high` | 58.08 | $0.7706 | 48.83 | 1.02 | Daily = Hard |
+| GPT-6.2 Sol `max` | 60.1 | $1.294 | 3.863 | 0.08 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.2 Sol `xhigh` (55.05, $0.9339) ← GPT-6.2 Sol `high`
+
+#### VulcanBench Frontier v4 (Codex) · 모델군
+
+- 품질 하한: 현재 Daily GPT-6.1 Sol `medium` 86.44
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `medium` | 45.72 | $0.0095 | — | — |  |
+| GPT-6 Luna `high` | 57.35 | $0.0519 | 274.3 | — |  |
+| GPT-6 Luna `max` | 81.42 | $0.0975 | 527.9 | 1.92 |  |
+| GPT-6.2 Sol `low` | 88.44 | $0.2331 | 51.77 | 0.10 | Daily = Hard |
+| GPT-6.2 Sol `medium` | 88.94 | $0.3254 | 5.417 | 0.10 |  |
+| GPT-6.1 Terra `max` | 90 | $0.3564 | 34.19 | 6.31 |  |
+
+지배당한 설정:
+
+- GPT-6 Luna `low` (40.83, $0.0278) ← GPT-6 Luna `medium`
+- GPT-6.1 Terra `low` (74.95, $0.1139) ← GPT-6 Luna `max`
+- GPT-6.1 Terra `high` (79.19, $0.1283) ← GPT-6 Luna `max`
+- GPT-6.1 Terra `medium` (80.1, $0.1388) ← GPT-6 Luna `max`
+- GPT-6 Luna `xhigh` (78.79, $0.1597) ← GPT-6 Luna `max`
+- GPT-6.1 Terra `xhigh` (83.68, $0.2405) ← GPT-6.2 Sol `low`
+- GPT-6.1 Sol `low` (86.22, $0.306) ← GPT-6.2 Sol `low`
+- GPT-6.1 Sol `high` (88.23, $0.3301) ← GPT-6.2 Sol `medium`
+- GPT-6.1 Sol `medium` (86.44, $0.3986) ← GPT-6.1 Terra `max`
+- GPT-6.2 Sol `high` (88.86, $0.4065) ← GPT-6.1 Terra `max`
+- GPT-6.1 Sol `xhigh` (88.78, $0.4346) ← GPT-6.1 Terra `max`
+- GPT-6.1 Sol `max` (88.35, $0.4583) ← GPT-6.1 Terra `max`
+- GPT-6.2 Sol `xhigh` (89.01, $0.4586) ← GPT-6.1 Terra `max`
+- GPT-6.2 Astra `low` (87.68, $0.5213) ← GPT-6.1 Terra `max`
+- GPT-6.2 Sol `max` (88.74, $0.5493) ← GPT-6.1 Terra `max`
+- GPT-6.2 Astra `medium` (88.89, $0.6662) ← GPT-6.1 Terra `max`
+- GPT-6.2 Astra `high` (89.26, $0.9966) ← GPT-6.1 Terra `max`
+- GPT-6.2 Astra `xhigh` (89.05, $1.3) ← GPT-6.1 Terra `max`
+- GPT-6.2 Astra `max` (89.42, $2.416) ← GPT-6.1 Terra `max`
+
+#### MacroscopeBench All bugs F1 · 모델군
+
+- 품질 하한: 현재 Daily GPT-6.1 Sol `high` 76.7
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 44.7 | $0.0187 | — | — |  |
+| GPT-6 Luna `medium` | 62.4 | $0.0329 | 1,246 | — |  |
+| GPT-6 Luna `high` | 65.6 | $0.0467 | 231.9 | 0.19 |  |
+| GPT-6 Luna `xhigh` | 68.2 | $0.0629 | 160.5 | 0.69 |  |
+| GPT-6.2 Sol `low` | 73 | $0.0813 | 260.9 | 1.63 |  |
+| GPT-6.1 Terra `low` | 76.1 | $0.18 | 31.41 | 0.12 |  |
+| GPT-6.2 Astra `low` | 77.9 | $0.3327 | 11.79 | 0.38 |  |
+| GPT-6.1 Terra `medium` | 81.2 | $0.3469 | 232.4 | 19.71 | Daily |
+| GPT-6.1 Terra `high` | 82.3 | $0.566 | 5.021 | 0.02 |  |
+| GPT-6.2 Astra `high` | 83.2 | $2.173 | 0.5602 | 0.11 | Hard |
+
+지배당한 설정:
+
+- GPT-6 Luna `max` (72.5, $0.1302) ← GPT-6.2 Sol `low`
+- GPT-6.1 Sol `low` (70.6, $0.155) ← GPT-6.2 Sol `low`
+- GPT-6.3 Astra `low` (74, $0.2286) ← GPT-6.1 Terra `low`
+- GPT-6.1 Sol `medium` (73.5, $0.2769) ← GPT-6.1 Terra `low`
+- GPT-6.2 Sol `medium` (80, $0.3572) ← GPT-6.1 Terra `medium`
+- GPT-6.3 Astra `medium` (78.2, $0.3944) ← GPT-6.1 Terra `medium`
+- GPT-6.1 Sol `high` (76.7, $0.5587) ← GPT-6.1 Terra `medium`
+- GPT-6.2 Sol `high` (81.7, $0.6886) ← GPT-6.1 Terra `high`
+- GPT-6.2 Astra `medium` (81.4, $0.7881) ← GPT-6.1 Terra `high`
+- GPT-6.1 Sol `xhigh` (77.2, $0.7883) ← GPT-6.1 Terra `high`
+- GPT-6.1 Sol `max` (78.5, $1.046) ← GPT-6.1 Terra `high`
+- GPT-6.3 Astra `high` (81.6, $1.072) ← GPT-6.1 Terra `high`
+
+#### Bug Hunt Bench 3회·grok-4.7 judge · 모델군
+
+- 품질 하한: 현재 Daily GPT-6.1 Sol `xhigh` 42.7
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.1 Terra `low` | 6 | $0.3 | — | — |  |
+| GPT-6.1 Terra `medium` | 7.3 | $0.31 | 130 | — |  |
+| GPT-6.1 Terra `high` | 9.7 | $0.56 | 9.6 | 0.07 |  |
+| GPT-6.1 Terra `xhigh` | 11.3 | $0.75 | 8.421 | 0.88 |  |
+| GPT-6.2 Sol `low` | 36 | $1.96 | 20.41 | 2.42 |  |
+| GPT-6.2 Sol `medium` | 45.7 | $3.22 | 7.698 | 0.38 | Daily |
+| GPT-6.2 Sol `xhigh` | 49 | $3.89 | 4.925 | 0.64 | 승격 단계 |
+| GPT-6.2 Sol `high` | 49.7 | $4.14 | 2.8 | 0.57 |  |
+| GPT-6.2 Sol `max` | 54.7 | $7 | 1.748 | 0.62 | 승격 단계 |
+| GPT-6.3 Astra `xhigh` | 63.3 | $23.27 | 0.5286 | 0.30 | Hard |
+| GPT-6.3 Astra `max` | 64.7 | $27.16 | 0.3599 | 0.68 |  |
+
+지배당한 설정:
+
+- GPT-6.1 Terra `max` (40.7, $3.88) ← GPT-6.2 Sol `medium`
+- GPT-6.1 Sol `xhigh` (42.7, $4.35) ← GPT-6.2 Sol `high`
+- GPT-6.1 Sol `max` (44.3, $5.88) ← GPT-6.2 Sol `high`
+- GPT-6.2 Astra `low` (46.3, $7.28) ← GPT-6.2 Sol `max`
+- GPT-6.2 Astra `medium` (50.3, $12.34) ← GPT-6.2 Sol `max`
+- GPT-6.2 Astra `max` (62.7, $28.35) ← GPT-6.3 Astra `max`
+
+#### Frontier Review bugs/PR × 10 · 모델군
+
+- 품질 하한: 현재 Daily GPT-6.1 Sol `high` 17.5
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | 4.3 | $0.0079 | — | — |  |
+| GPT-6 Luna `medium` | 10 | $0.0183 | 548.1 | — |  |
+| GPT-6 Luna `high` | 10.3 | $0.0235 | 57.69 | 0.11 |  |
+| GPT-6.1 Terra `low` | 17 | $0.0706 | 142.3 | 2.47 |  |
+| GPT-6.1 Terra `medium` | 24 | $0.1232 | 133.1 | 0.94 |  |
+| GPT-6.1 Terra `high` | 27.8 | $0.1629 | 95.72 | 0.72 | Daily |
+| GPT-6.1 Terra `xhigh` | 30.5 | $0.2563 | 28.91 | 0.30 | 승격 단계 |
+| GPT-6.2 Astra `high` | 38.3 | $1.124 | 8.987 | 0.31 | Hard |
+| GPT-6.2 Astra `xhigh` | 39.7 | $1.352 | 6.143 | 0.68 |  |
+
+지배당한 설정:
+
+- GPT-6 Luna `xhigh` (9.5, $0.0283) ← GPT-6 Luna `high`
+- GPT-6.2 Sol `low` (14, $0.1018) ← GPT-6.1 Terra `low`
+- GPT-6.1 Sol `low` (10.2, $0.1449) ← GPT-6.1 Terra `medium`
+- GPT-6.1 Sol `medium` (14.8, $0.22) ← GPT-6.1 Terra `high`
+- GPT-6.2 Sol `medium` (23.2, $0.2256) ← GPT-6.1 Terra `high`
+- GPT-6.1 Sol `high` (17.5, $0.3221) ← GPT-6.1 Terra `xhigh`
+- GPT-6.3 Astra `low` (15.5, $0.3225) ← GPT-6.1 Terra `xhigh`
+- GPT-6.2 Sol `high` (25.7, $0.3391) ← GPT-6.1 Terra `xhigh`
+- GPT-6.2 Astra `low` (21.2, $0.3554) ← GPT-6.1 Terra `xhigh`
+- GPT-6.2 Sol `xhigh` (27, $0.418) ← GPT-6.1 Terra `xhigh`
+- GPT-6.3 Astra `medium` (20.3, $0.5114) ← GPT-6.1 Terra `xhigh`
+- GPT-6.2 Astra `medium` (29.5, $0.59) ← GPT-6.1 Terra `xhigh`
+- GPT-6.3 Astra `high` (29.8, $0.9813) ← GPT-6.1 Terra `xhigh`
+- GPT-6.3 Astra `xhigh` (35.5, $1.49) ← GPT-6.2 Astra `xhigh`
+
+#### ToneBench 2026-12-22 (Elo) · 모델군
+
+- 품질 하한: 현재 Daily GPT-6 Sol `medium` 1,820
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 25 (elo)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `medium` | 1,603 | $0.00269 | — | — |  |
+| GPT-6 Luna `high` | 1,625 | $0.00295 | 85,000 | — |  |
+| GPT-6.1 Terra `medium` | 1,797 | $0.02689 | 7,168 | 0.08 |  |
+| GPT-6.1 Terra `low` | 1,801 | $0.02695 | 73,333 | 10.23 |  |
+| GPT-6.1 Terra `high` | 1,805 | $0.02747 | 7,500 | 0.10 |  |
+| GPT-6.2 Sol `low` | 1,994 | $0.05301 | 7,388 | 0.99 | Daily |
+| GPT-6.3 Astra `medium` | 2,195 | $0.2314 | 1,127 | 0.15 | Hard |
+
+지배당한 설정:
+
+- GPT-6 Luna `max` (1,624, $0.00487) ← GPT-6 Luna `high`
+- GPT-6.1 Terra `xhigh` (1,786, $0.02786) ← GPT-6.1 Terra `high`
+- GPT-6.1 Sol `low` (1,752, $0.05198) ← GPT-6.1 Terra `high`
+- GPT-6.1 Sol `medium` (1,726, $0.05314) ← GPT-6.2 Sol `low`
+- GPT-6 Sol `medium` (1,820, $0.05655) ← GPT-6.2 Sol `low`
+- GPT-6.2 Sol `medium` (1,961, $0.0567) ← GPT-6.2 Sol `low`
+- GPT-6.1 Sol `high` (1,680, $0.06668) ← GPT-6.2 Sol `low`
+- GPT-6.1 Terra `max` (1,806, $0.07147) ← GPT-6.2 Sol `low`
+- GPT-6.2 Sol `high` (1,948, $0.07283) ← GPT-6.2 Sol `low`
+- GPT-6.2 Sol `xhigh` (1,935, $0.09949) ← GPT-6.2 Sol `low`
+- GPT-6 Sol `max` (1,888, $0.1237) ← GPT-6.2 Sol `low`
+- GPT-6.1 Sol `xhigh` (1,728, $0.1749) ← GPT-6.2 Sol `low`
+- GPT-6.2 Astra `medium` (1,949, $0.2073) ← GPT-6.2 Sol `low`
+- GPT-6.1 Sol `max` (1,751, $0.2262) ← GPT-6.2 Sol `low`
+- GPT-6 Astra `medium` (1,706, $0.2646) ← GPT-6.3 Astra `medium`
+- GPT-6.2 Sol `max` (1,930, $0.2739) ← GPT-6.3 Astra `medium`
+- GPT-6.3 Astra `max` (2,194, $0.7049) ← GPT-6.3 Astra `medium`
+- GPT-6 Astra `max` (1,724, $1.06) ← GPT-6.3 Astra `medium`
+- GPT-6.2 Astra `max` (1,964, $1.273) ← GPT-6.3 Astra `medium`
+
+### 3.14 벤치마크 목록 보강 — 2026-12-25
+
+[[AI/ai-benchmarks|AI Benchmarks]]에 있지만 3.13절에서 다루지 않은 평가의 최신 결과를 확인했다. 문서 산출물과 장기 도구 세션의 권장을 바꾸고, 나머지는 유지한다.
+
+**문서·분석 산출물: 6.2 Sol과 6.1 Sol의 같은 조건 비교.** GDPval v2와 LifeVal은 [OpenAI 내부 측정](https://openai.com/index/introducing-gpt-6-2-astra-sol/)이다. GDPval v2는 달러 비용이 없어 출력 토큰을 적었고, 두 평가 모두 CI가 없다.
+
+| 평가 | effort | GPT-6.2 Sol | GPT-6.1 Sol |
+| --- | --- | ---: | ---: |
+| GDPval v2 | `low` | 23.1% / 2.0k | 28.8% / 4.7k |
+| | `medium` | 34.8% / 4.7k | 35.1% / 10.9k |
+| | `high` | 42.7% / 12.4k | 40.2% / 19.7k |
+| | `xhigh` | 45.0% / 18.8k | 40.0% / 24.4k |
+| | `max` | 46.9% / 33.4k | 41.5% / 40.4k |
+| [APEX-Agents](https://epoch.ai/data/processed_data_for_eci.csv)(Epoch 재게시) | `max` | 66.6% | 60.0% |
+| [GDP.xlsx](https://surgehq.ai/benchmarks/gdp-xlsx) | `max` | 32.7% | 26.1% |
+| [AA-AnalystAgent](https://artificialanalysis.ai/evaluations/aa-analyst-agent) pass^5 | `max` | 53.75% / $0.109 | 50.0% / $0.096 |
+| [GDPval-AA](https://artificialanalysis.ai/evaluations/gdpval-aa) | `max` | 1552 (1530–1573) | **1613** (1594–1633) |
+| [Plotly](https://plotly.com/blog/introducing-dataanalyticsbench/) | 기본값 | 40/43 / $1.22 | **43/43** / $2.61 |
+
+- 6.2 Sol이 앞서는 평가가 더 많지만, 독립 평가인 GDPval-AA는 반대다. 이 때문에 단일 산출물은 6.1 Sol과의 비교를 남긴다.
+- Surge DAYJOB은 회계·법률·세무·재무가 약 1%p 차이로 비슷하고, 의료는 6.1 Sol이 25.2% 대 17.2%로 높다. CI는 공개되지 않았다.
+- 6.2 Sol `low`는 GDPval v2와 LifeVal(25.3%, 6.1 Sol 66.8%)에서 크게 낮다. 글쓰기 밖에서는 `low`를 쓰지 않는다.
+
+**일반 코딩: [Ramp SWE-Bench v2](https://labs.ramp.com/swebench/v2).** 500과제 1회, 모두 `high`다. 공개 CSV를 집계한 값이며, 차감 후는 자동 감사가 표시한 통과를 실패로 바꾼 통과율이다. 두 harness의 비용은 서로 비교하지 않는다.
+
+| 설정 | native 통과율 / 차감 후 / 비용 | bash harness 통과율 / 비용 |
+| --- | ---: | ---: |
+| GPT-6.3 Astra | 76.4% / 75.8% / $3.49 | 80.8% / $1.93 |
+| GPT-6.2 Astra | 76.4% / 73.2% / $3.31 | 75.0% / $1.03 |
+| GPT-6.2 Sol | 73.4% / 72.0% / $1.05 | 72.4% / $0.28 |
+| GPT-6.1 Terra | 70.4% / 68.8% / $0.46 | 60.6% / $0.13 |
+| GPT-6.1 Sol | 59.6% / 58.8% / $0.74 | 52.0% / $0.27 |
+| GPT-6 Luna | 52.4% / 52.2% / $0.07 | 42.6% / $0.02 |
+
+Terra는 native harness에서만 6.2 Sol에 가깝다. effort를 하나만 측정했으므로 effort 선택에는 쓰지 않는다.
+
+**multi-agent와 단독 실행.** [Kevin Kern의 장기 과제](https://kevinkern.dev/meta)(`high`, 구성마다 1회)에서 6.2 Sol 단독은 87.5점·$2.89다. 6.2 Astra 리뷰를 더하면 86.0점·$5.79, Opus 5.5가 Sol 5개를 총괄하고 6.2 Astra가 리뷰하면 85.3점·$26.08이다. 소형 과제에서는 같은 리뷰가 83.0점·$2.65를 88.0점·$5.54로 올렸다. 개인 앱의 1회 실행이므로 방향만 참고한다. 단독 실행으로 시작하고, 독립적으로 나눌 수 있는 작업이거나 리뷰 이득을 확인했을 때 agent를 늘린다.
+
+**추론·사실성·창작(`max`).**
+
+| 평가 | 6.3 Astra | 6.2 Astra | 6.2 Sol | 6.1 Sol | Terra |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [ArXivMath 11월](https://matharena.ai/?comp=arxivmath)(95% CI) | 95.9 ±3.9 / $7.03 | 85.7 ±6.9 / $4.61 | 85.7 ±6.9 / $1.31 | — | — |
+| [SimpleQA Verified](https://epoch.ai/benchmarks/simple-qa-verified) | 76.4 | 78.5 | 70.8 | 73.9 | 57.3 |
+| [HANDBOOK.md](https://surgehq.ai/benchmarks)(100쪽 규정 준수) | 49.0 | 45.8 | 34.5 | 28.6 | — |
+| Arena Creative Writing([Arena 공식 dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset), 12월 24일) | 1550 | 1403 | 1389 | 1420 | 1404 |
+
+SimpleQA Verified는 모르면 추측하라고 지시하므로 지식 범위만 본다. FrontierMath와 GPQA Diamond는 상위 모델이 90% 이상에 몰려 근거로 쓰지 않았다.
+
+**장기 도구 세션.** Agent Arena는 웹 화면 대신 운영자가 공개한 [Arena 공식 dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)의 12월 23일 값을 썼다. 점수는 IPS 추정치에 100을 곱한 값이라 3.12절의 1,000점대 Index와 비교하지 않는다. [Vending-Bench 3](https://andonlabs.com/evals/vending-bench-3)(agent 2개 팀, 6회, ±SE)은 6.3 Astra $73.6k ±13.5k·run당 $163, 6.2 Sol $12.4k·$36, Terra $11.4k·$39다.
+
+#### Agent Arena IPS 2026-12-23 (P50) · GPT 모델군
+
+- 품질 하한: 이전 Daily GPT-6.1 Sol `medium` 10.37
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (index)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6 Luna `low` | -8.65 | $0.01 | — | — |  |
+| GPT-6 Luna `medium` | -5 | $0.029 | 192.1 | — |  |
+| GPT-6 Luna `max` | -0.77 | $0.099 | 60.43 | 0.31 |  |
+| GPT-6.1 Terra `medium` | 6.67 | $0.181 | 90.73 | 1.50 |  |
+| GPT-6.1 Sol `medium` | 10.37 | $0.426 | 15.1 | 0.17 |  |
+| GPT-6.3 Astra `medium` | 21.09 | $0.787 | 29.7 | 1.97 | Daily = Hard |
+| GPT-6.3 Astra `max` | 29.53 | $3.95 | 2.668 | 0.09 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.1 Terra `max` (13.58, $0.967) ← GPT-6.3 Astra `medium`
+- GPT-6.2 Sol `max` (12.23, $1.059) ← GPT-6.3 Astra `medium`
+- GPT-6.1 Sol `max` (13.46, $1.202) ← GPT-6.3 Astra `medium`
+- GPT-6.2 Astra `max` (14.72, $3.601) ← GPT-6.3 Astra `medium`
+
+**일상 과제.** LifeVal은 작업 유형 행에 넣지 않고 6.2 Sol의 effort 선택을 확인하는 데만 썼다.
+
+#### LifeVal (OpenAI) · 6.2 Sol·6.1 Sol
+
+- 품질 하한: 이전 문서 Daily GPT-6.1 Sol `high` 77.1
+- 동급 판정: 두 설정 모두 CI가 있으면 CI 겹침, 아니면 차이 < 2 (pct)
+
+| 설정 | 점수 | 작업당 비용 | 한계 가성비 | 직전 구간 대비 | 참고 역할 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.2 Sol `low` | 25.3 | $0.089 | — | — |  |
+| GPT-6.2 Sol `medium` | 70.3 | $0.38 | 154.6 | — |  |
+| GPT-6.2 Sol `high` | 80.8 | $0.65 | 38.89 | 0.25 | Daily = Hard |
+| GPT-6.2 Sol `xhigh` | 82.6 | $0.88 | 7.826 | 0.20 |  |
+| GPT-6.2 Sol `max` | 83.8 | $1.27 | 3.077 | 0.39 | 최후 승격 |
+
+지배당한 설정:
+
+- GPT-6.1 Sol `low` (66.8, $0.52) ← GPT-6.2 Sol `medium`
+- GPT-6.1 Sol `medium` (75.5, $0.73) ← GPT-6.2 Sol `high`
+- GPT-6.1 Sol `high` (77.1, $0.88) ← GPT-6.2 Sol `xhigh`
+- GPT-6.1 Sol `xhigh` (77.8, $0.96) ← GPT-6.2 Sol `xhigh`
+- GPT-6.1 Sol `max` (79.5, $1.27) ← GPT-6.2 Sol `max`
+
+
 ## 4. 모델별 effort 역할
 
 | 모델 | `low` | `medium` | `high` | `xhigh` | `max` |
 | ---- | ----- | -------- | ------ | ------- | ----- |
-| GPT-6.2 Sol | Terra 실패 건의 대량 비용 실험 | 범용 Daily, Cognition·AA 지수·Zapier 단독 Daily | 범용 Hard, 일반 코딩·Zapier는 조건부 비교. AA 단독 Hard | Cognition에서 통과율은 `high`와 같고 더 비쌈. Zapier는 `high`에 지배당함. 저장소 전체 버그 탐색·수정 비용 실험 | Cognition·AA 단독 최후 승격, Vals 터미널 Hard, Bug Hunt 검증 실패 후 비교 |
-| GPT-6.2 Astra | 범용 시작 전 Sol 비용·결과 확인 | AA·Cognition·Zapier 단독 Daily. Cognition 모델군에서는 Sol `max`에 지배당함 | 복합 추론 승격·Zapier Hard | AA 현 모델군·단독 Hard, 전문 산출물 검토 실패와 저장소 전체 탐색·수정의 검증된 미탐지에서 비교. Zapier는 `high`에 지배당함 | Zapier·Vals 터미널의 최후 승격과 Vals Science 품질 비교. Cognition에선 Sol `max`와 통과율 동률 |
+| GPT-6.2 Sol | 글쓰기 Daily(ToneBench 원고 범위). 코딩·문서·일상 과제에는 비권장(CAI 37.2, GDPval v2 23.1%, LifeVal 25.3%) | 범용 Daily, 장기 코딩 Daily, 업무 자동화 Daily, 대량 처리 최후 승격 | 범용 Hard, 터미널 Daily, 자동화의 첫 비교 설정, 문서 산출물 Daily | 문서 산출물 Hard, 장기 코딩 Hard, 긴 PDF Hard, 저장소 전체 결함 탐색·수정 시작점 | 일반 코딩 최후 승격 전 단계, 저장소 전체 결함 수정의 다음 단계. 터미널에서는 6.3 Astra `medium`에 지배당함 |
+| GPT-6.3 Astra | 대체로 비권장(AA 지수·CAI·Cognition). Agents’ Last Exam에서는 6.2 Sol `medium`과 동급 | 장기 도구 세션 Daily, 글쓰기 Hard. 단독 Daily(AA·CAI·Cursor·Vals Index). 오디오·동영상 이해 측정 시작점 | 복합 추론·문서·자동화·터미널의 승격 시작점, 장기 코딩 최후 승격 | 일반 코딩·저장소 결함 탐색의 Astra 시작점, 터미널·자동화 최후 승격, 문서·복합 추론의 다음 단계 | 복합 추론·장기 도구 세션(Agent Arena)의 최후 승격. Zapier와 AA 터미널에서는 `xhigh`에 지배당함. persistent는 `max` 실패 뒤 장시간 목표의 별도 실험 |
+| GPT-6.2 Astra (직전 평가) | 6.3 Astra로 대체 | Cognition에서 6.3 `medium`보다 높음(42.2% 대 35.3%). 그 밖에는 6.3 Astra로 대체 | 코드 리뷰 Hard(Macroscope·Frontier Review). 그 밖에는 6.3으로 대체 | Cognition 모델군에서 6.3 `max`를 지배(44.1%·$4.29). 그 밖에는 6.3으로 대체 | 회귀 비교 기준. AA v5.1.1 지수에서는 집계 종료 |
 | GPT-6 Astra (직전 평가) | 비권장(DeepSWE·OSWorld·GDP.pdf·AA Index·AutomationBench·FrontierCode에서 GPT-6.1 Sol에 지배당함) | 비권장(같은 이유) | 사실성 Hard | 터미널 Hard, 일반 코딩의 과거 비교 기준 | computer use·장기 도구 세션의 기존 승격, 과학 연구의 과거 비교 기준 |
-| GPT-6.1 Sol (직전 평가) | 직접 평가 기반 글쓰기·반복 작업 후보 | 직전 Daily: 코딩·장기 자율 코딩·자동화·장기 세션·복합 추론. Terra 뒤 대량 품질 승격 | 코드 리뷰·문서·PDF·사실성 Daily | 기존 터미널 Daily, 문서 Hard, 저장소 전체 버그 탐색·수정 Hard, 장기 코딩 비교 | 검증된 리뷰 미탐지 최후 비교, 문서 최종본·장기 세션·computer use·퍼즐형 추론, Cognition 2.0에서 실패가 남은 일반 코딩. 전역 자동 사용은 하지 않는다. 현재 AA TTFAT 135.69초(과거 291초와 별도 측정) |
-| GPT-6.1 Terra | 비용 실험·짧은 검증 가능 처리. 사실성·복합 추론 기본값으로는 부족 | 공식 일반 시작점. 한정 diff 리뷰 비용 실험, 초안·반복 업무·ALE형 workflow, Luna 뒤 중간 승격 | 검증 가능한 computer use Daily(OSWorld 2.1), 한정 diff 리뷰 내 재검토, 제한된 코딩·터미널의 비교 설정 | 자동화·터미널의 Terra 내 Hard. 필요하면 Sol도 비교 | 과학 작업에서 Sol `xhigh` 뒤 비교, Bug Hunt형 전수 탐색·수정 자체 평가 후보(40.7/105·관측 폭 12). 범용은 비권장(AA Index·Codex에서 지배당함) |
+| GPT-6.1 Sol (직전 평가) | 비권장(글쓰기도 6.2 Sol로 대체) | 비용 우선 장기 도구 세션, 코드베이스 질의응답 중심 작업의 비교 후보 | 사실성 Daily, 잡음 최소화가 우선인 코드 리뷰, 단일 산출물·데이터 분석의 비교 후보 | 단일 산출물의 비교 후보 | computer use Hard. 전역 자동 사용은 하지 않는다 |
+| GPT-6.1 Terra | 비용 실험·짧은 검증 가능 처리. 사실성·복합 추론 기본값으로는 부족 | 긴 PDF Daily, 대량 처리 Hard, 초안·반복 업무 | 코드 리뷰 Daily, 검증 가능한 computer use Daily(OSWorld 2.1) | 코드 리뷰에서 `high` 다음의 저비용 비교(Frontier Review 3.05개·$0.26) | 과학 작업에서 Sol `xhigh` 뒤 비교. 범용은 비권장 |
 | GPT-6 Luna | 비권장(DeepSWE 2.4%, AutomationBench 1.2%) | 대량 처리 Daily | 대량 처리 승격 단계 | 비권장(AutomationBench에서 `high`에 지배당함) | Luna 고정 시 비교, 장문 텍스트 추론·비용 우선 코딩. 대량 기본 Hard는 Terra로 변경 |
-| GPT-6 Sol | 비권장(GPT-6.1 Sol로 대체) | 글쓰기 Daily(ToneBench 원고 범위) | 비권장 | 비권장 | 글쓰기 Hard(ToneBench 원고 범위), 보안 PoC·patch 비교 대상(Vals CyberBench). 그 밖에는 비권장 |
+| GPT-6 Sol | 비권장(후속 Sol로 대체) | 비권장(글쓰기도 6.2 Sol `low`로 대체) | 비권장 | 비권장 | 보안 PoC·patch 비교 대상(Vals CyberBench). 그 밖에는 비권장 |
 
 2026-10-05 기록: GPT-6.1 Sol 단독 frontier 참고값(21개 비교 단위)은 Daily `medium` 17개, `xhigh` 2개(Terminal-Bench Science·Towards AI 글쓰기), `low` 1개(AA-LCR), `high` 1개(VulcanBench)였다. Hard는 `high` 8개(DeepSWE·GDP.pdf·OSWorld·AA Index·GDPval-AA·CritPt·ARC-AGI-2·VulcanBench), `xhigh` 8개(사실 오류율·AutomationBench 2종·Terminal-Bench Science·AA-Briefcase·AA Terminal-Bench 4.0·HLE·글쓰기), `medium` 4개(AA-Omniscience·AA CAI·FrontierCode 2종), `low` 1개(AA-LCR)였다. `max`가 최후 승격 단계로 남은 것은 Terminal-Bench Science·GDPval-AA·AA-Briefcase·AA Terminal-Bench 4.0·ARC-AGI-2다.
 
@@ -2111,6 +3255,29 @@ AA·Codex 기준 Terra 단독 참고값(2026-10-27)은 AA Index `medium`/`high`,
 공식 6종의 Terra 단독 참고값은 ALE·MMMU-Pro Daily=Hard `medium`, OSWorld 2.1 `high`/`xhigh`, 오류 유도 평가·Terminal-Bench 4.0 `medium`/`xhigh`, 과학 `high`/`xhigh`(+최후 `max`)다. 화면 조작은 `high`를 채택한다. 과학의 기존 품질 하한 53.7%에는 Terra `high`·`xhigh`가 미달해 `max`만 승격 후보로 쓴다. 그 밖의 목적별 판단은 [[AI/gpt/gpt-6-1-terra|Terra 보고서]] 10절을 따른다.
 
 ## 5. 타사 기준점
+
+2026-12-25 기준점. Claude 값은 default fallback을 포함한다.
+
+| 비교 단위 | 외부 모델 | GPT 기준점 |
+| --- | --- | --- |
+| AA v5.1.1 | Claude Opus 5.6 `max` 65.2·$11.54, `high` 61.2·$2.20 | 6.3 Astra `max` 61.5·$8.71, `high` 57.6·$2.39 |
+| tbench.ai 4.1 `max`(95% CI) | Claude Opus 5.6 70.3% ±2.3·$11.27, Sonnet 5.6 69.4% ±2.7·$5.06 | 6.3 Astra 68.2% ±2.1·$5.01 |
+| Zapier 1.5.3 pass^5 | Claude Opus 5.6 `max` 63%·$1.95 | 6.3 Astra `xhigh` 45%·$0.89 |
+| ToneBench 12월 22일 | Claude Opus 5.6 `xhigh` 2,296·$0.54 | 6.3 Astra `medium` 2,195·$0.23 |
+
+2026-12-13 기준점. Claude 결과의 fallback, harness와 반복 조건은 각 평가를 따른다.
+
+| 비교 단위 | 외부 모델 | 6.3 기준점 |
+| --- | --- | --- |
+| AA v5.0.2 | Claude Fable 5.2 `max` 64.8·$26.54(default fallback), Gemini 4 Neon `xhigh` 61.5·$6.44 | 6.3 Astra `max` 64.0·$6.13, `xhigh` 62.2·$2.74 |
+| AA CAI v2.1 | Gemini 4 Neon `xhigh` 58.6·$6.86(Antigravity), Claude Fable 5.2 `xhigh` 58.5·$15.47(Claude Code, fallback 55/966) | 6.3 Astra `max` 55.3·$6.20(Codex) |
+| CursorBench 4.1 | Gemini 4 Neon `xhigh` 65.4%·$10.67, Claude Fable 5.2 `max` 61.3%·$48.11 | 6.3 Astra `max` 67.7%·$11.36 |
+| Cognition FrontierCode 2.0 | Claude Fable 5.2 `xhigh` 50.2%·$17.73, Gemini 4 Neon `high` 46.2%·$4.38 | 6.3 Astra `max` 44.1%·$4.56 |
+| Zapier 1.5.3 pass^5 | Gemini 4 Neon `xhigh` 71.0%·$2.15, Claude Fable 5.2 `max` 45.0%·$5.27 | 6.3 Astra `xhigh` 45.0%·$0.89 |
+| Vals Index v2.3 | Claude Fable 5.2 `high` 70.35% ±1.02·$17.93, Gemini 4 Neon `xhigh` 69.76% ±1.19·$7.36 | 6.3 Astra `max` 71.74% ±1.13·$19.70 |
+| Vals TB 4.1 | Claude Fable 5.2 `high` 66.2% ±2.2·$14.56, Gemini 4 Neon `high` 63.6% ±5.6·$6.42 | 6.3 Astra `max` 71.7% ±5.3·$5.53 |
+| Agent Arena Overall(P50) | Claude Fable 5.2 `max` 1,431(1,398–1,463)·$10.99, Claude Opus 5.5 `max` 1,361·$7.93, Gemini 4 Neon `xhigh` 1,318·$2.56 | 6.3 Astra `max` 1,385(1,344–1,427)·$4.00 |
+| Agent Arena Coding Index(P50) | Claude Fable 5.2 `max` 1,461(1,412–1,511)·$22.62, Claude Opus 5.5 `max` 1,389·$16.16 | 6.3 Astra `max` 1,439(1,369–1,508)·$8.22 |
 
 2026-11-18 기준점. Claude 결과의 fallback, harness와 반복 조건은 각 평가를 따른다.
 
@@ -2138,6 +3305,18 @@ AA·Codex 기준 Terra 단독 참고값(2026-10-27)은 AA Index `medium`/`high`,
 
 ## 6. 구독 사용 시 차이
 
+- **2026-12-25 확인.** 아래 이전 기록과 다르면 이 항목을 우선한다.
+  - **Codex 기본값:** 기본 모델은 GPT-6.3 Astra다(CLI 0.177.3 catalog, 0.178.0부터 모델을 정하지 않은 적격 계정의 새 chat). catalog 기본 effort는 6.3 Astra·6.2 Sol·6.1 Terra 모두 `low`다. 1.1의 모델과 effort를 직접 지정한다. AA CAI의 `max` 표기는 제품 기본값이 아니다. [changelog](https://learn.chatgpt.com/docs/changelog), [catalog](https://raw.githubusercontent.com/openai/codex/main/codex-rs/models-manager/models.json)
+  - **6.3 Astra 3배 포함량:** Plus·Pro·Business에 적용되고 Enterprise·Edu·API는 제외된다. [Help Center](https://help.openai.com/en/articles/20001354)
+  - **3배의 실제 계량은 미해결이다.** 한 사용자의 통제 측정에서 6.3의 토큰당 주간 소모는 6.2의 1.06배였고, 12월 15일 이후 1%당 토큰이 약 1.9배로 늘었지만 3배에는 못 미쳤다(개인 측정). OpenAI 포럼 담당자는 조사 중이라고 답했다. 자기 계정의 소모를 먼저 재 본다. [이슈](https://github.com/openai/codex/issues/67942), [포럼](https://community.openai.com/t/request-for-an-official-status-update-on-gpt-6-3-astra-usage-metering-issues/1435476)
+  - **6.2 한도 정정:** 11월 26일 출시 때의 과금 실수를 고친 뒤 6.2 Astra는 40%, Sol은 25% 더 빨리 한도에 도달한다. 11월 17~25일의 6.2 사용량 후기는 현재 근거로 쓰지 않는다. [직원 게시물](https://x.com/thsottiaux/status/2125784147889393806)
+  - **사용량 통합:** 12월 14일부터 Plus·Pro·Business의 Chat·Work·Codex가 한도를 순차적으로 공유한다. Instant 텍스트는 차감하지 않는다. [안내](https://help.openai.com/en/articles/20001625)
+- 2026-12-13 GPT-6.3 Astra
+  - **제공:** Plus·Pro·Business·Enterprise·Edu의 ChatGPT Work·Codex에 순차 제공된다.
+  - **사용량:** "Astra 사용량 3배"는 같은 크기 작업의 소모가 1/3이라는 뜻이다. 한도 자체가 늘거나 다른 모델의 소모가 줄지는 않는다. Plus·Standard Business의 5시간당 메시지 추정치는 6–50에서 18–150으로 늘었고, 크레딧 요율은 같다. 적용 대상은 위 12월 25일 항목을 따른다.
+  - **배수:** Fast는 포함량·credit 모두 2배다. Ultrafast는 지원하지 않는다.
+  - **Persistent:** **설정 > 일반**에서 켜고 ∞ 버튼이나 `/persistent`·`/goal`로 쓴다. 사용량 한도에 더 빨리 도달할 수 있다고 공식 문서가 경고한다.
+  - **개인 측정:** $100 구독의 약 40%를 persistent 1회에 썼다는 HN 보고와, $20 plan에서 High 40분에 5시간 한도를 소진했다는 보고가 있다. [구독 가격](https://learn.chatgpt.com/docs/pricing), [Persistent 모드](https://learn.chatgpt.com/ko-KR/docs/long-running-work?surface=app#app-use-persistent-mode), [[AI/gpt/gpt-6-3-astra|6.3 Astra 보고서]] 9절
 - 6.2 두 모델은 ChatGPT Work·Codex에서 제공된다. 소비자 새 Work 채팅은 Sol Light, 모델이 활성화된 Enterprise는 Sol Medium이다. Codex는 client 기본 또는 지정 effort를 따르며, Ultra는 subagent 실행 기능이다. [Work 출시 노트](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol), [Codex 모델 문서](https://learn.chatgpt.com/docs/models)
 - Fast는 6.2 두 모델의 포함량과 credit/PAYG를 2배로 소모한다. Ultrafast는 최대 4.5배 생성 속도, 포함량 6배, credit/PAYG는 2027-02-28까지 3배·이후 6배(태평양 시간)다. Pro $200은 Sol, Pro $500은 두 모델 지원. 적격 Enterprise·Edu에는 모델과 Ultrafast 관리 설정이 적용된다. [Speed](https://learn.chatgpt.com/docs/agent-configuration/speed), [구독 가격](https://learn.chatgpt.com/docs/pricing#speed-multipliers)
 
@@ -2155,7 +3334,16 @@ AA·Codex 기준 Terra 단독 참고값(2026-10-27)은 AA Index `medium`/`high`,
 
 ## 7. 주의 영역
 
+- **GPT-6.3 Astra 운영**
+  - Preparedness 분류는 6.2 Astra와 같다. system card의 Respecting Warnings 실패는 17.41%에서 29.28%로, AgentReplay 범위 초과는 12.30%에서 30.25%로 늘었다. 자동 실행의 승인 정책을 낮추지 않는다.
+  - 생물학 양성 요청의 chat 과잉 거절 회피율은 92.0%에서 70.1%로 떨어졌다. OpenAI는 사이버 safeguard의 오차단도 인정했다.
+  - AA-Omniscience의 `max` 환각률은 64%다.
+  - **허위 완료:** system card 그림 26에서 작업을 막은 문제를 숨긴 비율은 Codex 개발자 prompt가 있으면 7.46%, 없으면 21.57%다. API나 자체 harness에서는 최종 상태를 따로 검증한다.
+  - API 이전 시 Pro mode·Ultrafast 설정을 제거한다. Persistent reasoning은 effort와 함께 쓸 수 없다. [System card](https://deploymentsafety.openai.com/gpt-6-3-astra), [마이그레이션](https://developers.openai.com/api/docs/guides/latest-model)
 - **GPT-6.2 운영:** 두 모델 모두 Cyber Critical·Bio/Chemical High, Astra는 AI Self-Improvement High다. 출시 안전 평가는 일부 모델 단독 조건에서 작업 장애물 미보고 증가를 관찰했다. 제품의 제한·대체 여부, 검증 실패와 최종 산출물을 확인한다. [System card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol)
+- **외부 입력을 읽는 agent:** Gray Swan IPI 2.0에서 15회 공격했을 때의 성공률은 GPT-6 Luna 43.8%, 6.2 Sol 3.1%, 6.3 Astra 2.4%다([Anthropic system card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) 게재값, 실패 대부분이 시나리오 1개에 몰림). 신뢰할 수 없는 웹·메일을 읽고 도구를 실행하는 작업에는 Luna를 쓰지 않는다.
+- **취약점 수정:** [CWE-bench v2](https://cwe-bench.com/)(`high`, 250과제×4회, Pass@1)는 6.3 Astra 72.3%·$2.50, 6.2 Astra 66.8%·$4.32, 6.2 Sol 66.0%·$0.81, Terra 60.0%·$0.44다. 6.2 Sol로 시작하고 6.3 Astra로 올린다. 공격 코드를 만드는 CyberBench와 구분한다.
+- **회계·법률:** Ramp Accounting(`high`) Pass@1은 6.2 Astra 14.6%, 6.2 Sol 11.7%이고, Harvey LAB-AA `max` 완전 통과율은 6.3 Astra 17.5%, 6.2 Sol 11.1%, 6.1 Sol 6.9%다. 무인으로 완료하게 두지 않는다.
 - **GPT-6.2 API:** 도구 호출은 Responses, `none`은 거절된다. 대화 prefix를 수정하면 이전 reasoning item이 제거될 수 있다. effort는 `configuration_update`를 뒤에 추가한다. [마이그레이션](https://developers.openai.com/api/docs/guides/latest-model), [Preserved reasoning](https://developers.openai.com/api/docs/guides/preserved-reasoning)
 
 아래 항목은 해당 모델과 확인일의 기록이다.
@@ -2187,9 +3375,17 @@ AA·Codex 기준 Terra 단독 참고값(2026-10-27)은 AA Index `medium`/`high`,
 | 2026-11-18 | GPT-6.2 Astra·Sol 출시 초판 및 모델군 재계산 | 범용 6.1 Sol `medium`·`high` → 6.2 Sol의 같은 effort. 자동화는 6.2 Sol `medium` → 6.2 Astra `high` → `max`. 터미널 시작 6.1 Sol `xhigh` 뒤 6.2 Sol `max` → 6.2 Astra `max`; 문서의 검증 실패에서 6.2 Astra 추가. 리뷰·computer use·글쓰기·대량 Daily 유지 | 3.9절, [[AI/gpt/gpt-6-2-sol\|6.2 Sol 보고서]], [[AI/gpt/gpt-6-2-astra\|6.2 Astra 보고서]] |
 | 2026-11-18 | GPT-6.2 초판 후 조기 갱신(D+1) | 일반 코딩의 자동 Astra 승격을 제외하고 Sol `max`까지 비교. AA 전 effort로 복합 추론의 Daily 참고값 `max` → `medium`. 대량에는 Terra 실패 건의 Sol `low` 비용 실험 추가 | 3.10절, [Cognition](https://cognition.com/frontiercode), [AA 제공자 표](https://artificialanalysis.ai/providers/openai) |
 | 2026-11-18 | X 출시 반응과 연결 실행 기록 보충 | 범용·diff 리뷰 Daily 유지. 저장소 전체 탐색·수정에서 6.2 Sol `xhigh`·`max`와 실패 시 Astra `xhigh`를 비교 후보로 추가. 집계 행·소계 검증 사례 추가 | 3.11절, [Bug Hunt 실행 기록](https://github.com/phuryn/bug-hunt-bench/blob/main/results/run-notes.md), [RanThis](https://ranthis.com/guides/gpt-6-2-sol-vs-astra-test) |
+| 2026-12-13 | GPT-6.3 Astra 출시 초판(D+2)·모델군 재계산 | 범용 Daily·Hard 유지. 승격 Astra를 6.2 → 6.3으로 교체: 일반 코딩 최후 Sol `max` 뒤 6.3 Astra `xhigh` 추가, 장기 코딩 최후에 6.3 Astra `high` 추가, 터미널 최후 6.2 Astra `max` → 6.3 Astra `high` → `max`, 문서 승격 6.2 Astra `high`·`xhigh` → 6.3 Astra 같은 effort, 업무 자동화 Hard 6.2 Astra `high` → 6.3 Astra `high`·최후 6.2 Astra `max` → 6.3 Astra `xhigh`, 복합 추론 Hard 비교·최후 6.2 Astra → 6.3 Astra `high`·`xhigh` → `max`, 저장소 전체 결함 탐색의 Astra 비교 후보 6.3 `xhigh`. 사실성·대량·PDF·글쓰기·computer use 유지. persistent는 별도 실험으로 1.3에 추가 | 3.12절, [[AI/gpt/gpt-6-3-astra\|6.3 Astra 보고서]] |
+| 2026-12-13 | 미확인 출처 Chrome 브라우저 재조회 | 권장 변경 없음. Bug Hunt 6.2 Astra `xhigh` 비교값을 현재 행(60.2·$22.82)으로 정정. X 장문 후기·GeekNews·Lobsters 확인 범위와 AA-PersonalityBench 추가. Agent Arena(Cloudflare)·Reddit(확장 안전 제한)은 여전히 미확인 | [[AI/gpt/gpt-6-3-astra\|6.3 Astra 보고서]] 5·9·12절 |
+| 2026-12-13 | 실패 출처 재시도: Agent Arena 확보 | 장기 도구 세션 Hard GPT-6.1 Sol `max` → GPT-6.1 Terra `max`(동급·더 저렴), 최후 GPT-6 Astra `max` → GPT-6.3 Astra `max`. Daily Sol `medium` 유지. Reddit은 확장 안전 제한으로 재시도 실패 | 3.12절 Agent Arena, [[AI/gpt/gpt-6-3-astra\|6.3 Astra 보고서]] 6·9절 |
+| 2026-12-25 | GPT-6.3 Astra 갱신(D+14)·GPT-6.2 늦은 갱신(D+38), AA v5.1.1 재계산 | 장기 코딩 6.1 Sol `medium`/`high`/6.1 Sol `xhigh` → 6.2 Sol `medium`/`xhigh`/6.3 Astra `high`. 터미널 6.1 Sol `xhigh`/6.2 Sol `max`/6.3 Astra `max` → 6.2 Sol `high`/6.3 Astra `high`/`xhigh`. 코드 리뷰 6.1 Sol `high`/`xhigh` → 6.1 Terra `high`/6.2 Astra `high`, 저장소 전체 수정은 6.2 Sol `xhigh`부터. PDF 6.1 Sol `high` → 6.1 Terra `medium`/6.2 Sol `xhigh`. 글쓰기 GPT-6 Sol `medium`/`max` → 6.2 Sol `low`/6.3 Astra `medium`. 대량 최후 6.1 Sol `medium` → 6.2 Sol `medium`. 범용·일반 코딩·문서·사실성·자동화·computer use·장기 세션·복합 추론은 유지 | 3.13절, [[AI/gpt/gpt-6-3-astra\|6.3 Astra 보고서]], [[AI/gpt/gpt-6-2-sol\|6.2 Sol 보고서]], [[AI/gpt/gpt-6-2-astra\|6.2 Astra 보고서]], [[AI/gpt/gpt-6-1-terra\|Terra 보고서]] |
+| 2026-12-25 | 벤치마크 목록 보강: Agent Arena 공식 dataset, OpenAI 6.2 effort 차트, Ramp SWE-Bench v2 등 | 문서 산출물 6.1 Sol `high`/`xhigh`/6.1 Sol `max` 또는 6.3 Astra → 6.2 Sol `high`/`xhigh`/6.3 Astra `high` → `xhigh`. 장기 도구 세션 6.1 Sol `medium`/Terra `max`/6.3 Astra `max` → 6.3 Astra `medium`/—/6.3 Astra `max`. 나머지는 유지 | 3.14절 |
 
 ## 9. 해석상 한계
 
+- 2026-12-25 재계산의 공백은 다음과 같다. Zapier 1.5.3에 6.2 모델이 없다. OSWorld에 GPT-6.x 독립 결과가 없다. Agent Arena는 웹 화면이 막혀 운영자의 공개 dataset으로 확인했다(3.14절). AA는 6.1 Sol과 6.2 Astra의 지수 집계를 끝냈다. GDP.pdf v1.1에는 6.1 Sol이 없어 하한 없이 계산했다. 문서 산출물은 Briefcase와 GDPval-AA의 방향이 반대다. 6.2 Sol로 바꾼 판단에는 벤더 측정인 GDPval v2가 포함되므로, GDPval-AA의 6.2 Sol `high`·`xhigh`가 나오면 다시 확인한다. 장기 도구 세션은 관찰 자료 하나에 크게 의존한다. VulcanBench와 Frontier Review는 과제당 1회 실행이다.
+
+- 2026-12-13 6.3 Astra 초판(D+2)은 OpenAI 헤드라인 표의 effort·harness·fallback이 미공개다. AA 구성 평가별 비용이 없고, Zapier 1.5.3에 6.2 모델이 없으며, Cognition에 Terra가 없다. 이 때문에 일부 행은 버전이 다른 직전 근거를 유지했다. Persistent의 독립 비용·성공률과 ARC·Epoch·ToneBench·OSWorld 결과는 미확보다. Agent Arena는 Chrome 재조회로 `max` 행만 확보했다. 재확인 권장 시점은 2026-12-18~12-25다.
 - 2026-11-18에는 OpenAI 출시 상대값과 Cognition·AA 지수·Vals·Zapier·ARC 공개 결과를 확인했다. 출시 차트의 전체 원표, AA 구성 평가별 전 effort 원표, 동일 Codex 버전의 독립 리뷰·장기 코딩 및 OSWorld 데이터는 미확보다. 갱신 대기 자료의 재확인 권장 시점은 2026-11-24~12-01이다.
 
 - 코드 리뷰의 두 평가를 함께 반영했다. Macroscope는 diff 탐지·F1·잡음, Bug Hunt는 105개 심은 버그의 실제 수정 수다. 반복 수·CLI·판정 기준·비용 단위를 맞춘 부분집합만 계산했고, 점수를 합쳐 종합 우위를 만들지 않았다. 3회 관측 범위는 CI가 아니며 false_positive_fixes=0도 리뷰 precision 100%를 뜻하지 않는다.

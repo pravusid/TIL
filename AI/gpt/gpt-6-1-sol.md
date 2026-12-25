@@ -668,7 +668,7 @@ GPT-6.1 Sol을 쓰기로 정한 경우의 effort 선택이다. 모델 선택 자
 | [SlopCodeBench](https://www.scbench.ai/leaderboard) | 장기 자율 코딩 | **추가 확인 필요.** 실제 Chrome 표시 16/24실행과 모델 선택 목록에 Sol 6.1 없음. 전 24개 버전 실행은 미추출; 페이지 마지막 갱신 4월 24일 표시 | 2026-11-10 |
 | [Senior SWE-Bench](https://senior-swe-bench.snorkel.ai/agents) | 장기 자율 코딩 | **현재 전체 23개 agent 목록에서 미등재.** 기본 10행에서 /agents로 이동한 공개 전체표·실제 Chrome을 확인. Sol 6.1 없음 | 2026-11-10 |
 | [OpenBench](https://minghinmatthewlam.github.io/openbench/) | harness 비교 | **현재 5개 bundle에서 미등재.** 7월 21일 갱신·4개 모델. Sol 6.1 결과 없음 | 2026-11-10 |
-| [FrontierHarness](https://frontierharness.org/) | harness 비교 | **해당 비교 없음.** Kimi K3 고정 모델의 harness 비교. Sol 6.1 결과로 읽지 않음 | 2026-11-10 |
+| [FrontierHarness](https://frontierharness.org/) | harness 비교 | **해당 비교 없음.** 11월 10일 확인한 v1.0은 Kimi K3 고정이고, 현행 v1.1은 open weights 모델 5개를 쓴다. Sol 6.1 결과는 없음 | 2026-12-25 |
 | [ARC Prize](https://arcprize.org/results/openai-gpt-6-1-sol) | 복합 추론 | **게시·점수 확인.** Sol 전 effort Verified 점수는 기존 표와 동일. Standard·Provider Adapter를 분리. 과거 전체 비용을 최신 작업 비용으로 바꾸지 않음 | 2026-11-10 |
 | [Epoch AI](https://epoch.ai/models/gpt-6-1-sol) | 복합 추론 | **확인됨.** ECI 169(#3/239), Astra 169. effort·harness별 작업 비용·CI 공백으로 frontier 제외; 기존 168은 10월 21일 snapshot | 2026-11-10 |
 | [Hemingway-bench](https://surgehq.ai/benchmarks/hemingway-bench) | 글쓰기 | **표시된 본 leaderboard에 미등재.** 같은 페이지 sudo L7의 Sol `max` 33.9%는 코딩 평가이며 글쓰기 Elo가 아님. Defuddle은 표를 추출하지 못해 web 원문으로 구분 확인 | 2026-11-10 |
@@ -706,6 +706,17 @@ GPT-6.1 Sol을 쓰기로 정한 경우의 effort 선택이다. 모델 선택 자
 | Reddit·Lobsters 반응, effort별 실사용 후기 | 전체 | 기존 10월 5~6일 직접 확인 기록 보존. 이번에는 공개 검색으로 후속 개인 사례를 찾았지만 원문·조건을 전수 대조하지 않아 일반화나 수치 갱신에 쓰지 않음 | 2026-10-21 |
 
 ## 13. 이후 변경
+
+### 2026-12-25 재계산의 영향
+
+같은 날 벤치마크를 보강하면서 문서 산출물 Daily·Hard는 6.2 Sol `high`·`xhigh`로, 장기 도구 세션 Daily는 6.3 Astra `medium`으로 바꿨다. 근거는 [[AI/gpt/gpt-model-selection|선택 가이드]] 3.14절에 있다.
+
+GPT-6.2 Sol과 GPT-6.3 Astra의 갱신 자료를 반영해 6.1 Sol의 역할을 줄였다.
+
+- **넘긴 작업:** 장기 코딩과 터미널은 GPT-6.2 Sol, 코드 리뷰와 긴 PDF는 GPT-6.1 Terra로 옮겼다. 대량 처리의 최후 승격도 6.2 Sol로 바꿨다.
+- **남은 작업:** 단일 산출물·데이터 분석의 비교 후보(GDPval-AA `max` 1613 대 6.2 Sol 1552, Plotly 43/43 대 40/43), 사실 질의(Omniscience `high` 환각률 49.0% 대 60.0%), 비용 우선 장기 도구 세션(Agent Arena `medium` 10.4·$0.43), 잡음을 줄여야 하는 코드 리뷰(Macroscope SNR 6.93), 코드베이스 질의응답(AA CAI의 SWE-Atlas `max` 59.95 대 46.24)이다.
+- **집계 종료:** AA는 6.1 Sol을 deprecated로 표시해 Intelligence Index v5.1.1을 내지 않는다. CAI v2.1에는 `max` 52.16·$1.51 한 행이 있다.
+- 근거는 [[AI/gpt/gpt-model-selection|선택 가이드]] 1.1·3.13절에 있다.
 
 | 날짜 | 사건 | 영향 | 근거 |
 | ---- | ---- | ---- | ---- |
