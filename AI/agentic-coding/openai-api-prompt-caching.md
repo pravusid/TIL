@@ -13,68 +13,97 @@ aliases:
 # OpenAI API 프롬프트 캐싱
 
 - 원문: [Prompt caching | OpenAI API](https://developers.openai.com/api/docs/guides/prompt-caching)
-- 정리일: 2026-07-26
+- 정리일: 2026-07-26 (2026-12-25 원문 기준으로 갱신)
+- 상위 문서: [[AI/prompt-caching|Prompt Caching]]
 
 > [!abstract] 핵심
-> OpenAI API의 Prompt Caching은 별도 코드 변경 없이 반복되는 프롬프트의 **정확히 일치하는 앞부분(prefix)** 을 재사용해 지연 시간과 입력 비용을 줄이는 기능이다. 캐시 적중을 높이려면 변하지 않는 지침·예시·도구를 앞에 두고, 사용자별로 달라지는 내용을 뒤에 둔다. 기본 캐싱은 1,024토큰 이상인 요청에 적용된다.
+> OpenAI API의 Prompt Caching은 별도 코드 변경 없이 반복되는 프롬프트의 **정확히 일치하는 앞부분(prefix)** 을 재사용해 지연 시간과 입력 비용을 줄인다. GPT-5.6 이상에서는 캐시 쓰기가 유료이고, breakpoint와 TTL(최소 30분 또는 12시간)을 직접 정할 수 있다. 변하지 않는 지침·예시·도구를 앞에 두고 바뀌는 내용을 뒤에 둔다.
 
 ## 작동 원리
 
-1. 요청 앞부분의 해시(일반적으로 첫 256토큰이지만 모델별로 다름)를 기준으로 캐시 서버에 요청을 라우팅한다.
-2. 해당 서버에서 동일한 프롬프트 prefix를 조회한다.
-3. 일치하면 캐시된 prefix를 읽어 지연 시간과 입력 처리 비용을 줄인다.
-4. 일치하지 않으면 전체 프롬프트를 처리하고, 자동 캐싱 대상 prefix를 이후 요청을 위해 저장할 수 있다.
+1. 숨겨진 OpenAI 시스템 내용 다음에 오는 초기 토큰의 해시와 서버 부하를 기준으로 요청을 라우팅한다. 해시에 쓰는 토큰 수는 모델별로 다르다.
+2. 요청의 breakpoint 후보를 긴 prefix부터 짧은 prefix 순으로 조회한다.
+3. 일치하는 항목이 있으면 저장된 KV 상태를 재사용하고 나머지만 처리한다.
+4. 새 prefix는 breakpoint까지 캐시에 기록한다.
 
-캐시는 프롬프트의 임의 구간이 아니라 **처음부터 연속된 동일 prefix** 에 대해서만 적중한다. 이미지와 도구 목록도 요청 간에 동일해야 한다. `prompt_cache_key`를 함께 사용하면 공통 prefix를 가진 요청을 같은 캐시로 라우팅하는 데 도움이 된다.
+캐시는 개별 서버에 있다. 분당 약 15건을 넘는 트래픽은 다른 서버로 넘칠 수 있어, prefix가 같아도 적중이 보장되지는 않는다.
 
-### `prompt_cache_key` 사용
+## 모델 세대별 차이
 
-- 공통 prefix를 공유하는 요청에 같은 키를 일관되게 사용한다.
-- GPT-5.6 계열 이상에서는 implicit·explicit 캐시 모두에 대해 더 안정적인 매칭을 사용하려면 키를 지정해야 한다.
-- 키 하나에 모든 prefix를 합친 트래픽은 대략 분당 15건 수준으로 유지한다. 더 높은 트래픽은 여러 키로 나누되, 같은 prefix가 계속 같은 키를 사용하도록 안정적으로 매핑한다.
-
-## 명시적 캐시 브레이크포인트
-
-GPT-5.6 계열 이상에서는 Responses API와 Chat Completions API에서 재사용할 prefix의 끝을 명시할 수 있다.
-
-- `prompt_cache_options.mode: "implicit"` (기본값): 최신 메시지에 암묵적 브레이크포인트를 두고, 추가한 명시적 브레이크포인트도 사용한다.
-- `prompt_cache_options.mode: "explicit"`: 암묵적 브레이크포인트를 끄고 명시한 브레이크포인트만 사용한다. 명시된 브레이크포인트가 없으면 해당 요청은 캐시를 사용하지 않으며 캐시 쓰기 비용도 발생하지 않는다.
-- 콘텐츠 블록에 `prompt_cache_breakpoint: { "mode": "explicit" }`를 추가하면 그 블록과 앞의 모든 콘텐츠가 캐시 prefix가 된다. 브레이크포인트 뒤의 내용은 바뀌어도 앞의 캐시를 무효화하지 않는다.
-- TTL은 요청 단위 `prompt_cache_options.ttl`로 지정하며 현재 유일한 값은 `30m`이다. 이는 최소 보존 시간이지 최대 보존 시간이 아니다.
-- 한 요청에서 새로 쓸 수 있는 브레이크포인트는 최대 4개, 조회 대상으로 고려하는 브레이크포인트는 대화 내 최신 50개다. 여러 개가 일치하면 가장 긴 prefix를 사용한다.
-- Responses API는 `input_text`, `input_image`, `input_file` 블록을, Chat Completions API는 `text`, `image_url`, `input_audio`, `file`, `refusal` 블록을 지원한다.
-- `prompt_cache_breakpoint.mode`에는 `explicit`만 사용할 수 있으며, 지원하지 않는 블록에 표시하면 `400 invalid_request_error`가 반환된다. 구형 모델은 새 옵션 필드를 거부할 수 있다.
-
-## 캐시 보존 정책
-
-GPT-5.6 계열 이상과 그 이전 모델은 설정 방식이 다르다.
-
-| 대상 | 설정 | 의미 |
+| 항목 | GPT-5.6 이상 | 이전 모델 |
 | --- | --- | --- |
-| GPT-5.6 계열 이상 | `prompt_cache_options.ttl: "30m"` | 해당 요청이 기록한 브레이크포인트의 최소 캐시 수명. 30분 이후에도 더 오래 보존될 수 있음 |
-| 이전 모델 | `prompt_cache_retention` | 캐시의 최대 보존 정책. GPT-5.6 계열 이상에서는 deprecated |
+| Implicit breakpoint | 최신 적격 메시지의 끝 | 모델별 일정 간격 |
+| Explicit breakpoint | 지원 | 미지원 |
+| 최소 길이 | 1,024토큰 | 요청 설정에 따라 다름 |
+| 캐시 쓰기 | `30m` 1.25배, `12h` 2.5배 | 추가 요금 없음 |
+| 캐시 읽기 | 0.1배. GPT-6.1 Sol·Terra, GPT-6.2 Astra·Sol, GPT-6.3 Astra는 0.05배 | 모델별 캐시 입력 단가 |
+| 수명 설정 | `prompt_cache_options.ttl` | `prompt_cache_retention` |
+| `prompt_cache_key` | 캐시 집계를 나눌 때만 선택적으로 사용 | 라우팅 최적화에 사용 |
 
-이전 모델에서 `prompt_cache_retention: "in_memory"`를 사용하면 캐시는 일반적으로 비활성 5~10분 뒤 만료되며 최대 1시간까지 유지될 수 있다. `24h` 확장 보존은 `gpt-5.5`, `gpt-5.5-pro`, `gpt-5.4`, `gpt-5.2`, `gpt-5.1` 계열, `gpt-5`, `gpt-4.1` 등 지원 모델에서 사용할 수 있다. 조직의 ZDR 설정에 따라 기본 보존 정책이 달라질 수 있다.
+배수의 기준은 비캐시 입력 단가다. 쓰기 배수는 추가 요금이 아니라 해당 토큰의 전체 단가다.
 
-## 요구사항과 비용 확인
+## Breakpoint
 
-- 캐싱은 1,024토큰 이상인 프롬프트에서 사용할 수 있다. 1,024토큰 미만 요청도 usage에 `cached_tokens` 필드는 표시되지만 값은 0이다.
-- Responses API에서는 `usage.input_tokens_details.cached_tokens`, Chat Completions API에서는 `usage.prompt_tokens_details.cached_tokens`로 캐시 읽기를 확인한다.
-- GPT-5.6 계열 이상은 `cache_write_tokens`로 캐시에 기록한 토큰 수를 보고하며, 캐시 쓰기에는 캐시되지 않은 입력 토큰 단가의 **1.25배**가 부과된다. GPT-5.6 이전 모델은 캐시 쓰기 자체에 추가 요금이 없다.
-- 캐시된 입력은 캐시 입력 단가로 청구된다. 읽기와 쓰기를 모두 기록해 캐시 쓰기 비용보다 이후 읽기 절감액이 큰지 비교해야 한다.
-- 캐시 대상에는 전체 메시지 배열(시스템·사용자·어시스턴트), 이미지, 사용 가능한 도구 목록, Structured Outputs 스키마가 포함될 수 있다. 이미지의 `detail` 값처럼 토큰화에 영향을 주는 설정도 동일해야 한다.
+- **Implicit(기본값)**: 최신 적격 메시지 끝에 자동으로 둔다. user 메시지, 연속된 tool 응답의 마지막, 맨 앞 developer 메시지 묶음의 마지막이 대상이다. 명시적 breakpoint도 함께 쓸 수 있다.
+- **Explicit**: `prompt_cache_options.mode: "explicit"`로 지정하고 콘텐츠 블록에 `prompt_cache_breakpoint: { "mode": "explicit" }`를 둔다. 하나도 두지 않으면 캐시를 읽거나 쓰지 않는다. 마지막 breakpoint 뒤의 내용에는 쓰기 요금이 붙지 않는다.
+- 한 요청의 캐시 쓰기는 최대 4개다. Implicit breakpoint도 1개로 센다.
+- 조회 대상은 처음 2개와 최신 50개의 explicit breakpoint다. Implicit 모드는 이전 메시지 끝 최대 20개 등을 추가로 확인한다.
+- 긴 prefix를 공유하고 뒷부분만 다른 요청은 공통 부분 끝에 explicit breakpoint를 둔다. 첫 요청의 implicit 캐시는 바뀌는 내용까지 포함하므로 다음 요청에서 재사용되지 않는다.
+- 이미 보낸 메시지를 늘리지 말고 새 메시지를 추가한다. 메시지를 늘리면 이전 breakpoint가 메시지 중간이 되어 재사용되지 않을 수 있다.
 
-## 실전 적용 원칙
+## 캐시 수명
 
-1. **안정적인 내용을 앞에 둔다.** 시스템 지침, 공통 규칙, 예시, 도구 정의, 스키마를 앞에 배치하고 사용자 질문·검색 결과·파일 내용처럼 변하는 값은 뒤에 둔다.
-2. **키를 안정적으로 재사용한다.** 테넌트·프로젝트·지식베이스 등 공통 prefix의 논리적 단위별로 `prompt_cache_key`를 정하고, 같은 prefix에 같은 키를 유지한다.
-3. **재사용 경계를 명시한다.** 긴 프롬프트에서 안정적인 파일·지식베이스·도구 정의 뒤에 명시적 브레이크포인트를 둔다. 캐시 경계를 직접 통제할 필요가 있을 때만 `explicit` 모드를 사용한다.
-4. **usage를 관찰한다.** `cached_tokens`와 `cache_write_tokens`를 로그·대시보드에서 추적하고, 브레이크포인트 위치와 키 분할을 조정한다.
-5. **동일 prefix 요청을 꾸준히 보낸다.** 캐시가 축출되지 않도록 같은 prefix를 공유하는 요청 흐름을 유지한다.
+### GPT-5.6 이상
+
+| `ttl` | 최소 수명 | 쓰기 단가 | 용도 |
+| --- | --- | ---: | --- |
+| `"30m"` (기본값) | 30분 | 1.25배 | 자주 이어지는 대화와 agent 단계 |
+| `"12h"` (Responses API) | 12시간 | 2.5배 | 긴 간격으로 재사용하는 고정 지침·자료 |
+
+- TTL은 최소 수명이며 삭제 시점이 아니다. 지정한 시간보다 더 오래 남을 수 있다.
+- `prompt_cache_breakpoint.ttl`로 breakpoint마다 다르게 지정할 수 있다.
+- 30분 캐시를 읽으면 그 시점부터 최소 30분으로 갱신된다. 12시간 캐시는 읽어도 12시간이 다시 시작되지 않는다.
+- 30분 항목을 12시간으로 올리면 해당 토큰 전체에 12시간 쓰기 단가를 다시 낸다.
+
+### 이전 모델
+
+- `in_memory`: 보통 비활성 5~10분, 최대 1시간 유지한다.
+- `24h`: 보통 약 30분, 최대 24시간 유지한다. `gpt-5.5`, `gpt-5.5-pro`는 이 값만 지원한다.
+- 둘 다 지원하는 모델의 기본값은 ZDR 미사용 조직이 `24h`, ZDR 사용 조직이 `in_memory`다.
+
+## `prompt_cache_key`
+
+- **GPT-5.6 이상**: 라우팅은 자동이므로 캐시 최적화에 필요하지 않다. 고객·사용자별 집계를 분리하거나, 캐시 적중 여부로 다른 사용자의 프롬프트를 추측하는 것을 막을 때 쓴다. 키가 다르면 prefix가 같아도 캐시를 공유하지 않는다.
+- **이전 모델**: 같은 prefix를 쓰는 요청에 같은 키를 쓴다. 키 하나당 분당 약 15건을 목표로 하고, 트래픽이 많으면 일관된 규칙으로 여러 키에 나눈다.
+
+## 캐시를 깨뜨리는 변경과 대안
+
+| 변경 | 캐시를 유지하는 방법 |
+| --- | --- |
+| Reasoning effort, 응답 형식 | GPT-6 이상 지원 모델에서 [[AI/agentic-coding/openai-change-reasoning-mid-conversation\|`configuration_update`]] 추가 |
+| 사용할 도구 제한 | `tools`는 그대로 두고 `tool_choice: "none"` 또는 `allowed_tools` 사용 |
+| 도구 추가 | tool search(`defer_loading: true`) 또는 `additional_tools` 항목 사용 |
+| 턴마다 다른 개발자 지침 | GPT-6.2 이상은 top-level `instructions`가 `input` 뒤에 붙어 앞의 캐시를 유지 |
+| HTTP와 WebSocket 전환(도구 이미지 포함) | `image.context_compression`을 같은 값으로 명시 |
+
+- GPT-6.2 이상에서 top-level `instructions`는 매 요청 비캐시 단가로 과금된다. 재사용할 지침은 `input` 맨 앞의 `developer` 메시지에 둔다.
+- 모델, 도구 정의·순서, `parallel_tool_calls`, `text.verbosity` 변경도 prefix에 영향을 줄 수 있다.
+- Compaction은 이전 대화를 교체하므로 다음 요청의 캐시 재사용이 줄 수 있다. ([[AI/prompt-caching#Compaction과 캐싱|Compaction과 캐싱]])
+
+## 사전 워밍
+
+GPT-5.6 이상에서는 Responses API에 `prompt_cache_options.prewarm: true`를 보내 출력 없이 캐시를 준비할 수 있다. 쓰기 요금은 선택한 TTL의 단가로 부과된다.
+
+## 사용량 확인
+
+- Responses API의 `usage.input_tokens_details`에서 `cached_tokens`(읽기)와 `cache_write_tokens`(쓰기)를 확인한다.
+- `cache_write_tokens_details`는 쓰기를 `ttl_30m_tokens`와 `ttl_12h_tokens`로 나눈다. 두 값의 합이 `cache_write_tokens`이므로 중복해서 더하지 않는다.
+- [Prompt Caching Dashboard](https://platform.openai.com/usage?usage_section=prompt-caching)로 적중률을, [Prompt Cache Diagnostics](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics)로 미스 원인을 확인한다.
 
 ## 참고할 점
 
-- 캐시는 조직 간에 공유되지 않으며, 동일한 프롬프트라도 같은 조직의 구성원만 사용할 수 있다. 구체적인 데이터 보존·ZDR·데이터 레지던시 정책은 OpenAI의 [Your data](https://developers.openai.com/api/docs/guides/your-data)를 확인한다.
-- 프롬프트 캐싱은 출력 토큰 생성 과정이나 응답 생성 방식 자체를 바꾸지 않으므로, 비결정적 요청의 출력이 같아진다는 보장은 없다.
-- 수동으로 캐시를 비우는 기능은 제공되지 않는다.
-- 캐시된 토큰도 TPM rate limit에는 포함된다.
+- 캐시는 조직 간에 공유되지 않으며, 지역 처리 경계를 넘어 재사용되지 않는다.
+- 원문이 아니라 KV tensor를 저장하고, 최대 24시간 보존한다. ZDR과 함께 쓸 수 있다.
+- 캐싱은 출력 생성 방식을 바꾸지 않는다. 같은 요청의 출력이 같아진다는 보장도 없다.
+- 수동으로 캐시를 비울 수 없다.
+- 캐시된 토큰도 TPM rate limit에 포함된다.

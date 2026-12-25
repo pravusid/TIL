@@ -16,6 +16,7 @@ aliases:
 - 원문: [Prompt Caching In Agents](https://earendil.com/posts/prompt-caching/)
 - 원문 작성일: 2026-07-22
 - 정리일: 2026-07-26
+- 상위 문서: [[AI/prompt-caching|Prompt Caching]] (최신 provider 정책, compaction, 하네스 비교)
 - 관련 문서: [[claude-code-prompt-caching|Claude Code 프롬프트 캐싱]], [[claude-api-prompt-caching|Claude API 프롬프트 캐싱]], [[openai-api-prompt-caching|OpenAI API 프롬프트 캐싱]]
 
 > [!abstract] 핵심

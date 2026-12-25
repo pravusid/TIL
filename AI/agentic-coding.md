@@ -36,6 +36,8 @@
 
 ## Prompt/Context Engineering
 
+- [[AI/prompt-caching|Prompt Caching]] — provider별 캐싱, compaction, 코딩 하네스별 정책
+
 ### claude
 
 refs
@@ -44,13 +46,9 @@ refs
 - [[AI/agentic-coding/claude-model-and-effort-level-in-claude-code|Claude Code에서 Model과 Effort 구분하기]]
 - <https://docs.anthropic.com/ko/docs/build-with-claude/prompt-engineering/overview>
 - <https://claude.com/resources/tutorials/get-the-most-from-claude-opus-4-6>
-- [Claude Code 구축에서 얻은 교훈: 프롬프트 캐싱이 전부임 (x.com/trq212)](https://news.hada.io/topic?id=26835)
 - <https://claude.com/blog/best-practices-for-using-claude-opus-4-7-with-claude-code>
 - <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices>
 - [[AI/agentic-coding/the-new-rules-of-context-engineering-for-claude-5-generation-models|the-new-rules-of-context-engineering-for-claude-5-generation-models]]
-- [[AI/agentic-coding/claude-code-prompt-caching|Claude Code 프롬프트 캐싱]]
-- [[AI/agentic-coding/claude-api-prompt-caching|Claude API 프롬프트 캐싱]]
-- [[AI/agentic-coding/claude-change-effort-mid-conversation|Claude 대화 중 Effort 변경과 프롬프트 캐싱]]
 - [[AI/agentic-coding/maximizing-the-value-of-your-claude-code-sessions|Claude Code 세션의 토큰 효율 극대화]]
 - [[AI/agentic-coding/rethinking-claude-code-best-practices|장시간 실행하는 Claude Code 세션의 권한과 검증 설계]]
 - [[AI/agentic-coding/getting-the-most-out-of-opus-5-6|Opus 5.6에 큰 작업을 맡기고 검증량 조절하기]]
@@ -62,8 +60,6 @@ refs
 - <https://developers.openai.com/api/docs/guides/latest-model>
 - <https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide>
 - [[AI/agentic-coding/gpt-5.5-프롬프트-가이드|gpt-5.5-프롬프트-가이드]]
-- [[AI/agentic-coding/openai-api-prompt-caching|OpenAI API 프롬프트 캐싱]]
-- [[AI/agentic-coding/openai-change-reasoning-mid-conversation|OpenAI 대화 중 Reasoning Effort 변경과 프롬프트 캐싱]]
 
 ### AGENTS.md
 
@@ -104,7 +100,6 @@ refs
 - <https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering>
 - [[AI/agentic-coding/prewalk|Prewalk: 계획이 아니라 궤적을 넘기기]]
 - [[AI/agentic-coding/how-coding-agents-read-your-code|코딩 에이전트는 코드를 어떻게 읽는가]]
-- [[AI/agentic-coding/prompt-caching-in-agents|에이전트에서 프롬프트 캐싱이 작동하는 방식]]
 - [[AI/agentic-coding/claude-code-plan-mode|Claude Code의 plan 모드를 더 이상 사용하지 않는 방법]]
 - [[AI/agentic-coding/how-compaction-works-in-pi|Pi의 Compaction 작동 방식]]
 - [[AI/agentic-coding/claude-code-large-codebases|대규모 코드베이스에서 Claude Code를 운영하는 방법]]

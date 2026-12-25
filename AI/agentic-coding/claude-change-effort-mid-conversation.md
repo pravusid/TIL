@@ -15,12 +15,14 @@ tags:
   - [What invalidates the cache | Claude API](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache)
   - [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) (2026-09-01, 2026-09-03 항목)
 - Claude Code: [Changing effort level | Claude Code](https://code.claude.com/docs/en/prompt-caching#changing-effort-level), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (v2.1.260)
-- 정리일: 2026-09-25 (위 문서의 2026-09-25 시점 내용 기준)
+- Per-message effort: [Per-message effort | Claude API](https://platform.claude.com/docs/en/build-with-claude/effort-per-message)
+- 정리일: 2026-09-25 (2026-12-25 원문 기준으로 갱신. 출시 이력은 2026-09-25 확인)
+- 상위 문서: [[AI/prompt-caching|Prompt Caching]]
 
 > [!abstract] TL;DR
 > - **주제:** Claude API의 per-message effort(beta)와 Claude Code `/effort` 변경 시 prompt cache 유지
-> - **핵심 결론:** top-level `output_config.effort`를 바꾸면 렌더링된 프롬프트가 달라져 캐시가 깨진다. top-level 값은 그대로 두고 `messages`에 `{"role": "system", "content": [], "output_config": {"effort": ...}}` 메시지를 넣으면 그 앞의 prefix가 유지된다. Claude Code는 Opus 5.5·Fable 5.1에서 `/effort`를 바꿔도 기본적으로 캐시를 유지한다.
-> - **적용 조건:** Claude API는 Fable 5.1·Mythos 5.1·Opus 5.5·Opus 5와 beta header `mid-conversation-output-config-2026-07-01`이 필요하다. Claude Code는 API key 또는 Claude 구독으로 Opus 5.5·Fable 5.1을 쓸 때만 해당한다(Fable 5.1은 v2.1.260부터).
+> - **핵심 결론:** top-level `output_config.effort`를 바꾸면 렌더링된 프롬프트가 달라져 캐시가 깨진다. top-level 값은 그대로 두고 `messages`에 `{"role": "system", "content": [], "output_config": {"effort": ...}}` 메시지를 넣으면 그 앞의 prefix가 유지된다. Claude Code는 Fable 5.1 이상, Opus·Sonnet 5.5 이상, Haiku 5.5에서 `/effort`를 바꿔도 기본적으로 캐시를 유지한다.
+> - **적용 조건:** Claude API는 아래 표의 지원 모델과 beta header `mid-conversation-output-config-2026-07-01`이 필요하다. Claude Code는 API key·Claude 구독에서 기본 적용되고, Bedrock·Google Cloud·Claude apps gateway에서는 v2.1.347 이상이 필요하다.
 
 ## 원리
 
@@ -35,15 +37,18 @@ Claude API에서 대화 후반을 다른 effort로 실행하는 방법은 두 �
 
 | 방법 | 지원 모델 | 캐시 |
 | --- | --- | --- |
-| Per-message effort (beta) | Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Opus 5 | 유지 |
-| 다음 요청의 top-level `output_config.effort` 변경 | 모든 effort 지원 모델 | 처음부터 다시 생성 |
+| Per-message effort (beta) | Fable·Mythos 5.2·5.1, Opus 5.6·5.5·5, Sonnet 5.6·5.5, Haiku 5.5 | 유지 |
+| 다음 요청의 top-level `output_config.effort` 변경 | 모든 effort 지원 모델 | 전부 또는 일부 무효화 |
 
 - beta header `mid-conversation-output-config-2026-07-01`이 필요하다.
 - per-message effort를 지원하지 않는 모델(Claude Fable 5 포함)은 400 오류를 반환한다: `output_config.effort requires a model that supports per-turn effort; this model does not`
 - `content`가 비어 있고 `output_config.effort`에 새 수준을 담은 `role: "system"` 메시지를 추가한다.
-  - 새 수준은 다음 `user` 턴부터 적용되고, 이후 메시지가 다시 바꿀 때까지 유지된다.
+  - 새 입력이 있는 `user` 턴 바로 뒤에 두면 그 턴의 응답부터, 그 외 위치에서는 다음 새 `user` 턴부터 적용된다. `tool_result`만 있는 턴은 새 입력으로 보지 않는다.
+  - 이후 메시지가 다시 바꿀 때까지 유지된다.
   - 그 메시지 이전 내용은 바뀌지 않으므로 캐시된 prefix가 그대로 일치한다.
-- effort만 담은 system 메시지는 텍스트가 없어 [mid-conversation system message의 배치 규칙](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations)을 적용받지 않는다. `messages`의 첫 항목이나 `assistant` 턴과 다음 `user` 턴 사이 등 어디든 둘 수 있다.
+- effort만 담은 system 메시지는 텍스트가 없어 [mid-conversation system message의 배치 규칙](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations)을 적용받지 않는다. 다만 이미 보낸 내용의 **뒤에 추가**하고 이후 요청에서도 그 위치에 유지한다. Preserved thinking 모델에서 앞에 끼워 넣거나 옮기거나 제거하면 그 뒤의 thinking 블록이 무효화된다. 내용이 있는 system 메시지와 인접하면 배치 규칙을 따른다.
+- Thinking을 끈 상태에서는 일부 모델이 400 오류를 반환한다(Opus 5·Haiku 5.5의 `disabled`, Sonnet 5.5의 `between_tools`).
+- On-demand compaction으로 요약된 구간의 effort 변경은 이어지지 않는다. 필요하면 요약 뒤에 다시 지정한다.
 - 값은 수준 이름(`low`, `medium`, `high`, `xhigh`, `max`)을 사용한다.
 
 `high`로 시작한 뒤 반복적인 후속 요청에서 `low`로 낮추는 예시다.
@@ -77,20 +82,22 @@ curl https://api.anthropic.com/v1/messages \
 - 출시 이력(release notes):
   - 2026-09-01: Claude API에서 Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5 대상 beta 공개
   - 2026-09-03: Google Cloud에서도 같은 beta header로 Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5 지원
-  - Claude Opus 5.5는 effort 문서의 지원 모델 목록에 포함되어 있다. release notes에서 Opus 5.5 지원 시점은 확인하지 못했다.
+  - 2026-12-25 기준: Amazon Bedrock·Claude Platform on AWS·Google Cloud·Microsoft Foundry에서도 beta로 지원한다. 플랫폼별 지원 모델은 원문에서 확인한다.
 
 관련 정리: [[AI/agentic-coding/claude-api-prompt-caching|Claude API 프롬프트 캐싱]]
 
 ## Claude Code: `/effort` 변경 시 캐시 유지
 
 - 대부분의 모델은 effort 수준마다 캐시가 따로 있어, 세션 중 effort를 바꾸면 다음 요청이 전체 대화 이력을 캐시 적중 없이 다시 읽는다. 캐시가 아직 유효하면 Claude Code는 변경 전에 확인을 요청한다.
-- **Opus 5.5와 Fable 5.1을 API key 또는 Claude 구독으로 사용하면** effort를 바꿔도 캐시가 기본적으로 유지되며, Claude Code는 확인 없이 새 수준을 적용한다.
-- 다음 경우에는 적용되지 않는다.
-  - Amazon Bedrock, Google Cloud의 Agent Platform, Claude apps gateway 사용
-  - `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` 설정
-  - 조직의 HIPAA 구성
-- v2.1.260 CHANGELOG: "Improved `/effort` on Claude Fable 5.1 so changing effort mid-session no longer invalidates the prompt cache". 이전 버전에서는 Fable 5.1도 effort 변경 시 캐시가 무효화됐다.
-- Claude Code 문서는 이 동작이 per-message effort beta를 사용한다고 명시하지 않는다. 다만 지원 모델과 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`로 비활성화된다는 조건이 API의 per-message effort beta와 일치한다.
-- Opus 5.5에 이 동작이 적용된 Claude Code 버전은 CHANGELOG에서 확인하지 못했다.
+- **Fable 5.1 이상, Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5**에서는 환경에 따라 effort를 바꿔도 캐시가 유지된다.
+
+| 환경 | 캐시 |
+| --- | --- |
+| API key, Claude 구독 | 기본 유지. 확인 없이 새 수준 적용 |
+| Amazon Bedrock, Google Cloud Agent Platform, Claude apps gateway | v2.1.347 이상에서 유지 |
+| `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` 설정, 조직의 HIPAA 구성 | 무효화 |
+
+- v2.1.260 CHANGELOG에 따르면 이전 버전에서는 Fable 5.1도 effort 변경 시 캐시가 무효화됐다.
+- Claude Code 문서는 이 동작이 per-message effort beta를 사용한다고 명시하지 않는다. 다만 지원 모델과 비활성화 조건이 API의 per-message effort beta와 일치한다.
 
 관련 정리: [[AI/agentic-coding/claude-code-prompt-caching|Claude Code 프롬프트 캐싱]], [[AI/agentic-coding/claude-model-and-effort-level-in-claude-code|Claude Code에서 Model과 Effort 구분하기]]

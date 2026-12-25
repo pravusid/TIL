@@ -15,7 +15,8 @@ aliases:
 
 - 원문: [Prompt caching](https://platform.claude.com/docs/ko/build-with-claude/prompt-caching)
 - 특히 참고한 부분: [프롬프트 캐싱 작동 방식](https://platform.claude.com/docs/ko/build-with-claude/prompt-caching#how-prompt-caching-works)
-- 정리일: 2026-07-26
+- 정리일: 2026-07-26 (2026-12-25 원문 기준으로 갱신)
+- 상위 문서: [[AI/prompt-caching|Prompt Caching]]
 
 > [!abstract] 핵심
 > Claude API의 프롬프트 캐싱은 `cache_control`로 지정한 지점까지의 **프롬프트 접두사(prefix)** 를 재사용하는 기능이다. 캐시 히트가 나면 전체 프롬프트를 다시 처리하지 않고 캐시된 접두사를 읽어 비용과 지연 시간을 줄인다. 캐시 중단점 자체보다, 요청마다 변하지 않는 마지막 블록에 중단점을 두는 것이 중요하다.
@@ -30,7 +31,7 @@ aliases:
 
 캐시 대상 접두사는 `tools` → `system` → `messages` 순서로 구성된다. `cache_control`이 지정된 블록까지 해당 계층의 모든 내용이 포함되며, 캐시 히트는 텍스트·이미지 등을 포함한 프롬프트 세그먼트가 정확히 일치해야 한다. 출력 토큰 생성 방식이나 응답 내용 자체는 바뀌지 않는다.
 
-기본 캐시 유형은 `ephemeral`이며 TTL은 5분이다. 캐시가 사용될 때마다 TTL이 갱신된다.
+기본 캐시 유형은 `ephemeral`이며 TTL은 5분이다. 캐시가 사용될 때마다 추가 비용 없이 TTL이 갱신된다. TTL은 응답 종료가 아니라 캐시를 쓰거나 읽은 **요청의 시작 시점**부터 계산한다. 응답 생성에 4분이 걸렸다면 다음 요청은 약 1분 안에 시작해야 한다.
 
 ## 두 가지 캐싱 방식
 
@@ -40,7 +41,7 @@ aliases:
 
 ```python
 response = client.messages.create(
-    model="claude-opus-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     cache_control={"type": "ephemeral"},
     system="You are an assistant with a stable system prompt.",
@@ -50,7 +51,7 @@ response = client.messages.create(
 
 다중 턴 대화에서는 캐시 지점이 새 대화 블록을 따라 앞으로 이동한다. 이전 대화는 캐시에서 읽고 새로 추가된 부분만 기록하므로, 매 요청마다 중단점 마커를 갱신할 필요가 없다.
 
-자동 캐싱은 Claude API, Claude Platform on AWS, Google Cloud, Microsoft Foundry에서 사용할 수 있으며 Amazon Bedrock에서는 지원되지 않는다. 명시적 중단점과 함께 사용할 수도 있지만, 자동 중단점이 최대 4개 중 하나의 슬롯을 사용한다.
+자동 캐싱은 Amazon Bedrock의 기존 `bedrock-runtime`을 제외한 모든 플랫폼에서 사용할 수 있다. `bedrock-runtime`은 최상위 `cache_control`에 400 오류를 반환하므로 명시적 중단점을 쓴다. 명시적 중단점과 함께 사용할 수도 있지만, 자동 중단점이 최대 4개 중 하나의 슬롯을 사용한다.
 
 ### 명시적 캐시 중단점
 
@@ -64,7 +65,7 @@ response = client.messages.create(
 
 - 캐시 쓰기는 중단점에서만 발생한다. 중단점까지의 접두사 해시가 하나의 캐시 항목으로 기록된다.
 - 다음 요청에서 API는 새 중단점부터 뒤로 이동하며 이전 요청이 실제로 기록한 캐시 항목을 찾는다.
-- 한 중단점당 최대 20개 블록 위치까지 확인한다.
+- 한 중단점당 최대 20개 블록 위치까지 확인한다. Claude API에서는 연속된 `tool_use` 블록과 연속된 `tool_result` 블록을 각각 한 위치로 센다.
 
 따라서 캐시하려는 요청 사이에서 **동일하게 유지되는 마지막 블록**에 중단점을 둬야 한다. 다음처럼 매번 변하는 블록에 중단점을 두면 안 된다.
 
@@ -87,8 +88,12 @@ response = client.messages.create(
 | --- | ---: |
 | 5분 캐시 쓰기 | 1.25배 |
 | 1시간 캐시 쓰기 | 2배 |
-| 캐시 읽기 | 0.1배 |
+| 캐시 읽기 (기본) | 0.1배 |
+| 캐시 읽기 (Opus 5.6·5.5, Sonnet 5.6·5.5) | 0.05배 |
+| 캐시 읽기 (Fable·Mythos 5.2·5.1) | 0.025배 |
 | 캐시되지 않은 입력 | 1배 |
+
+Haiku 5.5는 프롬프트가 100,000토큰을 넘으면 입력·캐시 단가가 모두 5배가 된다. 캐시 읽기·쓰기 토큰도 프롬프트 길이에 포함된다.
 
 1시간 TTL은 다음처럼 지정한다.
 
@@ -121,7 +126,16 @@ response = client.messages.create(
 
 사고 블록은 후속 도구 호출을 위해 다시 전달되는 요청 내용에 다른 블록과 함께 캐시될 수 있다. 모델 세대에 따라 비도구 사용자 콘텐츠를 추가할 때 이전 사고 블록이 유지되거나 제거될 수 있으므로, 사고를 사용하는 애플리케이션은 모델별 캐시 무효화 규칙을 확인해야 한다.
 
-모델별 최소 캐시 가능 토큰 수가 있다. 임계값보다 짧은 프롬프트는 오류 없이 캐싱되지 않을 수 있으므로 `usage`의 캐시 토큰 필드로 실제 캐시 여부를 확인한다. 첫 번째 응답이 시작되기 전의 동시 요청은 같은 캐시 항목을 읽지 못할 수 있으므로, 캐시 히트를 기대하는 후속 요청은 첫 요청이 시작된 뒤 보낸다.
+모델별 최소 캐시 가능 토큰 수는 다음과 같다. Amazon Bedrock은 AWS 문서를 따른다.
+
+| 최소 토큰 | 모델 |
+| ---: | --- |
+| 512 | Fable 5 이상, Mythos 5 이상, Opus 5 이상, Sonnet 5.5 이상, Haiku 5.5 |
+| 1,024 | Opus 4.8·4.1, Sonnet 5·4.6 |
+| 2,048 | Opus 4.7, Mythos Preview |
+| 4,096 | Opus 4.6·4.5, Haiku 4.5 |
+
+임계값보다 짧은 프롬프트는 오류 없이 캐싱되지 않을 수 있으므로 `usage`의 캐시 토큰 필드로 실제 캐시 여부를 확인한다. 첫 번째 응답이 시작되기 전의 동시 요청은 같은 캐시 항목을 읽지 못할 수 있으므로, 캐시 히트를 기대하는 후속 요청은 첫 요청이 시작된 뒤 보낸다.
 
 ## 캐시를 무효화하는 변경
 
@@ -133,7 +147,13 @@ response = client.messages.create(
 - 사고 설정, `budget_tokens`, `output_config.effort` 변경: 최소한 메시지 캐시 무효화. 모델에 따라 도구·시스템 캐시에도 영향을 준다.
 - 모델이나 플랫폼 변경: 서로 다른 캐시를 사용
 
-모델의 기본 Effort를 명시적으로 설정한 것이 실제 기본값과 같다면 생략한 것과 같아 무효화하지 않는다. 일부 최신 모델은 최상위 `system`을 수정하는 대신 대화 중간의 시스템 메시지를 추가하여 기존 접두사를 유지할 수 있지만, 모델별 지원 여부가 다르므로 일반화하지 않는다.
+모델의 기본 Effort를 명시적으로 설정한 것이 실제 기본값과 같다면 생략한 것과 같아 무효화하지 않는다. 지원 모델에서는 최상위 값을 고치는 대신 `messages`에 `role: "system"` 메시지를 추가해 기존 접두사를 유지할 수 있다.
+
+- 지시 추가: 메시지 텍스트로 보낸다.
+- 도구 추가·변경: `tool_addition` 블록으로 보낸다. beta header `inline-tools-2026-09-15`가 필요하다.
+- Effort 변경: [[AI/agentic-coding/claude-change-effort-mid-conversation|per-message effort]]를 사용한다.
+
+Preserved thinking 모델에서 이전 메시지·도구·시스템 프롬프트를 수정하면 캐시 미스뿐 아니라 400 오류가 날 수 있다. Compaction의 영향은 [[AI/prompt-caching#Compaction과 캐싱|Compaction과 캐싱]]을 참고한다.
 
 ## 사용량으로 성능 확인
 
@@ -176,4 +196,4 @@ total_input_tokens = cache_read_input_tokens + cache_creation_input_tokens + inp
 
 ## 캐시 저장 및 데이터 보존
 
-문서 기준으로 프롬프트 캐싱은 ZDR(Zero Data Retention) 대상이다. 원문 프롬프트와 Claude 응답을 저장하지 않으며, 캐시의 KV 표현과 콘텐츠 해시는 메모리에만 유지된다. 캐시 항목은 TTL 이후 삭제되고, 캐시는 조직·워크스페이스 경계에 따라 격리된다. 플랫폼별 격리 범위가 다를 수 있으므로 실제 배포 환경의 데이터 보존 문서도 함께 확인해야 한다.
+문서 기준으로 프롬프트 캐싱은 ZDR(Zero Data Retention) 대상이다. 원문 프롬프트와 Claude 응답을 저장하지 않으며, 캐시의 KV 표현과 콘텐츠 해시는 메모리에만 유지된다. 캐시 항목은 TTL 이후 삭제되고, 캐시는 조직 간에 공유되지 않는다. Claude API·Claude Platform on AWS·Microsoft Foundry는 워크스페이스별로도 격리하고, Google Cloud(Google managed)·Amazon Bedrock은 조직 단위로만 격리한다. 일부 모델에는 별도 보존 제한이 있으므로 실제 배포 환경의 데이터 보존 문서도 함께 확인해야 한다.
