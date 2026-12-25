@@ -35,3 +35,4 @@
 - <https://mariozechner.at/posts/2025-11-30-pi-coding-agent/>
 - <https://magazine.sebastianraschka.com/p/components-of-a-coding-agent>
 - <https://ccunpacked.dev/>
+- [[AI/ai-agent-building/chatgpt-intelligent-ui|ChatGPT가 답변마다 다른 UI를 만드는 방법]]
