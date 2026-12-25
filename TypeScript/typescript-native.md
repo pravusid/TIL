@@ -287,6 +287,10 @@ TypeScript 팀은 이를 일시적인 제약으로 보고 새 API와 해결책�
 - Vue, MDX, Astro, Svelte 등은 당분간 TypeScript 6.0을 사용한다.
 - VS Code에서는 “Disable TypeScript 7 Language Server” 명령으로 TypeScript 6.0으로 돌아갈 수 있다.
 
+## TypeScript 7.1
+
+- [[TypeScript/typescript-7-1|TypeScript 7.1 발표]] — 네이티브 컴파일러 API, content mapper, 7.0 대비 성능과 타입 검사 변경 사항
+
 ## tsrs: Cloudflare의 TypeScript Rust 포트
 
 > [!tldr]
