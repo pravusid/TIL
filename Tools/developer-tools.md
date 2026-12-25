@@ -37,6 +37,7 @@
   - <https://formulae.brew.sh/cask/rancher>
 - <https://podman-desktop.io/>
 - <https://orbstack.dev/> (유료)
+- <https://github.com/libracoder/kiri> Rust로 작성한 경량 Docker Desktop 대체 도구 (macOS·Windows·Linux, docker CLI·Compose 호환)
 - <https://github.com/lavie/runlike> Given an existing docker container, prints the command line necessary to run a copy of it.
 
 ## macOS
