@@ -52,6 +52,8 @@ refs
 - [[AI/agentic-coding/claude-api-prompt-caching|Claude API 프롬프트 캐싱]]
 - [[AI/agentic-coding/claude-change-effort-mid-conversation|Claude 대화 중 Effort 변경과 프롬프트 캐싱]]
 - [[AI/agentic-coding/maximizing-the-value-of-your-claude-code-sessions|Claude Code 세션의 토큰 효율 극대화]]
+- [[AI/agentic-coding/rethinking-claude-code-best-practices|장시간 실행하는 Claude Code 세션의 권한과 검증 설계]]
+- [[AI/agentic-coding/getting-the-most-out-of-opus-5-6|Opus 5.6에 큰 작업을 맡기고 검증량 조절하기]]
 
 ### codex
 
