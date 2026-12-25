@@ -21,6 +21,9 @@
 - [MacroscopeBench](https://macroscope.com/benchmark) 실제 bug를 도입한 commit을 리뷰해 known-bug recall과 전체 발견의 precision을 측정하는 코드 리뷰 benchmark. Score는 두 지표의 조화평균이며, 모델별 3회 실행 평균과 리뷰 과제당 inference 비용·중앙 실행시간을 공개한다. judge 비용은 제외한다
 - [Frontier Review](https://capy.ai/research/frontier-review) 오픈소스 저장소 9개의 대규모 PR 60건을 동일한 읽기 전용 Capy harness에서 리뷰하는 코드 리뷰 benchmark. 작성자가 수정한 버그와 verifier가 소스 코드에서 확인한 추가 버그를 집계해 모델·effort별 PR당 평균 버그 수·precision·토큰 비용을 공개한다
 - [SWE-Atlas-QnA-AA](https://artificialanalysis.ai/agents/coding-agents) 저장소에 관한 기술 Q&A 124개를 평가하는 AA Coding Agent Index v2.0 구성 평가. 구현 성공률과 구분한다
+- [e2e bench](https://e2e.com/bench) agent가 브라우저로 웹 앱을 테스트해 버그 유무를 맞게 판정하는지 평가하는 오픈소스 benchmark. 합성 dashboard 버그 10개와 오픈소스 앱의 실제 버그 23개를 버그 있음·정상·decoy(버그처럼 보이는 무관한 요소) 조건으로 3회씩 실행하고, 3회 모두 맞힌 경우만 인정해 model·effort별 점수·비용·시간을 공개한다
+- [CodeRabbit 코드 리뷰 평가](https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review) 실제 프로젝트의 대형 변경과 중대 버그를 중심으로 CodeRabbit harness가 게시한 댓글의 known-issue recall·중대 버그 recall·precision·F1·PR당 댓글 수를 비교하는 평가. 2026년 12월에 과제를 개편해 이전 글의 수치와 비교하지 않는다
+- [DashBench](https://careersatdoordash.com/blog/how-we-learned-to-trust-our-ai-code-reviewer-at-doordash/) DoorDash가 과거 PR을 재현해 개발자가 조치할 수 있는 실제 문제의 탐지 능력을 평가하는 내부 코드 리뷰 benchmark. 105개 사례에서 scout·reviewer 모델 조합과 single-pass 방식의 심각도 가중 precision·recall·F1 및 PR당 비용을 비교한다
 
 ## ML engineering·과학 연구
 
@@ -29,6 +32,7 @@
 - [De novo binder design, 24시간](https://www.anthropic.com/claude-fable-and-mythos-5-2) 고정 시간 예산으로 단백질 binder 설계 능력을 측정한 Anthropic 자체 평가. Mythos·safeguard 미적용 Opus의 결과이며 일반 Fable 결과로 대체하지 않는다
 
 - [Vals Science Index v1](https://www.vals.ai/benchmarks/science_index) BioMysteryBench·MysteryMechanism·Terminal-Bench-Science의 평균 정확도와 테스트당 비용을 공개하는 과학 종합 지수
+- [STEM Professor Bench](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) 전문 과학자가 낸 미공개 연구 문제 97개를 에이전트가 풀게 하는 Anthropic 내부 평가. 이론물리 비중이 크다. 문제 구성이 바뀌어 이전 system card와 비교하지 않으며, cryptanalysis safeguard 적용 여부에 따라 결과를 구분한다
 
 ## 터미널 에이전트
 
@@ -44,6 +48,8 @@
 - [Composio Kimi K3 harness 비교](https://x.com/composio/status/2083161873357111297) Kimi K3를 고정하고 여섯 harness를 26개 agentic task의 성공률, 비용, 실행 시간으로 비교한 실험
 - [Kevin Kern의 Agentic Coding Meta](https://kevinkern.dev/meta) 한 재무 앱의 기능 구현 결과를 바탕으로 orchestrator·worker·reviewer의 모델 조합을 품질 점수·비용·실행 시간으로 비교하는 tier list
   - [Marlies Workflows — Purchase Planning](https://kevinkern.dev/benchmarks/marlies-workflows/long-running/) 예산·구매 요청·승인·지출·보고 기능을 구현하는 장기 과제에서 단일 agent와 병렬 팀을 비교한다. 실행별 UI/UX·코드 품질·backend 검사·입력 복구·비용·시간을 공개한다
+- [Vals Harness Benchmark](https://www.vals.ai/benchmarks/harness-benchmark) Claude Opus 5.5·GPT-6.2 Sol·Gemini 4 Neon을 각각 자사 harness(Claude Code·Codex·Antigravity)와 Pi·OpenCode에서 medium effort로 실행해 비교하는 Vals benchmark. 5개 코딩 benchmark에서 고른 155개 과제를 쓰며, 같은 모델의 harness별 종합 점수 차이는 6%p 이내지만 테스트당 비용은 최대 2.4배 차이 난다
+- [ADEMark](https://ademark.dev/#results) 같은 Mac과 모델 설정에서 coding agent 실행 앱(ADE)을 Claude Code 단독 CLI와 비교하는 공개 benchmark. 시작·응답 속도, 메모리·CPU, 토큰 사용량, 멀티에이전트 오케스트레이션, 장애 복구 결과를 테스트별로 공개한다. [방법론](https://github.com/zqkra/ademark/blob/main/METHODOLOGY.md)
 
 ## 실무·경제 활동 에이전트
 
@@ -75,13 +81,20 @@
 - [LifeVal](https://openai.com/index/lifeval/) 개별 상황에 맞춘 정보 탐색·계획·생활 의사결정 같은 일상 과제를 평가하는 OpenAI benchmark
 - [Plotly DataAnalyticsBench](https://plotly.com/blog/introducing-dataanalyticsbench/) Plotly Studio Embedded에서 다중 도구 호출로 데이터 분석·차트·숨은 패턴 탐지 등 43문항을 풀게 하고 통과한 문항 수와 시험 비용을 비교하는 평가
 - [Epoch Automation Reports](https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work) Epoch AI의 실제 업무에서 가져온 개방형 리서치 과제의 산출물을 내부 직원 기준에 대조해 수동 채점하는 평가
+- [Julius DeepFinance](https://openai.com/index/introducing-gpt-6-3-astra/) 거래 분석 등 재무 업무의 정답률과 작업당 비용을 비교하는 Julius 평가. GPT-6.3 Astra 출시 표에서 인용된 값이며 측정 조건은 공개되지 않았다
+- [Harvey LAB 2.0](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) 법률 과제 100개의 산출물을 쌍대 비교해 Elo로 집계하는 Harvey 평가. 이전 LAB-AA의 완전 통과율과 비교하지 않는다
+- [WANDR](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) 조건에 맞는 수십~수백 개 대상을 찾아 사실과 인용을 구조화하는 넓은 범위의 리서치 과제 500개를 평가하는 Perplexity benchmark. Anthropic은 변형판을 사용해 Perplexity 발표값과 비교할 수 없다
+- [PhysicianBench](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) 전자의무기록(EHR) 환경에서 의사 업무 100개를 수행하는 공개 benchmark
+- [HealthBench Professional](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) 의료 분야 대화 525개에 대한 응답을 채점하는 평가. 원점수와 길이 보정 점수를 구분한다
+- [CUA-bench Work](https://www.vals.ai/benchmarks/cua_work) computer use agent의 전문 업무 수행을 평가하는 Vals benchmark. 게임 기반 CUA-bench와 구분한다
+- [Access to Justice](https://www.vals.ai/benchmarks/a2j) Vals의 법률 분야 평가. effort와 fallback 처리가 같은 결과만 비교한다
 
 ## 지식·추론
 
 - [SimpleBench](https://simple-bench.com/) 전문 지식이 필요 없는 200개 이상의 텍스트 객관식 문항으로 시공간 추론·사회적 지능·언어적 함정에 대한 견고성을 평가하는 benchmark. 객관식 리더보드는 5회 평균 점수(AVG@5)를 공개한다
 - [Humanity’s Last Exam](https://agi.safe.ai/) 100개 이상의 분야에서 전문가가 만든 2,500개 multimodal question으로 고난도 학술 지식·추론·confidence calibration을 평가하는 benchmark
 - [AA-Omniscience](https://artificialanalysis.ai/evaluations/omniscience) 여러 분야의 사실 지식 정확도와, 모르는 질문에 답을 시도하는 hallucination rate를 따로 측정하는 benchmark
-- [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/methodology/intelligence-benchmarking) v5.0.1은 지식 노동·agent·coding·과학 추론·장문 평가 9개를 결합하고 effort별 작업당 비용·출력 토큰을 함께 공개하는 종합 지수
+- [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/methodology/intelligence-benchmarking) v5.1은 지식 노동·agent·coding·과학 추론 평가 9개를 결합하고 effort별 작업당 비용·출력 토큰을 함께 공개하는 종합 지수. v5.0.1과 점수를 비교하지 않는다
 - [Vals Index](https://www.vals.ai/benchmarks/vals_index) 법률·재무·세무·코딩 등 Vals AI 도메인 평가를 결합하고 fallback 처리와 과제당 비용·시간을 공개하는 종합 지수
 - [CritPt](https://artificialanalysis.ai/evaluations/critpt) 50명 이상의 물리학 연구자가 만든 미공개 연구 수준 과제 70개로 frontier physics 연구 추론을 평가하는 benchmark
 - [Riemann-bench](https://surgehq.ai/benchmarks) 고난도 수학 문제의 깊은 추론·새로운 종합 능력을 평가하는 Surge benchmark
@@ -91,13 +104,15 @@
 - [Epoch Capabilities Index](https://epoch.ai/benchmarks/eci) 여러 benchmark 결과를 하나의 능력 척도로 결합한 Epoch AI 종합 지수. 모델 페이지의 개별 benchmark(SimpleQA Verified 등)는 effort 표기 여부를 확인한다
 - [GPQA Diamond](https://artificialanalysis.ai/evaluations/gpqa-diamond) 박사 수준 과학 객관식 문제로 전문 지식·추론을 평가하는 benchmark. 상위 모델은 90%대에 몰려 변별력이 낮다
 - [HLE-Diamond](https://artificialanalysis.ai/evaluations/hle-diamond) 기존 HLE를 정제한 1,000문항(추론 500·지식 500) 평가. AA v5.0.1은 도구 없이 1회 Pass@1을 측정하며 기존 HLE with tools와 분리한다
+- [FrontierPhysics](https://artificialanalysis.ai/methodology/intelligence-benchmarking) 문헌 검토, simulation·분석 실행, 원고 제출을 포함한 물리 연구 과제를 평가하는 BenchFlow benchmark. AA Intelligence Index v5.1의 구성 평가이며 AA는 비공개 54과제를 사용한다
+- [ArXivMath](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) 최근 arXiv 논문에서 매월 뽑은 연구 수준 수학 문제의 최종 답을 평가하는 MathArena benchmark. 공개 회차, 도구 사용, safeguard 적용 여부를 함께 확인한다
 
 ## 글쓰기
 
 - [Hemingway-bench](https://surgehq.ai/benchmarks/hemingway-bench) 전문 작가가 창작·business·일상 글쓰기를 taste, originality, coherence, emotional intelligence 기준으로 비교 평가하는 benchmark
 - [Towards AI 글쓰기 benchmark](https://x.com/Whats_AI/status/2104730712070844863) 모델별 최고 구성으로 쓴 script를 서로 다른 lab의 AI judge 3명이 blind 채점해 Writing Elo로 비교하는 benchmark
 - [Arena Creative Writing](https://arena.ai/leaderboard/text/creative-writing) 사용자가 두 model의 창작 글을 비교 투표한 선호도를 Elo로 집계하는 leaderboard. rubric 평가와 비용이 없어 선호 신호로만 쓴다
-- [ToneBench](https://benchmark.towardsai.com) Towards AI가 공개한 AI 교육 script 글쓰기 평가. 동일 10개 script마다 5개 초안을 만들고 AI judge 4명과 코드 검사를 결합한 Writing Score·상대 Writing Elo·95% 구간, script당 API 가격 기준 비용·평균 시간을 공개한다. 2026-11-09 board 기준이며 과거 X 내부 board와 별도 snapshot으로 다룬다
+- [ToneBench](https://benchmark.towardsai.com) Towards AI가 공개한 AI 교육 script 글쓰기 평가. 동일 10개 script마다 5개 초안을 만들고 AI judge 4명과 코드 검사를 결합한 Writing Score·상대 Writing Elo·95% 구간, script당 API 가격 기준 비용·평균 시간을 공개한다. board마다 judge와 채점 기준이 바뀔 수 있어 서로 다른 날짜의 Elo를 비교하지 않는다(2026-12-22 board 확인)
 
 ## 문서 파싱
 
@@ -119,10 +134,12 @@
 - [MMMU-Pro](https://mmmu-benchmark.github.io/) 여러 전문 분야의 이미지·텍스트 문제를 결합한 multimodal 추론 benchmark. 모델별 reasoning effort와 평가 조건을 구분한다
 
 - [AA-3D](https://artificialanalysis.ai/evaluations/aa-3d) v1.0은 55개 3D 브라우저 과제를 오프라인 Stirrup harness에서 생성하고 사람의 블라인드 쌍대 선호를 Elo와 95% 신뢰구간으로 집계하는 평가
+- [BenchCAD](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) 공학 도면과 rendering 이미지로 부품·조립체·회로기판을 다시 만드는 시각·공간 추론 benchmark. 도구 제공 여부와 버전을 구분한다
 
 ## 로보틱스
 
 - [RoboDojo Sim](https://robodojo-benchmark.com/) 카메라 영상을 바탕으로 simulation의 두 팔 robot을 제어하는 benchmark. Anthropic 내부 최고 effort 실행과 다른 harness·전용 robot system의 결과를 분리한다
+- [ERQA](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) 실제 이미지의 공간·궤적·행동·과제 추론을 객관식 400문항으로 평가하는 Google DeepMind benchmark
 
 ## 보안·안전장치
 
