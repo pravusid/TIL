@@ -1,35 +1,40 @@
 {
-  "version": 1,
   "skills": {
     "defuddle": {
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "computedHash": "d2a7c7818a403ebca2e9740c2eabed8ac31a9927a697791570843f0a4ca998bf",
+      "skillPath": "plugins/obsidian/skills/defuddle/SKILL.md",
       "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "skillPath": "skills/defuddle/SKILL.md",
-      "computedHash": "0ed68bc3e818ba0e6b8d192357ea3daaf552a3893f8854e7fd43c06831f91323"
+      "sourceType": "github"
     },
     "json-canvas": {
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "computedHash": "5d0499ad8ce7f68bcd501bea93a80c3a0406722f182a5b50cd9d1ec3c34c4ea5",
+      "skillPath": "plugins/obsidian/skills/json-canvas/SKILL.md",
       "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "skillPath": "skills/json-canvas/SKILL.md",
-      "computedHash": "56cbac74a93e4fba97f4d44bccfdeaae89e545b223f47df392c7705e01e6c543"
+      "sourceType": "github"
     },
     "obsidian-bases": {
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "computedHash": "62b03b02f62f0e38e91838c72bc2b40e3d72f3d48d721d745faa744d279e1dd6",
+      "skillPath": "plugins/obsidian/skills/obsidian-bases/SKILL.md",
       "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "skillPath": "skills/obsidian-bases/SKILL.md",
-      "computedHash": "65db029661f38daadc8b8eb755bd7b96011336f49bdc11e966ec7fd157d8f125"
+      "sourceType": "github"
     },
     "obsidian-cli": {
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "computedHash": "d1bfed43c6b7bcac876c5f24ebead8b39f1b3de4bf80abd34017a2fad01375a7",
+      "skillPath": "plugins/obsidian/skills/obsidian-cli/SKILL.md",
       "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "skillPath": "skills/obsidian-cli/SKILL.md",
-      "computedHash": "f46ae626875f7e47c410c2ee93896c4526024ebe127719e8fb430261b5677edc"
+      "sourceType": "github"
     },
     "obsidian-markdown": {
+      "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "computedHash": "fcf6b46e2dafeb446db6ba0ecd487e7c76f392c93a88577eb4fd23c5c2576e1d",
+      "skillPath": "plugins/obsidian/skills/obsidian-markdown/SKILL.md",
       "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "skillPath": "skills/obsidian-markdown/SKILL.md",
-      "computedHash": "0f47297035d7824e7bf0f1984e8145a59a123e2258b5d54c9ac9642f9f77e177"
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
