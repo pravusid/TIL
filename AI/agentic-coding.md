@@ -134,12 +134,14 @@ refs
 ### Agentic Engineering
 
 - <https://zed.dev/agentic-engineering>
+- [[AI/agentic-coding/when-ai-writes-almost-all-code|AI가 거의 모든 코드를 쓰면 소프트웨어 엔지니어링은 어떻게 되는가]]
 - <https://simonwillison.net/2026/Feb/23/agentic-engineering-patterns/>
 - <https://github.com/openai/symphony>
 - [멀티 에이전트 오케스트레이션은 왜 잘 안 되는가?](https://shalomeir.substack.com/p/multi-agent-orchestration-problems)
 - [[AI/agentic-coding/how-openai-codex-team-builds-with-codex|OpenAI Codex 팀이 Codex로 제품을 만드는 방식]]
 - [[AI/agentic-coding/why-harness-engineering-is-so-hard|하니스 엔지니어링이 어려운 이유]]
 - [[AI/agentic-coding/software-engineering-at-the-tipping-point|전환점에 선 소프트웨어 엔지니어링]]
+- [[AI/agentic-coding/ai-demands-more-engineering-discipline|AI는 엔지니어링 규율을 더 적게가 아니라 더 많이 요구한다]]
 - [[AI/agentic-coding/design-centered-ai-coding-development-process|설계를 중심으로 한 최근 AI 코딩 개발 프로세스]]
 - [[AI/agentic-coding/agentic-coding-bet-on-primitives|에이전틱 코딩 시대에는 primitive에 베팅하라]]
 - [[AI/agentic-coding/sub-agents-are-just-wrong|Sub-agent는 그냥 틀렸다]]
@@ -157,6 +159,7 @@ refs
 - [[AI/agentic-coding/getting-started-with-loops|루프 시작하기]]
 - [[AI/agentic-coding/the-human-in-the-loop-is-tired|루프 안의 인간은 지쳤다]]
 - [[AI/agentic-coding/closing-the-verification-loop|Verification loop 닫기]]
+- [[AI/agentic-coding/large-scale-code-migrations-with-claude-code|Anthropic이 Claude Code로 대규모 코드 마이그레이션을 수행하는 방법]]
 - [[AI/agentic-coding/building-verification-loops-in-claude-code-with-skills|Claude Code skill로 verification loop 만들기]]
 - [[AI/agentic-coding/ai-written-unit-tests-debate|AI가 작성하는 unit test 논쟁과 테스트케이스 작성 원칙]]
 
@@ -170,11 +173,13 @@ refs
 - <https://www.geoffreylitt.com/2026/07/02/understanding-is-the-new-bottleneck.html>
 - [[AI/agentic-coding/why-software-factories-fail|소프트웨어 팩토리가 실패하는 이유: 하니스만으로는 부족하다]]
 - [[AI/agentic-coding/code-review-suggestions|코드리뷰를 위한 제안들]]
+- [[AI/agentic-coding/measuring-the-sloppiness-of-code|코드의 조잡함(sloppiness)을 어떻게 측정할까]]
 
 ### Dark Factory
 
 - [소프트웨어 팩토리와 에이전트 시대의 도래 (factory.strongdm.ai)](https://news.hada.io/topic?id=26493)
 - [[AI/agentic-coding/autonomous-software-loop|사람은 첫 삽만 뜬다: 테스트까지 스스로 하는 소프트웨어 루프]]
+- [[AI/agentic-coding/efficient-software-factory-at-uber|Uber 규모에서 소프트웨어 팩토리를 효율적으로 운영하기]]
 - [[AI/agentic-coding/solo-software-factory-without-reading-code|코드를 읽지 않고 혼자 25만 줄을 운영하는 소프트웨어 팩토리]]
 
 ## Series of articles
