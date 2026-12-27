@@ -28,6 +28,8 @@
 - <https://github.com/superradcompany/microsandbox> easy and fast microVMs for running untrusted workloads
 - <https://github.com/vercel-labs/just-bash> A sandboxed bash interpreter for AI agents
 - <https://github.com/trailofbits/coop> Isolated VM environment for running Claude Code and Codex
+- [OpenShell](https://github.com/ai-openshell/openshell) — 파일·시스템 호출·네트워크 접근 정책을 적용하는 자율 에이전트용 샌드박스 런타임
+- [Microsoft eXecution Container (MXC)](https://github.com/microsoft/mxc) — 코드와 도구를 격리해 실행하는 SDK. OpenShell은 Windows 네이티브 실행에 MXC를 사용한다.
 
 ## Proxy
 
